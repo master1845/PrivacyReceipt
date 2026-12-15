@@ -43,4 +43,4 @@ The plan lists `@codex` reviews, skills, scheduled tasks, and GitHub Actions as 
 
 ## Source and status
 
-Source: participant-provided `PROJECT_PLAN.md`, section “Contest charter” and “Judging.” Transcribed on 3 December 2026. Official rule verification is outstanding.
+Source: existing `PROJECT_PLAN.md`, sections “Contest charter” and “Judging.” The checklist was present in the December 3 foundation commit. Official rule verification is outstanding.

@@ -9,7 +9,7 @@
 ## Lifecycle boundaries
 - Follow the eight lifecycle stages in order: Understand, Plan, Build, Test, Review, Document, Ship, Automate.
 - Work only within the current stage unless the participant explicitly approves moving forward. Do not start later-stage deliverables merely because they appear in the roadmap.
-- The repository is currently being prepared for Stage 01 — Understand. Do not implement application code or install dependencies as part of foundation work.
+- Stage 00 — Foundation and Project Recovery is complete. Start Stage 01 — Understand only after explicit participant authorization in a separate Codex thread. Do not implement application code or install dependencies as part of foundation work.
 - Record progress, assumptions, limitations, blockers, and material decisions. Do not treat hypotheses, proposed targets, or plans as verified findings.
 
 ## Privacy and evidence

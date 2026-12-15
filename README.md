@@ -4,8 +4,8 @@ PrivacyReceipt explores how a browser extension could turn website network activ
 
 ## Development status
 
-**Stage 01 — Understand (in progress).** This repository currently contains project planning and foundation documentation. No application code or dependencies have been added. Research, feasibility checks, and user input remain to be completed and documented before planning or implementation proceeds.
+**Stage 00 — Foundation and Project Recovery (complete).** Stage 01 — Understand has not started and requires explicit authorization in a separate Codex thread. Research, feasibility checks and user input remain outstanding.
 
 The project is a solo entry in the Build with Codex One-Month Challenge. The internal submission target is 27 December 2026; the expected official deadline of 28 December 2026 remains unconfirmed.
 
-See [`docs/PROGRESS.md`](docs/PROGRESS.md) for lifecycle status, [`docs/CONTEST_REQUIREMENTS.md`](docs/CONTEST_REQUIREMENTS.md) for the requirements transcribed from the project plan, and [`evidence/evidence-pack.md`](evidence/evidence-pack.md) for the evidence index.
+See the [revised roadmap](docs/00-master-plan.md), [progress tracker](docs/PROGRESS.md), [competition checklist](docs/CONTEST_REQUIREMENTS.md), and [evidence index](evidence/evidence-pack.md). The original plan is retained as a historical baseline.

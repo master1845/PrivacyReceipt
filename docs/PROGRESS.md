@@ -1,10 +1,11 @@
 # Project Progress
 
-Updated: 3 December 2026. Stage 01 — Understand is in progress. Status reflects the participant-provided plan and repository inspection; a checklist item is not complete unless its evidence is recorded.
+Updated: 15 December 2026. Stage 00 is complete with participant approval. Stage 01 has not started and requires explicit authorization in a separate Codex thread. Status reflects local inspection and recorded evidence.
 
-| Stage | Status | Scope / exit gate from `PROJECT_PLAN.md` | Notes |
+| Stage | Status | Scope / exit gate | Notes |
 |---|---|---|---|
-| 01 — Understand | In progress | Problem hypothesis, interviews, competitor matrix, API/dataset feasibility, risks, measurable MVP; sources and unknowns recorded | Foundation docs created. Research, feasibility work, and validation remain outstanding. |
+| 00 — Foundation and Project Recovery | Complete | Inspect history and environment, reconcile roadmap, record evidence gaps and current session | Participant approved closure. See [session 002](../evidence/sessions/002-foundation-closure.md) and [finalization](../evidence/sessions/003-foundation-finalization.md). |
+| 01 — Understand | Not started | Problem hypothesis, interviews, competitor matrix, API/dataset feasibility, risks, measurable MVP; sources and unknowns recorded | Prepared for handoff. Research, feasibility work and validation remain outstanding. Explicit approval required. |
 | 02 — Plan | Not started | PRD, architecture, threat model, wireframes, backlog; decisions reviewed | Await Stage 01 completion and participant approval. |
 | 03 — Build | Not started | Implement MVP incrementally with commits and tests | No application code or dependencies added. Requires approval to advance. |
 | 04 — Test | Not started | Fixture, unit, integration, browser, privacy, and performance checks; document failures | Run during development as appropriate; formal stage not started. |
@@ -17,8 +18,10 @@ Testing, review, documentation, and evidence may be captured throughout later wo
 
 ## Schedule
 
-- Workshop: 28 November 2026.
+- Workshop: 28 November 2026, as stated in the original plan.
 - Internal submission target: 27 December 2026.
 - Expected official deadline: 28 December 2026; exact deadline and cutoff remain unconfirmed.
 
 See [`docs/CONTEST_REQUIREMENTS.md`](CONTEST_REQUIREMENTS.md) and [`evidence/evidence-pack.md`](../evidence/evidence-pack.md).
+
+The original dates and Stage 01 status in `PROJECT_PLAN.md` are superseded by the approved [revised roadmap](00-master-plan.md). Stage 01 requires separate authorization.

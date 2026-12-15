@@ -1,6 +1,10 @@
 # PrivacyReceipt — Master project plan
 Version 0.1 | 3 December 2026 | Status: proposed baseline
 
+## Recovery note — 15 December 2026
+
+This is the original proposed baseline, retained for historical context. The revised working roadmap is in [`docs/00-master-plan.md`](docs/00-master-plan.md). Its recovery gate and schedule supersede the original stage dates and “in progress” status below. Product and stack proposals remain unvalidated. See [`docs/DECISIONS.md`](docs/DECISIONS.md) for the decision trail.
+
 ## Contest charter
 Workshop: 28 November 2026. Expected deadline: 28 December 2026 (unverified exact cutoff). Internal submission: 27 December. Solo, new project; public source, genuine commit history, AGENTS.md, tests, Codex evidence pack, runnable release or live URL and setup instructions. Never publish employer code, customer data or credentials. Optional: @codex reviews, skills, scheduled tasks and GitHub Actions. Source: contest text supplied by participant; confirm official rules before submission.
 
