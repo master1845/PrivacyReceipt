@@ -1,6 +1,6 @@
 # PrivacyReceipt — Revised master plan
 
-Version 1.2 | 15 December 2026 | Stage 02 in progress, 02A complete and owner-approved
+Version 1.4 | 15 December 2026 | Stage 02 in progress, 02A published and 02B planning specifications owner-approved
 
 ## Authority and scope
 
@@ -67,7 +67,7 @@ See the [owner-approved Understand closure and handoff](01-understand/closure.md
 ## Stage 02 work packages
 
 - **02A — Product Requirements and UX.** [PRD](02-plan/product-requirements.md) and [wireframes](02-plan/ux-wireframes.md) complete and owner-approved. The larger extension-owned view is an approved UX proposal pending architecture feasibility review.
-- **02B — Architecture and Privacy Design.** Pending separate explicit owner authorization.
+- **02B — Architecture and Privacy Design.** Authorized for Session 010 documentation only. [Architecture](02-plan/architecture.md), [receipt contract](02-plan/receipt-schema.md) and [threat model](02-plan/threat-model.md) are finalized and owner-approved as planning specifications. Runtime verification and independent publication review are separate gates. [Session 010](../evidence/sessions/010-plan-architecture-privacy.md) records the approved 02A publication baseline and open runtime gates.
 - **02C — Testing and Implementation Strategy.** Pending.
 - **02D — Plan Review and Closure.** Pending.
 

@@ -4,7 +4,7 @@ PrivacyReceipt explores how a Chrome extension could summarize observable reques
 
 ## Development status
 
-**Stage 02 — Plan (authorized).** Stages 00 and 01 are complete with owner approval. The [02A product requirements](docs/02-plan/product-requirements.md) and [UX wireframes](docs/02-plan/ux-wireframes.md) are complete and owner-approved. 02B and Stage 03 — Build require separate explicit authorization.
+**Stage 02 — Plan (in progress).** Stages 00 and 01 and the 02A [product requirements](docs/02-plan/product-requirements.md) and [UX wireframes](docs/02-plan/ux-wireframes.md) are complete and owner-approved. The 02B [architecture and privacy design](docs/02-plan/architecture.md) is owner-approved as a planning specification. Runtime verification remains pending. Stage 02C, 02D, and Stage 03 — Build require separate explicit authorization.
 
 The project is a solo entry in the Build with Codex One-Month Challenge. The internal submission target is 27 December 2026; the expected official deadline of 28 December 2026 remains unconfirmed.
 

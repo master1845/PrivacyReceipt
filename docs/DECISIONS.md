@@ -104,6 +104,21 @@ These decisions supersede the pending approvals and provisional schedule status 
 | Decision | Approve and finalize Stage 02A | An independent ChatGPT review of the owner-review export found no blocking defect and identified F-01 through F-03. The owner approved 02A, authorized the three findings and corresponding records, and authorized one documentation commit and ordinary push to GitHub main after successful verification. Stage 02 remains in progress. 02B requires separate explicit authorization, 02C and 02D are pending, and Stage 03 remains unauthorized. [Session 009](../evidence/sessions/009-plan-product-ux.md#finalization-continuation--15-december-2026). |
 | Decision | Approve the UX proposal within the frozen scope | The larger extension-owned receipt and comparison view is approved as a UX proposal, with technical feasibility pending 02B review. The existing frozen scope, acceptance criteria, schedule and standalone fallback govern. [Wireframes](02-plan/ux-wireframes.md) and [roadmap](00-master-plan.md). |
 
+## Stage 02B authorization — 15 December 2026
+
+| Type | Item | Rationale, consequence and status |
+|---|---|---|
+| Decision | Accept the independently verified 02A publication and authorize 02B | The owner confirmed independent ChatGPT publication verification, approved `e1748651f8fc93eeee309f55b09109dd217a9fa1` as the Session 010 baseline, and authorized documentation-only architecture and privacy planning. 02B architecture decisions await owner review. 02C and 02D remain pending. Stage 03, staging, commit and push are unauthorized. [Session 010](../evidence/sessions/010-plan-architecture-privacy.md). |
+| Assumption | Use a bounded, local MV3 design | Propose worker-owned capture and explicit state gates, exact optional host grants, early raw-data reduction, worker recovery that fails incomplete, strict v1 receipt validation, and a fixture-scoped marker bridge. These are design proposals. [Architecture and ADRs](02-plan/architecture.md#817-architecture-decision-records), [receipt contract](02-plan/receipt-schema.md), [threat model](02-plan/threat-model.md). |
+| Open question | Establish ordering, attribution and marker evidence | Confirm that Chrome can support exact capture cutoffs, selected document/hop attribution, and fixture markers without changing the oracle. Uncertain continuity or an invalid pair must fail closed. Standalone fallback requires independently validated shared privacy and capture gates. [Runtime questions](02-plan/architecture.md#819-open-architecture-questions). |
+
+## Stage 02B final approval — 15 December 2026
+
+| Type | Item | Rationale, consequence and status |
+|---|---|---|
+| Decision | Approve 02B planning specifications | Independent artifact review gave a conditional pass. The owner approved the architecture, eight ADRs, receipt schema and threat model for planning, subject to F-01–F-04 documentation corrections and tracking F-05–F-08 as unresolved. Runtime acceptance, independent publication review and subsequent package authorization remain separate. The owner authorized exactly one documentation commit and ordinary push to main after static checks. [Session 010](../evidence/sessions/010-plan-architecture-privacy.md#finalization-continuation--15-december-2026). |
+| Decision | Preserve shared release gates and scope | Standalone fallback requires independent validation of applicable shared safeguards and frozen criteria plus subsequent owner review. Comparison depends on controlled timing, required fixture coverage, matching conditions, marker integrity and the oracle. Stage 02C, 02D and Build remain unauthorized. [Release gates](02-plan/threat-model.md#109-release-blocking-conditions). |
+
 ## Entry format
 
 For each new entry, include date, type (`Decision`, `Assumption`, or `Open question`), the item, rationale/evidence, consequences, and status. Link supporting research or evidence where available. Record superseded decisions rather than silently rewriting history.
