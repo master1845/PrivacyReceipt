@@ -1,6 +1,6 @@
 # Understand closure and Stage 02 handoff
 
-15 December 2026. The owner approved formal Stage 01 — Understand closure, the revised MVP and the Stage 01C findings subject to runtime validation. Stage 02 — Plan awaits explicit authorization.
+15 December 2026. The owner approved formal Stage 01 — Understand closure, the revised MVP and the Stage 01C findings subject to runtime validation. At closure, Stage 02 required separate authorization. The later Plan authorization is recorded in the [decision log](../DECISIONS.md#stage-02a-authorization-and-schedule--15-december-2026).
 
 - **Problem.** People checking a website's consent choices may struggle to tell which external domains appeared in browser observations, whether that changed across choices, and what they can conclude.
 - **Approved initial audience.** Chrome-based manual QA testers and web developers. The three retained questionnaire summaries do not establish recurring demand or an underserved segment. Outreach is closed. [Discovery](discovery.md).

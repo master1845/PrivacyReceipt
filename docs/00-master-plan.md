@@ -1,6 +1,6 @@
 # PrivacyReceipt — Revised master plan
 
-Version 1.0 | 15 December 2026 | Stage 01 complete and owner-approved, Stage 02 awaiting authorization
+Version 1.2 | 15 December 2026 | Stage 02 in progress, 02A complete and owner-approved
 
 ## Authority and scope
 
@@ -46,8 +46,8 @@ Dates are participant-approved December 2026 working windows, subject to feasibi
 |---|---|---|
 | 15 | 00 — Foundation and Project Recovery | Complete. History, environment, roadmap and evidence reviewed and approved. |
 | 15–16 | 01 — Understand | Complete and owner-approved. [Closure and handoff](01-understand/closure.md) record findings, acceptance criteria and open validation gates. |
-| 17–18 | 02 — Plan | Awaiting authorization. Reviewed PRD, architecture, threat model, wireframes and backlog. |
-| 19–21 | 03 — Build | Incremental MVP with relevant automated checks and recorded decisions. Cut optional features if needed. |
+| 15–16 | 02 — Plan | In progress. 02A PRD and wireframes complete and owner-approved. Reviewed PRD, architecture, threat model, wireframes and backlog remain required. |
+| 17–21 | 03 — Build | Separate explicit authorization required. Incremental MVP with relevant automated checks and recorded decisions. |
 | 22 | 04 — Test | Controlled fixture, browser, privacy and performance checks with actual results and limitations. |
 | 23 | 05 — Review | Record security and accessibility review and disposition of findings; genuine Codex review if available. |
 | 24 | 06 — Document | Setup, privacy and security guidance, methodology, limitations and evidence index. |
@@ -56,11 +56,20 @@ Dates are participant-approved December 2026 working windows, subject to feasibi
 | 27 | Submission target | Review public access, evidence and official requirements before any authorized submission. |
 | 28 | Possible buffer | Use only if the official cutoff permits. |
 
-Testing, review and documentation may accompany work throughout. Formal stage gates remain sequential. The compressed schedule is a risk. Prioritise core receipt and controlled consent comparison, and defer scoring, history and PDF if necessary.
+Testing, review and documentation may accompany work throughout. Formal stage gates remain sequential. The frozen MVP governs implementation scope. It includes explicit local receipt saving and deletion. Broader receipt history, privacy scoring, PDF or printable reports, and previously proposed features outside the frozen scope are deferred beyond the current MVP. The compressed schedule is subject to the existing acceptance criteria, privacy safeguards and evidence integrity. Preserve usable standalone receipts if reliable controlled comparison cannot be demonstrated.
+
+On 15 December 2026, the owner approved moving Plan from 17–18 to 15–16 December and Build from 19–21 to 17–21 December. All subsequent dates and existing exit criteria remain in force. Build requires separate explicit owner authorization. Frozen MVP scope and acceptance criteria, engineering quality, privacy safeguards and evidence integrity govern the work. See the [decision log](DECISIONS.md#stage-02a-authorization-and-schedule--15-december-2026) and [Session 009](../evidence/sessions/009-plan-product-ux.md).
 
 ## Stage 01 handoff
 
-See the [owner-approved Understand closure and handoff](01-understand/closure.md) for the initial target, approved methodology, acceptance criteria and outstanding runtime gates. Stage 02 may begin only on explicit owner authorization.
+See the [owner-approved Understand closure and handoff](01-understand/closure.md) for the initial target, approved methodology, acceptance criteria and outstanding runtime gates. On 15 December 2026 the owner authorized Stage 02 and limited Session 009 to 02A.
+
+## Stage 02 work packages
+
+- **02A — Product Requirements and UX.** [PRD](02-plan/product-requirements.md) and [wireframes](02-plan/ux-wireframes.md) complete and owner-approved. The larger extension-owned view is an approved UX proposal pending architecture feasibility review.
+- **02B — Architecture and Privacy Design.** Pending separate explicit owner authorization.
+- **02C — Testing and Implementation Strategy.** Pending.
+- **02D — Plan Review and Closure.** Pending.
 
 ## Evidence and open risks
 

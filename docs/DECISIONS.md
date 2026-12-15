@@ -88,6 +88,22 @@ These decisions supersede the pending approvals and provisional schedule status 
 | Decision | Comparison defaults and acceptance criteria | Two fresh normal Chrome profile pairs in opposite run order, with ten-second observation windows as the initial default. Owner approved all ten [MVP acceptance criteria](01-understand/mvp-requirements.md#acceptance-checks). Runtime verification remains outstanding. |
 | Decision | Fallback and classification | Use standalone receipts if controlled comparison proves unreliable. Start with independently authored synthetic fixture labels. External datasets require verified licensing and matching. |
 
+## Stage 02A authorization and schedule — 15 December 2026
+
+| Type | Item | Rationale, consequence and status |
+|---|---|---|
+| Decision | Authorize Stage 02 — Plan and scope Session 009 to 02A | The owner explicitly authorized Plan and requested product requirements, UX, tracking and documentation verification for this session. The 02A artifacts await owner review. Packages 02B–02D remain pending. Stage 03 requires separate explicit owner authorization. [Session 009](../evidence/sessions/009-plan-product-ux.md). |
+| Decision | Accelerate the Plan and Build schedule | On 15 December the owner approved 15–16 December 2026 for Plan and 17–21 December 2026 for Build, superseding the prior 17–18 and 19–21 windows. Test through Automate stay 22–26 December, the internal submission target stays 27 December, and the expected 28 December deadline remains unverified. All exit criteria and frozen MVP scope and acceptance criteria remain mandatory. The new dates are subject to engineering quality, privacy safeguards and evidence integrity. Build authorization remains a separate gate. [Roadmap](00-master-plan.md#roadmap-and-gates). |
+| Assumption | Separate compact capture controls from receipt and comparison views | The 02A proposal uses the popup for permission and capture status, with a larger extension-owned view for tables and explicit file/record actions. The UX proposal keeps usable standalone receipts when pairing fails. Owner review and 02B architecture validation are pending. [Wireframes](02-plan/ux-wireframes.md). |
+| Open question | Capture continuity, pairing and safe transfer design | 02B must resolve grants, tab/document boundaries, worker recovery, marker/phase timing, receipt validation and local deletion. 02C must plan fixture plus negative-case verification and evidence for all ten frozen checks. [Open questions](02-plan/product-requirements.md#open-questions-and-dependencies). |
+
+## Stage 02A final approval — 15 December 2026
+
+| Type | Item | Rationale, consequence and status |
+|---|---|---|
+| Decision | Approve and finalize Stage 02A | An independent ChatGPT review of the owner-review export found no blocking defect and identified F-01 through F-03. The owner approved 02A, authorized the three findings and corresponding records, and authorized one documentation commit and ordinary push to GitHub main after successful verification. Stage 02 remains in progress. 02B requires separate explicit authorization, 02C and 02D are pending, and Stage 03 remains unauthorized. [Session 009](../evidence/sessions/009-plan-product-ux.md#finalization-continuation--15-december-2026). |
+| Decision | Approve the UX proposal within the frozen scope | The larger extension-owned receipt and comparison view is approved as a UX proposal, with technical feasibility pending 02B review. The existing frozen scope, acceptance criteria, schedule and standalone fallback govern. [Wireframes](02-plan/ux-wireframes.md) and [roadmap](00-master-plan.md). |
+
 ## Entry format
 
 For each new entry, include date, type (`Decision`, `Assumption`, or `Open question`), the item, rationale/evidence, consequences, and status. Link supporting research or evidence where available. Record superseded decisions rather than silently rewriting history.

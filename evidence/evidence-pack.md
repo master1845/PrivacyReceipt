@@ -1,6 +1,6 @@
 # Evidence Pack Index
 
-Stages 00 and 01 are complete with owner approval. Stage 02 awaits explicit authorization. Official contest rules remain unverified. Previous Codex session evidence is unavailable, according to the participant. The two December 3 commits establish project history.
+Stages 00 and 01 are complete with owner approval. Stage 02 is in progress and Stage 02A is complete and owner-approved. Official contest rules remain unverified. Pre-recovery Codex session evidence is unavailable, according to the participant. The two December 3 commits establish project history.
 
 ## Session records
 
@@ -20,7 +20,9 @@ Add one record per actual Codex work session under `sessions/`, using [`SESSION_
 
 [Stage 01D + 01E Understand closure](sessions/007-understand-closure.md) records the scope approval, methodology, readiness checks and handoff.
 
-[Stage 01 final closure](sessions/008-understand-final-publication.md) records owner approval and pre-publication checks.
+[Stage 01 final closure](sessions/008-understand-final-publication.md) records owner approval and pre-publication checks. Session 009 records the later participant-reported confirmation of Session 008 model and effort.
+
+[Stage 02A product requirements and UX](sessions/009-plan-product-ux.md) records Stage 02 authorization, the approved schedule change, planning checks, independent artifact review, owner approval and the publication handoff. See the [original planning prompt](prompts/009-plan-product-ux.md).
 
 ## Screenshots
 
@@ -34,11 +36,12 @@ See [`model-usage.md`](model-usage.md) for session-specific settings and their p
 
 | Evidence item | Location | Status |
 |---|---|---|
-| Session records | `sessions/` | Stage 00 through final Stage 01 closure recorded. Earlier evidence is unavailable. |
+| Session records | `sessions/` | Stage 00 through Stage 02A recorded. Pre-recovery evidence is unavailable. |
 | Screenshots | `screenshots/` | None recorded |
 | Research / discovery | [Stage 01 discovery](../docs/01-understand/discovery.md) | Working hypotheses, proposed protocol, three retained participant-supplied summaries and primary-source competitor comparison. |
 | Browser and dataset feasibility | [Stage 01C review](../docs/01-understand/technical-feasibility.md) | Documentation-based feasibility and licensing. Runtime checks are proposed. |
 | Understand closure and handoff | [Stage 01 closure](../docs/01-understand/closure.md) | Owner-approved scope, protocol and acceptance checks. Runtime gates remain open. |
+| Product requirements and UX | [PRD](../docs/02-plan/product-requirements.md) and [wireframes](../docs/02-plan/ux-wireframes.md) | Ten frozen requirements mapped to planned behavior and verification, with 18 proposed views. Owner-approved. Architecture feasibility and runtime verification remain pending. |
 | Verification logs | Session records | Local inspection, live remote checks and documentation checks summarized in session records |
 | Git commit references | Git history | Original December 3 commits preserved. Stage 00 finalization commit `3efeeb5f7e682e0d3b619ff05264db630bdc3347` verified locally and on GitHub. |
 

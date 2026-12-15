@@ -4,9 +4,10 @@
 - **Date and time (include time zone):** 15 December 2026, 20:53:59 Asia/Kolkata (UTC+05:30) at workspace inspection.
 - **Lifecycle stage:** 01 — Understand.
 - **Task objective:** Apply final owner approvals, reconcile the documentation, verify the publication set and publish the reviewed Stage 01 documents to GitHub main.
-- **Actual model used:** Unrecorded — verify
-- **Actual reasoning effort:** Unrecorded — verify
-- **Justification for model selection:** The owner recommended GPT 6.2 Sol and Medium. Actual settings and selection rationale remain unconfirmed.
+- **Actual model used:** GPT-6.2 Sol, participant-reported confirmation.
+- **Actual reasoning effort:** Medium, participant-reported confirmation.
+- **Justification for model selection:** The owner recommended GPT 6.2 Sol and Medium. The actual selection rationale remains unrecorded.
+- **Metadata correction:** On 15 December 2026, the owner confirmed actual settings during [Session 009](009-plan-product-ux.md). The prior fields were marked unrecorded. This correction records participant-reported metadata.
 - **Prompt (verbatim or linked record):** Owner's “PrivacyReceipt — Stage 01 Final Closure and GitHub Publication” request in this thread. A shareable prompt link is unrecorded.
 - **Codex capabilities used:** PowerShell and ripgrep for inspection and verification, Git for repository checks and authorized publication operations, GitHub connector for live branch lookup, and Markdown patch editing.
 - **Files changed:** Updated the project instructions, revised roadmap, progress, decisions, consent methodology, MVP requirements, closure, evidence index and model usage log. Added this record. The reviewed publication set also includes the outstanding Stage 01 documentation and sessions 004–007.

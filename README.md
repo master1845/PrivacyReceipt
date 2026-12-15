@@ -1,10 +1,10 @@
 # PrivacyReceipt
 
-PrivacyReceipt explores how a browser extension could turn website network activity into understandable, evidence-backed privacy receipts and reproducible cookie-consent comparisons. The product hypothesis and proposed MVP are documented in [`PROJECT_PLAN.md`](PROJECT_PLAN.md); they are not validated findings.
+PrivacyReceipt explores how a Chrome extension could summarize observable request attempts in local receipts and support controlled consent comparisons. The [owner-approved MVP](docs/01-understand/mvp-requirements.md) defines the scope and acceptance checks. Demand and runtime behavior remain unverified.
 
 ## Development status
 
-**Stage 00 — Foundation and Project Recovery (complete).** Stage 01 — Understand has not started and requires explicit authorization in a separate Codex thread. Research, feasibility checks and user input remain outstanding.
+**Stage 02 — Plan (authorized).** Stages 00 and 01 are complete with owner approval. The [02A product requirements](docs/02-plan/product-requirements.md) and [UX wireframes](docs/02-plan/ux-wireframes.md) are complete and owner-approved. 02B and Stage 03 — Build require separate explicit authorization.
 
 The project is a solo entry in the Build with Codex One-Month Challenge. The internal submission target is 27 December 2026; the expected official deadline of 28 December 2026 remains unconfirmed.
 
