@@ -1,16 +1,26 @@
 # Evidence Pack Index
 
-Status: Stage 00 is complete with participant approval. Recovery, closure checks and finalization are recorded below. Previous Codex session evidence is unavailable, according to the participant. The two December 3 commits remain in Git history and do not establish what occurred in earlier Codex sessions. No research findings or competition compliance have been verified.
+Stages 00 and 01 are complete with owner approval. Stage 02 awaits explicit authorization. Official contest rules remain unverified. Previous Codex session evidence is unavailable, according to the participant. The two December 3 commits establish project history.
 
 ## Session records
 
 Add one record per actual Codex work session under `sessions/`, using [`SESSION_TEMPLATE.md`](SESSION_TEMPLATE.md). Leave unavailable or unverified details explicitly marked **Unrecorded — verify**. Do not reconstruct model, reasoning, prompts, commands, or outputs from memory as if they were logged.
 
-Current record: [Stage 00 recovery](sessions/001-foundation-recovery.md). This is a written session summary of observed work. No earlier session record was recovered or reconstructed.
+[Stage 00 recovery](sessions/001-foundation-recovery.md) is a written session summary of observed work. No earlier session record was recovered or reconstructed.
 
 [Stage 00 closure checks](sessions/002-foundation-closure.md) record the live remote verification and final review checks.
 
 [Stage 00 finalization](sessions/003-foundation-finalization.md) records the participant's approved decisions and documentation closure work.
+
+[Stage 01A kickoff](sessions/004-understand-kickoff.md) records the repository verification, problem hypotheses and prepared interview protocol.
+
+[Stage 01B validation closure and competitor research](sessions/005-understand-validation-competitors.md) records the evidence source, research methods and outstanding questions.
+
+[Stage 01C browser and dataset feasibility](sessions/006-understand-browser-dataset-feasibility.md) records source review, permission and isolation constraints, licensing and scope proposals.
+
+[Stage 01D + 01E Understand closure](sessions/007-understand-closure.md) records the scope approval, methodology, readiness checks and handoff.
+
+[Stage 01 final closure](sessions/008-understand-final-publication.md) records owner approval and pre-publication checks.
 
 ## Screenshots
 
@@ -18,17 +28,19 @@ Place only relevant, reviewed screenshots in `screenshots/`. Use descriptive fil
 
 ## Model usage
 
-See [`model-usage.md`](model-usage.md). The participant reported the recovery and closure model and effort. Identical settings across both sessions remain unverified. Record the selection rationale as participant approved.
+See [`model-usage.md`](model-usage.md) for session-specific settings and their provenance.
 
 ## Evidence inventory
 
 | Evidence item | Location | Status |
 |---|---|---|
-| Session records | `sessions/` | Stage 00 recovery, closure and finalization recorded; earlier evidence unavailable |
+| Session records | `sessions/` | Stage 00 through final Stage 01 closure recorded. Earlier evidence is unavailable. |
 | Screenshots | `screenshots/` | None recorded |
-| Research / discovery | `../docs/01-understand/` | Not yet created |
-| Verification logs | Session records | Local inspection, live remote checks and documentation checks summarized in Stage 00 records |
-| Git commit references | Git history | Original December 3 commits preserved; finalization commit identifiable by its message |
+| Research / discovery | [Stage 01 discovery](../docs/01-understand/discovery.md) | Working hypotheses, proposed protocol, three retained participant-supplied summaries and primary-source competitor comparison. |
+| Browser and dataset feasibility | [Stage 01C review](../docs/01-understand/technical-feasibility.md) | Documentation-based feasibility and licensing. Runtime checks are proposed. |
+| Understand closure and handoff | [Stage 01 closure](../docs/01-understand/closure.md) | Owner-approved scope, protocol and acceptance checks. Runtime gates remain open. |
+| Verification logs | Session records | Local inspection, live remote checks and documentation checks summarized in session records |
+| Git commit references | Git history | Original December 3 commits preserved. Stage 00 finalization commit `3efeeb5f7e682e0d3b619ff05264db630bdc3347` verified locally and on GitHub. |
 
 ## Before public submission
 

@@ -45,8 +45,48 @@ These decisions supersede the pending approvals and provisional schedule status 
 | Decision | Provisional MVP | User-initiated local monitoring, third-party domains, tracker classification with provenance, cookie metadata without raw values, readable receipts, controlled before/accept/reject comparison, interactive domain graph, JSON export, local storage and deletion. Validate in Stage 01. |
 | Decision | Stretch and deferred scope | PDF/printable reports, history, website comparison and scoring are stretch. Fingerprinting detection, privacy policy analysis, personal data exposure detection and tracker blocking are deferred. Supersedes the original feature priorities. |
 | Decision | License | Preserve the existing MIT license. Check dependency and dataset license compatibility in future work. |
-| Decision | Stage boundary | Stage 00 complete. Stage 01 not started; explicit authorization in a separate Codex thread is required. |
+| Decision | Stage boundary at foundation closure | At Stage 00 closure, the owner required separate authorization for Stage 01. Subsequent approvals are recorded below. |
 | Decision | Model selection rationale | Participant approved Medium effort for recovery, Git verification, documentation reconciliation and evidence preparation. Structured analysis balanced quality, time and resources without complex architecture or implementation. This rationale is participant supplied. Model and effort are participant reported, with uncertainty about identical settings across sessions retained. |
+
+## Stage 01 kickoff — 15 December 2026
+
+| Type | Item | Rationale, consequence and status |
+|---|---|---|
+| Decision | Authorize Stage 01 and scope the kickoff | The participant explicitly authorized Stage 01 in a separate Codex thread. This work package covers repository verification, problem hypotheses and preparation for voluntary interviews. Further work awaits participant review. [Session 004](../evidence/sessions/004-understand-kickoff.md) records the authorization. |
+
+## Stage 01B — 15 December 2026
+
+| Type | Item | Rationale, consequence and status |
+|---|---|---|
+| Decision | Close further questionnaire follow-up and interviews | The participant ended outreach due to the compressed schedule. Retain three de-identified summaries. Exclude P02 from human research evidence based on the participant's concern about possible AI generation. Its origin is unverified. See the [questionnaire evidence](01-understand/discovery.md#stage-01b-questionnaire-findings). |
+| Assumption | A guided browser-local consent comparison may reduce manual QA effort | The comparison, readable receipt and local processing each have documented precedents. Workflow advantage and demand remain unvalidated. The scope reductions in the [assessment](01-understand/discovery.md#differentiation-assessment) await participant review. |
+| Open question | Formal competition rules and deadline | The public organizer page confirms the contest exists. Formal eligibility, submission details and cutoff remain open. See [competition requirements](CONTEST_REQUIREMENTS.md#source-and-status). |
+
+## Stage 01C feasibility proposals — 15 December 2026
+
+| Type | Item | Rationale, consequence and status |
+|---|---|---|
+| Assumption | Tab-scoped passive observation with explicit host grants | Chrome documents dual host access for subresources. Start with known hosts and describe coverage. General discovery requires broader access and remains conditional on permission and runtime verification. |
+| Assumption | Matched fresh normal profiles for consent comparisons | Propose manual accept and reject runs with separate baselines and a receipt per profile. Shared tabs do not provide independent cookie state. Stage 01D would review methodology and measurable criteria. |
+| Open question | Tracker data rights and coverage | Evaluate a narrow, separately licensed EasyPrivacy subset under the CC option. Prefer unclassified live domains and a synthetic fixture list if provenance, distribution terms or matching quality remain unresolved. |
+| Assumption | Smaller receipt workflow | Propose a domain comparison table and optional sanitized JSON. Defer cookie inspection, incognito support and the network graph. Scope awaits participant approval. See the [technical feasibility review](01-understand/technical-feasibility.md). |
+
+## Stage 01D + 01E approvals — 15 December 2026
+
+| Type | Item | Rationale, consequence and status |
+|---|---|---|
+| Decision | Approve Stage 01C findings and combine Stage 01D + 01E | The owner approved the documented feasibility findings subject to runtime validation, and authorized one combined session. The final Stage 01 gate and Stage 02 authorization remain separate. |
+| Decision | Freeze the revised MVP | The owner approved the [Stage 01 MVP scope](01-understand/mvp-requirements.md#owner-approved-scope), superseding the Stage 00 provisional feature scope. Cross-profile JSON export and import are included. External datasets remain optional. Standalone receipts remain the fallback for an unreliable comparison. |
+| Assumption | Initial target and protocol defaults | Manual Chrome QA is the proposed initial target. Two fresh profile pairs in opposite order and 10-second windows are proposed defaults pending review and runtime verification. [Closure](01-understand/closure.md) and [consent methodology](01-understand/consent-methodology.md). |
+
+## Stage 01 final approval — 15 December 2026
+
+| Type | Item | Rationale, consequence and status |
+|---|---|---|
+| Decision | Close Stage 01 — Understand | Owner approved the final documentation and recommendations and authorized the closure commit and an ordinary push to `origin/main`. Stage 02 — Plan awaits explicit authorization. |
+| Decision | Initial audience | Chrome-based manual QA testers and web developers. This is approved product targeting. User demand remains unvalidated. |
+| Decision | Comparison defaults and acceptance criteria | Two fresh normal Chrome profile pairs in opposite run order, with ten-second observation windows as the initial default. Owner approved all ten [MVP acceptance criteria](01-understand/mvp-requirements.md#acceptance-checks). Runtime verification remains outstanding. |
+| Decision | Fallback and classification | Use standalone receipts if controlled comparison proves unreliable. Start with independently authored synthetic fixture labels. External datasets require verified licensing and matching. |
 
 ## Entry format
 

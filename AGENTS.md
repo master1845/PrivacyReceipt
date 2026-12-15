@@ -2,14 +2,14 @@
 
 ## Project context
 - This is a solo-developed entry for the Build with Codex One-Month Challenge.
-- Read `PROJECT_PLAN.md` before every major task. Treat it as a proposed baseline; record corrections and material decisions in `docs/DECISIONS.md`.
+- Read `PROJECT_PLAN.md` before every major task as the historical baseline. Use the revised `docs/00-master-plan.md`, owner-approved `docs/DECISIONS.md` entries and frozen `docs/01-understand/mvp-requirements.md` for current scope and gates. Record material decisions in `docs/DECISIONS.md`.
 - Preserve the participant's ownership of decisions and keep evidence attributable to actual work.
 - Never include confidential employer code, customer data, passwords, authentication tokens, raw cookie values, or sensitive browsing data.
 
 ## Lifecycle boundaries
 - Follow the eight lifecycle stages in order: Understand, Plan, Build, Test, Review, Document, Ship, Automate.
 - Work only within the current stage unless the participant explicitly approves moving forward. Do not start later-stage deliverables merely because they appear in the roadmap.
-- Stage 00 — Foundation and Project Recovery is complete. Start Stage 01 — Understand only after explicit participant authorization in a separate Codex thread. Do not implement application code or install dependencies as part of foundation work.
+- Stage 00 — Foundation and Project Recovery and Stage 01 — Understand are complete with owner approval. Stage 02 — Plan awaits explicit owner authorization. Current status is recorded in `docs/PROGRESS.md`.
 - Record progress, assumptions, limitations, blockers, and material decisions. Do not treat hypotheses, proposed targets, or plans as verified findings.
 
 ## Privacy and evidence

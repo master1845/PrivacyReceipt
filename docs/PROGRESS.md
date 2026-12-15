@@ -1,12 +1,12 @@
 # Project Progress
 
-Updated: 15 December 2026. Stage 00 is complete with participant approval. Stage 01 has not started and requires explicit authorization in a separate Codex thread. Status reflects local inspection and recorded evidence.
+Updated 15 December 2026. Stage 00 and Stage 01 are complete with owner approval. Stage 02 awaits explicit authorization.
 
 | Stage | Status | Scope / exit gate | Notes |
 |---|---|---|---|
 | 00 — Foundation and Project Recovery | Complete | Inspect history and environment, reconcile roadmap, record evidence gaps and current session | Participant approved closure. See [session 002](../evidence/sessions/002-foundation-closure.md) and [finalization](../evidence/sessions/003-foundation-finalization.md). |
-| 01 — Understand | Not started | Problem hypothesis, interviews, competitor matrix, API/dataset feasibility, risks, measurable MVP; sources and unknowns recorded | Prepared for handoff. Research, feasibility work and validation remain outstanding. Explicit approval required. |
-| 02 — Plan | Not started | PRD, architecture, threat model, wireframes, backlog; decisions reviewed | Await Stage 01 completion and participant approval. |
+| 01 — Understand | Complete, owner-approved | Problem hypothesis, user input, competitor comparison, API/dataset feasibility, risks and measurable MVP criteria | [Closure and handoff](01-understand/closure.md) record the approved scope, methodology, criteria and outstanding runtime gates. |
+| 02 — Plan | Not started | PRD, architecture, threat model, wireframes, backlog; decisions reviewed | Await explicit owner authorization. |
 | 03 — Build | Not started | Implement MVP incrementally with commits and tests | No application code or dependencies added. Requires approval to advance. |
 | 04 — Test | Not started | Fixture, unit, integration, browser, privacy, and performance checks; document failures | Run during development as appropriate; formal stage not started. |
 | 05 — Review | Not started | Genuine Codex review if available; security and accessibility checks; resolve findings | No review evidence recorded. |
@@ -24,4 +24,4 @@ Testing, review, documentation, and evidence may be captured throughout later wo
 
 See [`docs/CONTEST_REQUIREMENTS.md`](CONTEST_REQUIREMENTS.md) and [`evidence/evidence-pack.md`](../evidence/evidence-pack.md).
 
-The original dates and Stage 01 status in `PROJECT_PLAN.md` are superseded by the approved [revised roadmap](00-master-plan.md). Stage 01 requires separate authorization.
+The approved [revised roadmap](00-master-plan.md) supersedes the original dates and statuses in the historical `PROJECT_PLAN.md`.
