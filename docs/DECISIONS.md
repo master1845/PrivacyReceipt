@@ -134,6 +134,22 @@ These decisions supersede the pending approvals and provisional schedule status 
 | Decision | Approve Stage 02C planning specifications and bounded publication | The owner accepted the independent conditional review and approved eight experiments, 22 test families and 17 backlog items as planning specifications. 02C-F01–F04 are addressed in documentation. 02C-F05–F08 and corresponding 02B obligations remain unresolved. One documentation commit and ordinary push were authorized after static verification. Independent publication verification and formal owner closure remain separate. 02D, Session 012 and Build remain unauthorized. [Session 011 continuation](../evidence/sessions/011-plan-testing-implementation-strategy.md#finalization-continuation--16-december-2026). |
 | Assumption | Reconcile calendar effort without changing the approved dates | The unchanged backlog sums to 40–82 person-hours, including first feasibility effort. The prior daily ranges summed to 39–76 without a work-item allocation ledger. The clarified effort allocation counts each item once, preserves checkpoints and leaves Build high risk until real capacity and feasibility are established. [Build plan](02-plan/implementation-strategy.md#98-five-day-build-plan). |
 
+## Stage 02C closure and 02D authorization — 16 December 2026
+
+| Type | Item | Rationale, consequence and status |
+|---|---|---|
+| Decision | Close 02C and adopt the verified publication baseline | The owner acknowledged independent published-commit verification and formally closed 02C. Commit `944a872baa0c36fdf88e5b277164035ec5efbbdf` is the Session 012 baseline. 02C-F05–F08 and the corresponding 02B obligations remain unresolved. [Session 011 acknowledgment](../evidence/sessions/011-plan-testing-implementation-strategy.md#subsequent-model-confirmation-and-02c-closure--16-december-2026). |
+| Decision | Authorize 02D documentation only | Session 012 is authorized for integrated Plan review, Build-readiness assessment, a closure proposal and the confirmed Session 011 finalization metadata append. No staging, commit, push, application work, final dependency selection or runtime tests. Stage 02 remains open and Build/Session 013 remain unauthorized. [Session 012](../evidence/sessions/012-plan-review-closure.md). |
+| Assumption | Propose a narrow Build decision gate | Initial tooling and synthetic feasibility scope are candidates for separate owner authorization after Plan closure. Uncertain shared capture blocks dependent work, and controlled-only failures cannot waive shared gates. Capacity remains high risk. [Proposed gate](02-plan/build-readiness.md#911-proposed-session-013-authorization-boundary). |
+
+## Stage 02D conditional approval and authorized publication — 16 December 2026
+
+| Type | Item | Rationale, consequence and status |
+|---|---|---|
+| Decision | Approve 02D subject to bounded finalization | The owner accepted the independent Conditional Pass and authorized documentation findings 02D-F01–F04, one documentation-only commit and one ordinary push to main after static checks. 02D-F05–F09 remain open. Independent publication verification and explicit acknowledgment are required before formal 02D and Stage 02 closure. [Session 012 continuation](../evidence/sessions/012-plan-review-closure.md#finalization-continuation--16-december-2026). |
+| Decision | Confirm 40 focused Build hours | Confirmed 8 h/day on Dec 17–21. Approved dates and 40–82 h workload estimate unchanged. No delivery commitment. The proposed 8 h reserve, daily go/no-go, contingencies and Session 013 timeboxes require separate owner approval. [Build readiness](02-plan/build-readiness.md#913-build-capacity-and-schedule-assessment). |
+| Decision | Preserve separate Build approvals | Neither proposed checkpoint is authorized. After formal Plan closure, separately authorize the decision-only checkpoint and then decide whether to approve the exact environment, tools, permissions and probe scope. All engineering and competition obligations remain open. |
+
 ## Entry format
 
 For each new entry, include date, type (`Decision`, `Assumption`, or `Open question`), the item, rationale/evidence, consequences, and status. Link supporting research or evidence where available. Record superseded decisions rather than silently rewriting history.
