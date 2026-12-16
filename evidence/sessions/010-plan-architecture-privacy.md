@@ -1156,3 +1156,10 @@ Do not perform additional edits, commits or pushes after the authorized publicat
 
 If any part of the process fails, report the actual state rather than presenting an incomplete operation as successful.
 `````
+
+
+## Subsequent metadata confirmation and closure — 16 December 2026
+
+The participant confirmed on 16 December 2026 that the Session 010 finalization continuation used GPT-6.2 Sol at Medium reasoning effort. Actual selection rationale is unrecorded. This supplements the previously unrecorded actual settings above, with participant-reported provenance. The recommended GPT-6.2 Sol and Medium effort and its planning rationale remain separate. Original Session 010 actual settings remain GPT-6.2 Sol and High, participant-confirmed on 15 December 2026, with unrecorded actual rationale.
+
+The owner acknowledged prior independent ChatGPT publication verification of commit 7781aecc9c1c856ca845df5678bbaeda133b26bc on 16 December 2026 and approved formal 02B closure. The verification covered main, parent, message, twelve Markdown paths, 4,209 insertions and 10 deletions, and a single new commit. F-01–F-04 were resolved in documentation and F-05–F-08 remain unresolved verification obligations. The eight ADRs remain approved planning decisions. No runtime acceptance was established. Session 011 was separately authorized for documentation-only 02C. See [Session 011](011-plan-testing-implementation-strategy.md).

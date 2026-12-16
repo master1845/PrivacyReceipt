@@ -119,6 +119,21 @@ These decisions supersede the pending approvals and provisional schedule status 
 | Decision | Approve 02B planning specifications | Independent artifact review gave a conditional pass. The owner approved the architecture, eight ADRs, receipt schema and threat model for planning, subject to F-01–F-04 documentation corrections and tracking F-05–F-08 as unresolved. Runtime acceptance, independent publication review and subsequent package authorization remain separate. The owner authorized exactly one documentation commit and ordinary push to main after static checks. [Session 010](../evidence/sessions/010-plan-architecture-privacy.md#finalization-continuation--15-december-2026). |
 | Decision | Preserve shared release gates and scope | Standalone fallback requires independent validation of applicable shared safeguards and frozen criteria plus subsequent owner review. Comparison depends on controlled timing, required fixture coverage, matching conditions, marker integrity and the oracle. Stage 02C, 02D and Build remain unauthorized. [Release gates](02-plan/threat-model.md#109-release-blocking-conditions). |
 
+## Stage 02B closure and 02C authorization — 16 December 2026
+
+| Type | Item | Rationale, consequence and status |
+|---|---|---|
+| Decision | Close 02B and adopt the verified publication baseline | The owner acknowledged prior independent ChatGPT verification of `7781aecc9c1c856ca845df5678bbaeda133b26bc` and approved formal closure. F-01–F-04 were resolved in documentation. The eight ADRs are approved planning decisions, with F-05–F-08 open and no runtime acceptance. [Session 010](../evidence/sessions/010-plan-architecture-privacy.md). |
+| Decision | Authorize 02C documentation only | The owner authorized Session 011 and the confirmed Session 010 continuation metadata correction. 02C artifacts await independent review and owner approval. 02D, Build, implementation, runtime work, staging, commits and pushes remain unauthorized. [Session 011](../evidence/sessions/011-plan-testing-implementation-strategy.md). |
+| Assumption | Propose risk-first Build and separate formal acceptance | Dependent Build work is gated on explicit risk decisions and shared capture/privacy evidence. The five-day window is a planning constraint with no promise of completion. Toolchain, experiments, backlog and any eligible standalone fallback remain proposals. [Test strategy](02-plan/test-strategy.md) and [implementation strategy](02-plan/implementation-strategy.md). |
+
+## Stage 02C finalization approval — 16 December 2026
+
+| Type | Item | Rationale, consequence and status |
+|---|---|---|
+| Decision | Approve Stage 02C planning specifications and bounded publication | The owner accepted the independent conditional review and approved eight experiments, 22 test families and 17 backlog items as planning specifications. 02C-F01–F04 are addressed in documentation. 02C-F05–F08 and corresponding 02B obligations remain unresolved. One documentation commit and ordinary push were authorized after static verification. Independent publication verification and formal owner closure remain separate. 02D, Session 012 and Build remain unauthorized. [Session 011 continuation](../evidence/sessions/011-plan-testing-implementation-strategy.md#finalization-continuation--16-december-2026). |
+| Assumption | Reconcile calendar effort without changing the approved dates | The unchanged backlog sums to 40–82 person-hours, including first feasibility effort. The prior daily ranges summed to 39–76 without a work-item allocation ledger. The clarified effort allocation counts each item once, preserves checkpoints and leaves Build high risk until real capacity and feasibility are established. [Build plan](02-plan/implementation-strategy.md#98-five-day-build-plan). |
+
 ## Entry format
 
 For each new entry, include date, type (`Decision`, `Assumption`, or `Open question`), the item, rationale/evidence, consequences, and status. Link supporting research or evidence where available. Record superseded decisions rather than silently rewriting history.

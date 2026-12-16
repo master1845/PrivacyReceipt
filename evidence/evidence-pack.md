@@ -26,6 +26,8 @@ Add one record per actual Codex work session under `sessions/`, using [`SESSION_
 
 [Stage 02B architecture and privacy design](sessions/010-plan-architecture-privacy.md) records the approved, independently verified 02A publication baseline, documentation-only authorization, the independent conditional review, owner-approved planning specifications, findings and static verification. Runtime and independent publication verification are separate gates. See the [original architecture prompt](prompts/010-plan-architecture-privacy.md).
 
+[Stage 02C testing and implementation strategy](sessions/011-plan-testing-implementation-strategy.md) records owner acknowledgment of independent 02B publication verification and formal closure, the approved Session 011 baseline and test/backlog designs. The owner approved the 02C planning specifications after independent conditional review and authorized bounded publication. Independent publication verification and formal closure acknowledgment remain separate. Proposed experiments and tests remain Not Run. See the [original Session 011 prompt](prompts/011-plan-testing-implementation-strategy.md).
+
 ## Screenshots
 
 Place only relevant, reviewed screenshots in `screenshots/`. Use descriptive filenames and link them from the associated session record. Review screenshots for credentials, personal data, and sensitive browsing details before retaining or publishing them.
@@ -38,13 +40,14 @@ See [`model-usage.md`](model-usage.md) for session-specific settings and their p
 
 | Evidence item | Location | Status |
 |---|---|---|
-| Session records | `sessions/` | Stage 00 through Session 010 recorded. Pre-recovery evidence is unavailable. |
+| Session records | `sessions/` | Stage 00 through Session 011 recorded. Pre-recovery evidence is unavailable. |
 | Screenshots | `screenshots/` | None recorded |
 | Research / discovery | [Stage 01 discovery](../docs/01-understand/discovery.md) | Working hypotheses, proposed protocol, three retained participant-supplied summaries and primary-source competitor comparison. |
 | Browser and dataset feasibility | [Stage 01C review](../docs/01-understand/technical-feasibility.md) | Documentation-based feasibility and licensing. Runtime checks are proposed. |
 | Understand closure and handoff | [Stage 01 closure](../docs/01-understand/closure.md) | Owner-approved scope, protocol and acceptance checks. Runtime gates remain open. |
 | Product requirements and UX | [PRD](../docs/02-plan/product-requirements.md) and [wireframes](../docs/02-plan/ux-wireframes.md) | Ten frozen requirements mapped to planned behavior and verification, with 18 proposed views. Owner-approved. Architecture feasibility and runtime verification remain pending. |
 | Architecture and privacy design | [Architecture](../docs/02-plan/architecture.md), [receipt schema](../docs/02-plan/receipt-schema.md) and [threat model](../docs/02-plan/threat-model.md) | Owner-approved planning specifications. F-01–F-04 addressed in documentation. F-05–F-08 remain verification obligations. |
+| Testing and implementation strategy | [Test strategy](../docs/02-plan/test-strategy.md) and [implementation strategy](../docs/02-plan/implementation-strategy.md) | Owner-approved planning specifications, with 02C-F01–F04 addressed in documentation. 02C-F05–F08 and corresponding 02B obligations remain unverified. |
 | Verification logs | Session records | Local inspection, live remote checks and documentation checks summarized in session records |
 | Git commit references | Git history | Original December 3 commits preserved. Stage 00 finalization commit `3efeeb5f7e682e0d3b619ff05264db630bdc3347` verified locally and on GitHub. |
 

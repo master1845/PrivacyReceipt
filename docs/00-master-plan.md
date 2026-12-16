@@ -1,6 +1,6 @@
 # PrivacyReceipt — Revised master plan
 
-Version 1.4 | 15 December 2026 | Stage 02 in progress, 02A published and 02B planning specifications owner-approved
+Version 1.6 | 16 December 2026 | Stage 02 in progress, 02B closed and 02C planning approved
 
 ## Authority and scope
 
@@ -67,9 +67,9 @@ See the [owner-approved Understand closure and handoff](01-understand/closure.md
 ## Stage 02 work packages
 
 - **02A — Product Requirements and UX.** [PRD](02-plan/product-requirements.md) and [wireframes](02-plan/ux-wireframes.md) complete and owner-approved. The larger extension-owned view is an approved UX proposal pending architecture feasibility review.
-- **02B — Architecture and Privacy Design.** Authorized for Session 010 documentation only. [Architecture](02-plan/architecture.md), [receipt contract](02-plan/receipt-schema.md) and [threat model](02-plan/threat-model.md) are finalized and owner-approved as planning specifications. Runtime verification and independent publication review are separate gates. [Session 010](../evidence/sessions/010-plan-architecture-privacy.md) records the approved 02A publication baseline and open runtime gates.
-- **02C — Testing and Implementation Strategy.** Pending.
-- **02D — Plan Review and Closure.** Pending.
+- **02B — Architecture and Privacy Design.** Formally closed by the owner on 16 December 2026 after acknowledgment of independent publication verification at `7781aecc9c1c856ca845df5678bbaeda133b26bc`. [Architecture](02-plan/architecture.md), [receipt contract](02-plan/receipt-schema.md) and [threat model](02-plan/threat-model.md) govern planning. F-01–F-04 were resolved in documentation, all eight ADRs remain approved planning decisions, and F-05–F-08 and runtime acceptance remain open.
+- **02C — Testing and Implementation Strategy.** Session 011 authorized for documentation only. The [test strategy](02-plan/test-strategy.md) and [implementation strategy](02-plan/implementation-strategy.md) are owner-approved, with documentation findings 02C-F01–F04 addressed. 02C-F05–F08 and existing 02B runtime obligations remain open. The owner authorized one documentation publication. Independent publication verification and formal closure acknowledgment are separate.
+- **02D — Plan Review and Closure.** Not authorized.
 
 ## Evidence and open risks
 

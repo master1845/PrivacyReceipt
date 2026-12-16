@@ -9,7 +9,7 @@
 ## Lifecycle boundaries
 - Follow the eight lifecycle stages in order: Understand, Plan, Build, Test, Review, Document, Ship, Automate.
 - Work only within the current stage unless the participant explicitly approves moving forward. Do not start later-stage deliverables merely because they appear in the roadmap.
-- Stage 00 — Foundation and Project Recovery and Stage 01 — Understand are complete with owner approval. Stage 02 — Plan is in progress and 02A is owner-approved. The owner authorized 02B documentation-only planning for Session 010 on 15 December 2026. The owner approved the finalized 02B planning specifications on 15 December 2026, subject to their verification obligations. 02C, 02D and Stage 03 — Build require separate authorization. See `docs/PROGRESS.md` for current status.
+- Stage 00 — Foundation and Project Recovery and Stage 01 — Understand are complete with owner approval. Stage 02 — Plan is in progress. 02A is complete, and the owner formally closed 02B on 16 December 2026 after acknowledging independent publication verification. The owner approved the 02C planning specifications and authorized Session 011 documentation finalization and publication. Independent publication verification and formal 02C closure acknowledgment remain separate gates. 02D and Stage 03 — Build require separate authorization. See `docs/PROGRESS.md` for current status.
 - Record progress, assumptions, limitations, blockers, and material decisions. Do not treat hypotheses, proposed targets, or plans as verified findings.
 
 ## Privacy and evidence
