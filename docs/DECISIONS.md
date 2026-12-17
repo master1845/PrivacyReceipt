@@ -150,6 +150,27 @@ These decisions supersede the pending approvals and provisional schedule status 
 | Decision | Confirm 40 focused Build hours | Confirmed 8 h/day on Dec 17–21. Approved dates and 40–82 h workload estimate unchanged. No delivery commitment. The proposed 8 h reserve, daily go/no-go, contingencies and Session 013 timeboxes require separate owner approval. [Build readiness](02-plan/build-readiness.md#913-build-capacity-and-schedule-assessment). |
 | Decision | Preserve separate Build approvals | Neither proposed checkpoint is authorized. After formal Plan closure, separately authorize the decision-only checkpoint and then decide whether to approve the exact environment, tools, permissions and probe scope. All engineering and competition obligations remain open. |
 
+## Session 015 bounded receipt parser — 17 December 2026
+
+| Type | Item | Rationale, consequence and status |
+|---|---|---|
+| Decision | Authorize the bounded Session 015 implementation package | The owner authorized an offline portion of BLD-001 and BLD-008 on the specified Build baseline using existing Node.js v22.23.4, native JavaScript modules, `node:test` and a locally authored parser candidate with zero external dependencies. The authorization includes an explicit stop for an unresolved formal prerequisite. [Session 015](../evidence/sessions/015-bounded-receipt-parser.md). |
+| Open question | Resolve the Plan closure prerequisite for Build entry | The local checkout matched the approved Session 015 baseline. [Build readiness §9.10](02-plan/build-readiness.md#910-dependency-and-implementation-gate-sequence) places Plan closure before limited Build entry. The [closure checklist](02-plan/closure.md#109-stage-02-closure-checklist) still records independent verification, acknowledgment and formal closure as pending. Session 015 stopped before implementation. The owner reported browser execution suspended, FEAS-002 inconclusive, FEAS-001 held, FEAS-003 gated and PLAN-CONS-001 open. |
+
+## Session 015-R1 Plan closure and Build authorization — 17 December 2026
+
+| Type | Item | Rationale, consequence and status |
+|---|---|---|
+| Decision | Acknowledge publication and close Stage 02D and Stage 02 | The owner acknowledged independent ChatGPT GitHub verification of the published `main` commit `c783e31ecc11bae43dce9ffcb1b8da90e4ba7774` and formally closed both on 17 December. Codex separately matched the exact 13-path inventory and published blob IDs against the local commit. [Closure record](02-plan/closure.md) and [Session 015-R1](../evidence/sessions/015-bounded-receipt-parser.md#session-015-r1--17-december-2026). |
+| Decision | Authorize Stage 03 and resume Session 015 | The owner authorized Build and continuation of the previously approved offline parser and structural-validation slice. Browser experiments remain suspended. FEAS-001 is held, FEAS-002 is inconclusive, FEAS-003 is gated, and PLAN-CONS-001 remains open. The frozen contracts and downstream release gates continue to apply. |
+| Decision | Clarify scope ordering and `domainRev` syntax for the v1 candidate | The owner selected ascending ASCII order by scheme, then host. `domainRev` is 1–32 characters, starts with an ASCII letter or digit, and permits only ASCII letters, digits, dots, underscores and hyphens thereafter. Syntax acceptance leaves revision support to the future domain policy. |
+
+## Session 015 finalization — 17 December 2026
+
+| Type | Item | Rationale, consequence and status |
+|---|---|---|
+| Decision | Approve finalization and one local commit | The owner accepted the independent ChatGPT Conditional Pass, authorized recording the two previously approved clarifications in receipt schema §9.3, and approved one local commit of the twelve named paths after verification. [Review and finalization evidence](../evidence/sessions/015-bounded-receipt-parser.md#session-015-finalization--17-december-2026). |
+
 ## Entry format
 
 For each new entry, include date, type (`Decision`, `Assumption`, or `Open question`), the item, rationale/evidence, consequences, and status. Link supporting research or evidence where available. Record superseded decisions rather than silently rewriting history.

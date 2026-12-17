@@ -2,6 +2,8 @@
 
 16 December 2026 · Proposed for owner review · Stage 03 and Session 013 unauthorized
 
+**Status update — 17 December 2026.** The owner acknowledged independent publication verification, formally closed Plan, and authorized Stage 03 and the bounded offline Session 015 continuation. The assessment below records the 16 December readiness baseline. Browser experiments remain suspended. FEAS-001 is held, FEAS-002 is inconclusive, FEAS-003 is gated, and PLAN-CONS-001 remains open. [Closure](closure.md) and [owner decision](../DECISIONS.md#session-015-r1-plan-closure-and-build-authorization--17-december-2026).
+
 ## 9.1 Purpose and authorization boundary
 
 Assess whether the approved plan is sufficient to request a tightly bounded feasibility investigation. Session 012 grants documentation authority only. Build, Session 013, dependency installation, browser experiments, implementation, Git staging/commit/push and distribution require separate authorization. See the [integrated review](plan-review.md), [implementation strategy](implementation-strategy.md), [test strategy](test-strategy.md) and [proposed closure](closure.md).

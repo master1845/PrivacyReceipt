@@ -1,6 +1,6 @@
 # PrivacyReceipt — Revised master plan
 
-Version 1.8 | 16 December 2026 | Stage 02 in progress, 02A–02C closed, 02D conditionally approved
+Version 1.8 | Status updated 17 December 2026 | Stage 02 closed, Stage 03 authorized
 
 ## Authority and scope
 
@@ -46,8 +46,8 @@ Dates are participant-approved December 2026 working windows, subject to feasibi
 |---|---|---|
 | 15 | 00 — Foundation and Project Recovery | Complete. History, environment, roadmap and evidence reviewed and approved. |
 | 15–16 | 01 — Understand | Complete and owner-approved. [Closure and handoff](01-understand/closure.md) record findings, acceptance criteria and open validation gates. |
-| 15–16 | 02 — Plan | In progress. Owner-approved PRD, wireframes, architecture, threat model and backlog are documented. Independent 02D review returned Conditional Pass and the owner authorized bounded finalization and publication. Independent publication verification and formal closure remain pending. |
-| 17–21 | 03 — Build | Separate explicit authorization required. Incremental MVP with relevant automated checks and recorded decisions. |
+| 15–16 | 02 — Plan | Formally closed 17 December after independent Stage 02D publication verification and owner acknowledgment. |
+| 17–21 | 03 — Build | Authorized 17 December. Session 015 resumes with an offline parser and structural validator. Browser experiments remain suspended. |
 | 22 | 04 — Test | Controlled fixture, browser, privacy and performance checks with actual results and limitations. |
 | 23 | 05 — Review | Record security and accessibility review and disposition of findings; genuine Codex review if available. |
 | 24 | 06 — Document | Setup, privacy and security guidance, methodology, limitations and evidence index. |
@@ -69,7 +69,7 @@ See the [owner-approved Understand closure and handoff](01-understand/closure.md
 - **02A — Product Requirements and UX.** [PRD](02-plan/product-requirements.md) and [wireframes](02-plan/ux-wireframes.md) complete and owner-approved. The larger extension-owned view is an approved UX proposal pending architecture feasibility review.
 - **02B — Architecture and Privacy Design.** Formally closed by the owner on 16 December 2026 after acknowledgment of independent publication verification at `7781aecc9c1c856ca845df5678bbaeda133b26bc`. [Architecture](02-plan/architecture.md), [receipt contract](02-plan/receipt-schema.md) and [threat model](02-plan/threat-model.md) govern planning. F-01–F-04 were resolved in documentation, all eight ADRs remain approved planning decisions, and F-05–F-08 and runtime acceptance remain open.
 - **02C — Testing and Implementation Strategy.** Formally closed on 16 December 2026 after owner acknowledgment of independent publication verification at `944a872baa0c36fdf88e5b277164035ec5efbbdf`. The [test strategy](02-plan/test-strategy.md) and [implementation strategy](02-plan/implementation-strategy.md) are approved. 02C-F05–F08 and corresponding 02B obligations remain open.
-- **02D — Plan Review and Closure.** [Plan review](02-plan/plan-review.md), [Build readiness](02-plan/build-readiness.md) and the [closure proposal](02-plan/closure.md) received Conditional Pass and owner approval subject to bounded corrections and publication verification. Confirmed Build availability is 8 focused h/day on Dec 17–21 (40 h), against 40–82 h estimated. Approved dates remain unchanged. Formal closure, Session 013 and Build require separate owner decisions.
+- **02D — Plan Review and Closure.** [Plan review](02-plan/plan-review.md), [Build readiness](02-plan/build-readiness.md) and the [closure record](02-plan/closure.md) received Conditional Pass. The owner acknowledged independent verification of `c783e31ecc11bae43dce9ffcb1b8da90e4ba7774`, formally closed 02D and Stage 02, and authorized Build and Session 015 continuation on 17 December. Confirmed Build availability remains 40 focused hours against 40–82 h estimated. Approved dates and open findings remain in force.
 
 ## Evidence and open risks
 

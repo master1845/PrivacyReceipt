@@ -1,10 +1,10 @@
-# Stage 02 — Proposed Plan closure
+# Stage 02 — Plan closure
 
 16 December 2026 · Session 012 · Documentation only
 
 ## 10.1 Closure status
 
-**Proposed closure — independent artifact review complete (Conditional Pass).** The owner approved the reviewed 02D documents subject to 02D-F01–F04 and authorized one documentation-only commit and ordinary push after static checks. Formal closure requires successful publication, independent publication verification and subsequent explicit owner acknowledgment. Stage 02 remains in progress. Stage 03 Build and Session 013 remain unauthorized.
+**Formally closed on 17 December 2026.** The owner acknowledged independent ChatGPT GitHub verification of `c783e31ecc11bae43dce9ffcb1b8da90e4ba7774`, formally closed 02D and Stage 02, and authorized Stage 03 and the bounded Session 015 continuation. The 16 December proposal followed an independent artifact review with a Conditional Pass and bounded corrections 02D-F01–F04. [Owner decision](../DECISIONS.md#session-015-r1-plan-closure-and-build-authorization--17-december-2026).
 
 ## 10.2 Stage objective
 
@@ -17,7 +17,7 @@ Turn the bounded consent-transparency problem into an explicit product specifica
 | 02A — Product Requirements and UX | Closed. Published owner-approved PRD and wireframes at `e1748651f8fc93eeee309f55b09109dd217a9fa1`. |
 | 02B — Architecture and Privacy | Closed. Published owner-approved architecture, receipt schema and threat model at `7781aecc9c1c856ca845df5678bbaeda133b26bc`. |
 | 02C — Testing and Implementation Strategy | Closed on 16 December 2026. Owner acknowledged independent publication verification of `944a872baa0c36fdf88e5b277164035ec5efbbdf` and adopted it as the Session 012 baseline. |
-| 02D — Plan Review and Closure | Independent artifact review complete. Owner-approved subject to bounded finalization and publication verification. Formal closure and acknowledgment pending. |
+| 02D — Plan Review and Closure | Formally closed 17 December 2026 after the owner acknowledged independent publication verification. Open findings carry forward. |
 
 ## 10.4 Deliverable inventory
 
@@ -33,7 +33,7 @@ Turn the bounded consent-transparency problem into an explicit product specifica
 
 ## 10.5 Planning coverage summary
 
-The integrated review checked ten frozen MVP requirements, 18 approved wireframes, eight ADRs, 25 threats, ten privacy invariants, eight feasibility experiments, 22 test families and 17 Build backlog items. Product state, engineering boundary, verification and owner decision relationships are recorded in the [integrated review](plan-review.md). The project has planning coverage for the approved criteria. All experiments and tests remain unexecuted and no runtime requirement is accepted.
+The integrated review checked ten frozen MVP requirements, 18 approved wireframes, eight ADRs, 25 threats, ten privacy invariants, eight feasibility experiments, 22 test families and 17 Build backlog items. Product state, engineering boundary, verification and owner decision relationships are recorded in the [integrated review](plan-review.md). The project has planning coverage for the approved criteria. At the Session 012 review, all runtime verification remained pending. Formal Plan closure does not confer runtime acceptance.
 
 ## 10.6 Frozen decisions and exclusions
 
@@ -68,18 +68,14 @@ See the [model usage log](../../evidence/model-usage.md) and session evidence fo
 - [x] Owner approval of reviewed 02D artifacts subject to bounded corrections 02D-F01–F04.
 - [x] Bounded documentation corrections recorded. Open 02D-F05–F09 are carried forward in the [findings register](plan-review.md#815-cross-document-consistency-register).
 - [x] Owner authorized one documentation commit and ordinary push after static verification.
-- [ ] Publication and Codex verification of the resulting commit, reported outside this closure proposal.
-- [ ] Independent ChatGPT verification of the resulting publication.
-- [ ] Explicit owner acknowledgment of verified publication and formal closure of Stage 02D and Stage 02.
+- [x] Published commit and exact 13-path inventory confirmed. Codex matched all 13 published blob IDs to the local commit during 015-R1.
+- [x] Independent ChatGPT GitHub verification of the published commit and inspection of the closure, readiness and progress documents, as reported by the owner.
+- [x] Explicit owner acknowledgment of verified publication and formal closure of Stage 02D and Stage 02 on 17 December 2026.
 
-## 10.10 Proposed Stage 03 handoff
+## 10.10 Stage 03 handoff
 
-Use the [proposed Session 013 authorization boundary](build-readiness.md#911-proposed-session-013-authorization-boundary). Build and Session 013 are unauthorized. Exact environment, tools and dependencies require review and approval. Feasibility experiments are unexecuted. Runtime acceptance and release readiness have not been established. The first possible step after Plan closure is a separate choice on BLD-001 and a limited shared feasibility scope, not a blanket Build approval.
+Build is authorized, with Session 015 limited to the approved offline portions of BLD-001 and BLD-008. Browser experiments remain suspended. All unresolved feasibility, dependency, runtime acceptance and release gates remain in force. The proposed Session 013 boundary in [Build readiness](build-readiness.md#911-proposed-session-013-authorization-boundary) is retained as planning history.
 
 ## 10.11 Owner approval gate
 
-Independent review and bounded owner approval are complete. The remaining decisions are separate.
-
-1. Independently verify the resulting publication and exact files, then record the result for the owner.
-2. The owner acknowledges verified publication and explicitly closes Stage 02D and Stage 02.
-3. Only after formal Plan closure can the owner separately authorize the proposed 013A decision-only checkpoint. A further explicit owner decision is required for any exact 013B browser probe scope, environment, tools and stop conditions.
+The owner completed the Plan closure and separate Stage 03 authorization decisions on 17 December 2026. The activity reviewed for publication and the checks performed by Codex are recorded separately in the [Session 015-R1 continuation](../../evidence/sessions/015-bounded-receipt-parser.md#session-015-r1--17-december-2026).

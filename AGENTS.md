@@ -9,7 +9,7 @@
 ## Lifecycle boundaries
 - Follow the eight lifecycle stages in order: Understand, Plan, Build, Test, Review, Document, Ship, Automate.
 - Work only within the current stage unless the participant explicitly approves moving forward. Do not start later-stage deliverables merely because they appear in the roadmap.
-- Stage 00 — Foundation and Project Recovery and Stage 01 — Understand are complete with owner approval. Stage 02 — Plan remains open. 02A–02C are closed. The owner conditionally approved 02D after independent artifact review and authorized bounded Session 012 documentation corrections and one documentation-only commit and ordinary push after checks. Independent publication verification, acknowledgment and formal closure remain pending. Session 013 and Stage 03 — Build remain unauthorized. See docs/PROGRESS.md for current status.
+- Stages 00 and 01 are complete with owner approval. On 17 December 2026, the owner acknowledged independent Stage 02D publication verification, formally closed 02D and Stage 02 — Plan, and authorized Stage 03 — Build and the bounded Session 015 continuation. Browser experiments remain suspended. FEAS-001 is held, FEAS-002 is inconclusive, FEAS-003 is gated, and PLAN-CONS-001 remains open. See docs/PROGRESS.md for current status.
 - Record progress, assumptions, limitations, blockers, and material decisions. Do not treat hypotheses, proposed targets, or plans as verified findings.
 
 ## Privacy and evidence
