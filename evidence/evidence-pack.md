@@ -34,6 +34,10 @@ Add one record per actual Codex work session under `sessions/`, using [`SESSION_
 
 [Session 016 domain classification and PSL](sessions/016-domain-classification-psl.md) records the approved dependency, local classifier and receipt validator, and original tests. [Finalization](sessions/016-domain-classification-psl.md#session-016-finalization--17-december-2026) records the independent PASS for the corrected offline scope, the 58-test result, owner authorization for one local commit, and the outstanding dependency and release obligations.
 
+[Session 016-P Build branch publication](sessions/016-p-build-branch-publication.md) records the authorized publication, remote verification and separate Codex test execution. [Session 017 capture feasibility resolution](sessions/017-capture-feasibility-resolution.md) records the read-only investigation and the outstanding shared delivery proof.
+
+[Session 018 canonical receipt serialization](sessions/018-canonical-receipt-serialization.md) records the owner-approved byte format and input contract, offline exact-byte checks, and [historical review provenance](sessions/018-canonical-receipt-serialization.md#historical-review-provenance) for Sessions 015 and 016. The [finalization record](sessions/018-canonical-receipt-serialization.md#session-018-finalization--17-december-2026) records owner commit approval, the ChatGPT-reported PASS and its execution provenance, two low observations, and separate Codex regression results.
+
 ## Screenshots
 
 Place only relevant, reviewed screenshots in `screenshots/`. Use descriptive filenames and link them from the associated session record. Review screenshots for credentials, personal data, and sensitive browsing details before retaining or publishing them.
@@ -46,7 +50,7 @@ See [`model-usage.md`](model-usage.md) for session-specific settings and their p
 
 | Evidence item | Location | Status |
 |---|---|---|
-| Session records | `sessions/` | Sessions 001–012 and 015–016 recorded. Pre-recovery evidence is unavailable. |
+| Session records | `sessions/` | Sessions 001–012, 015–018 and the 016-P publication continuation recorded. Pre-recovery evidence is unavailable. |
 | Screenshots | `screenshots/` | None recorded |
 | Research / discovery | [Stage 01 discovery](../docs/01-understand/discovery.md) | Working hypotheses, proposed protocol, three retained participant-supplied summaries and primary-source competitor comparison. |
 | Browser and dataset feasibility | [Stage 01C review](../docs/01-understand/technical-feasibility.md) | Documentation-based feasibility and licensing. Runtime checks are proposed. |

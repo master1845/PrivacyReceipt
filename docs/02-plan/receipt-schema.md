@@ -60,7 +60,32 @@ The finalizer enforces these same structural and semantic invariants and the ful
 
 ## 9.5 Schema versioning
 
-Accept version 1 only. Unsupported receipt, fixture or parser policy versions give safe unsupported-version/revision outcomes and are never migrated by the MVP. Future migrations need a reviewed versioned adapter, privacy review, and explicit validation of eligibility compatibility. Export supported immutable fields in a stable key order, stable row/scope sort and UTF-8 encoding.
+Accept version 1 only. Unsupported receipt, fixture or parser policy versions give safe unsupported-version/revision outcomes and are never migrated by the MVP. Future migrations need a reviewed versioned adapter, privacy review, and explicit validation of eligibility compatibility.
+
+### Canonical v1 receipt bytes
+
+Emit every field of each present object in the order below. A nullable object emits the literal `null` when unavailable.
+
+| Object | Field order |
+|---|---|
+| Receipt | `v`, `run`, `mode`, `status`, `reason`, `site`, `domainRev`, `scope`, `control`, `phases`, `total` |
+| `scope` | `hosts`, `coverage` |
+| `scope.hosts[]` | `scheme`, `host` |
+| `control` | `fixture`, `revision`, `protocol`, `chrome`, `extension`, `versionSource`, `choice`, `startBeforeNavigation`, `readiness`, `marker`, `readyToChoice`, `navToChoice`, `choiceToStop`, `confirm` |
+| `control.confirm` | `freshNormalUnusedSignedOut`, `sameDeviceLocale`, `sameCookieCacheSettings`, `sameEnabledExtensions`, `sameNetwork`, `sameStartingPage`, `interaction` |
+| `phases` | `observation` for standalone. `baseline`, `post` for controlled. |
+| Each available phase | `total`, `rows` |
+| Each row | `domain`, `party`, `rule`, `count` |
+
+Sort scope entries by `scheme`, then `host`. Sort each phase's rows by `domain`, then `party`, then `rule`. Compare strings in ascending ASCII lexicographic order, with null before strings. Keep each timing interval in its semantic low-endpoint, high-endpoint order. Duplicates and invalid values are rejected under the existing validation rules.
+
+Use compact native JavaScript JSON spelling and escaping (`JSON.stringify` with default formatting), then encode as UTF-8 without a BOM or trailing newline. Emit integers in plain decimal and zero as `0`. Preserve allowed values, including case-sensitive revision strings, status, null and zero. Field and collection ordering and number spelling provide the canonical form. Reject invalid field values through the v1 validation rules.
+
+### In-process serializer input
+
+The offline serializer accepts exact v1 data records from trusted code in the same JavaScript realm. Each record uses the ordinary object prototype or a null prototype and has its required fields as own enumerable data properties. Arrays are ordinary dense arrays with own enumerable elements. Arbitrary external JavaScript objects and hostile Proxy objects are outside this API's supported input contract. Route external receipt bytes through the bounded parser in §9.7.
+
+Construct fresh allowlisted records using own property descriptors. Check the own field inventory and reject accessors, custom serialization behavior, unsafe keys, extra metadata and malformed values without executing getters or serialization hooks. Traverse only the fixed schema and capped collections. Caller-supplied validation markers and eligibility flags cannot establish validity. Revalidate the exact emitted bytes through bounded structural parsing and domain validation. Serializer results keep `importEligible` and `comparisonEligible` false. Return a fixed safe rejection on invalid input or exhaustion.
 
 ## 9.6 Illustrative receipt examples
 

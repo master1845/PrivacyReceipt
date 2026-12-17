@@ -189,6 +189,20 @@ These decisions supersede the pending approvals and provisional schedule status 
 |---|---|---|
 | Decision | Approve offline finalization and one local commit | Following the independent ChatGPT PASS for the authorized offline scope, the owner approved finalization and one local commit of the fourteen specified paths on `stage/03-build`. Findings 016-F01 and 016-F02 are resolved. Independent provenance, covered-source availability and the byte-identical rebuild in 016-F03 remain open release obligations. Browser experiments remain suspended and existing gates retain their states. [Finalization evidence](../evidence/sessions/016-domain-classification-psl.md#session-016-finalization--17-december-2026). |
 
+## Session 018 canonical receipt serialization — 17 December 2026
+
+| Type | Item | Rationale, consequence and status |
+|---|---|---|
+| Decision | Prioritize the bounded offline receipt serializer after Session 017 | The owner approved the independent serialization slice of BLD-007, BLD-008, FEAS-007 and UNIT-004 while browser experiments are suspended. The frozen MVP and existing gates remain in force. [Session 017](../evidence/sessions/017-capture-feasibility-resolution.md) and [Session 018](../evidence/sessions/018-canonical-receipt-serialization.md). |
+| Decision | Use the example field order and compact UTF-8 for canonical v1 | The owner approved the field order at every object level, the existing ASCII scheme/host comparator, and ASCII domain/party/rule order with null first. Preserve timing endpoint order. Use native compact JSON escaping, plain decimal integers, zero as `0`, and UTF-8 without a BOM or trailing newline. [Receipt schema §9.5](02-plan/receipt-schema.md#canonical-v1-receipt-bytes). |
+| Decision | Use trusted in-process data records as the serializer boundary | The owner approved the descriptor-checked record and dense array representation. Arbitrary external objects and hostile proxies are outside this contract. External bytes use the bounded parser. Construct fresh allowlisted data, reject unsafe or extra fields, and check exact output through structural and domain validation. Both eligibility flags remain false. [Receipt schema §9.5](02-plan/receipt-schema.md#in-process-serializer-input). |
+
+## Session 018 finalization — 17 December 2026
+
+| Type | Item | Rationale, consequence and status |
+|---|---|---|
+| Decision | Authorize Session 018 finalization and one local commit | The owner approved the ten reviewed paths for the offline serializer after ChatGPT reported a PASS. The two low observations are documented as the trusted-record allocation limitation and a storage and transfer integration verification obligation. The independent test execution remains reported but unsubstantiated. Browser experiments and existing gate states are preserved. [Finalization evidence](../evidence/sessions/018-canonical-receipt-serialization.md#session-018-finalization--17-december-2026). |
+
 ## Entry format
 
 For each new entry, include date, type (`Decision`, `Assumption`, or `Open question`), the item, rationale/evidence, consequences, and status. Link supporting research or evidence where available. Record superseded decisions rather than silently rewriting history.
