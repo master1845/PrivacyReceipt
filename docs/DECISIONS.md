@@ -171,6 +171,24 @@ These decisions supersede the pending approvals and provisional schedule status 
 |---|---|---|
 | Decision | Approve finalization and one local commit | The owner accepted the independent ChatGPT Conditional Pass, authorized recording the two previously approved clarifications in receipt schema §9.3, and approved one local commit of the twelve named paths after verification. [Review and finalization evidence](../evidence/sessions/015-bounded-receipt-parser.md#session-015-finalization--17-december-2026). |
 
+## Session 016 domain classification and PSL — 17 December 2026
+
+| Type | Item | Rationale, consequence and status |
+|---|---|---|
+| Decision | Adopt the exact `tldts@7.6.9` browser ESM bundle for `psl-1` | The owner approved local vendoring after package integrity, source and data provenance, import and network review, and preservation of MIT and MPL-2.0 notices and source access. Use private rules and require explicit PSL matches for non-fixture names. Updates require manual review. The approval leaves browser work suspended and excludes additional dependencies and Git writes. [Session 016](../evidence/sessions/016-domain-classification-psl.md) and [third-party notices](../extension/core/vendor/NOTICE.md). |
+
+## Session 016-R1 fixture scope clarification — 17 December 2026
+
+| Type | Item | Rationale, consequence and status |
+|---|---|---|
+| Decision | Pin the exact controlled scope for `consent-demo` fixture revision 1, protocol 1 | The owner approved the three HTTP scheme/host tuples for `fixture.test`, `neutral.test` and `tracker.test` shown in the receipt examples. Complete receipts require all three tuples. Incomplete receipts may declare any nonempty subset, with each counted row still consistent with that scope. The standalone scheme policy is governed by the existing v1 contract. [Review continuation](../evidence/sessions/016-domain-classification-psl.md#session-016-r1--independent-review-corrections). |
+
+## Session 016 finalization — 17 December 2026
+
+| Type | Item | Rationale, consequence and status |
+|---|---|---|
+| Decision | Approve offline finalization and one local commit | Following the independent ChatGPT PASS for the authorized offline scope, the owner approved finalization and one local commit of the fourteen specified paths on `stage/03-build`. Findings 016-F01 and 016-F02 are resolved. Independent provenance, covered-source availability and the byte-identical rebuild in 016-F03 remain open release obligations. Browser experiments remain suspended and existing gates retain their states. [Finalization evidence](../evidence/sessions/016-domain-classification-psl.md#session-016-finalization--17-december-2026). |
+
 ## Entry format
 
 For each new entry, include date, type (`Decision`, `Assumption`, or `Open question`), the item, rationale/evidence, consequences, and status. Link supporting research or evidence where available. Record superseded decisions rather than silently rewriting history.

@@ -1,0 +1,13 @@
+# Third-party notices
+
+`tldts-7.6.9.mjs` is the unchanged `package/dist/index.esm.min.js` artifact from npm `tldts@7.6.9`, renamed for native ESM. It contains `tldts` and its bundled `tldts-core` code under the [MIT license](LICENSE.tldts), including the original copyright and permission notice. Its derived Public Suffix List data is available under the [Mozilla Public License, version 2.0](LICENSE.psl). Keep this notice and both license files with any redistribution of the bundle. Recipients can obtain the MPL-covered Source Code Form and exact generation inputs from the immutable references below.
+
+| Artifact | Pinned identity and source |
+|---|---|
+| npm package | [`tldts@7.6.9` registry manifest](https://registry.npmjs.org/tldts/7.6.9), [published archive](https://registry.npmjs.org/tldts/-/tldts-7.6.9.tgz), npm SHA-512 `sha512-+fZ1JHVP1v8QVngQV2sh6E3gajCG6xB3rw8gteAud/JzE7zQn8THIA44Dtgz5maH7sjXpc6MHa5d7Q3QWBlCiQ==` |
+| Distributed ESM | 139,423 bytes, SHA-256 `ee647f675c09111686987c0b318c95c1ae2978ec5dafce7a0b026f95672f28e3` |
+| Exact package source | [`remusao/tldts` commit `597457f250c01dbc8781b73a5802402139433b28`](https://github.com/remusao/tldts/tree/597457f250c01dbc8781b73a5802402139433b28), including [`tldts-core` source](https://github.com/remusao/tldts/tree/597457f250c01dbc8781b73a5802402139433b28/packages/tldts-core) |
+| Derived PSL source and generator | [Generated trie in Source Code Form](https://github.com/remusao/tldts/blob/597457f250c01dbc8781b73a5802402139433b28/packages/tldts/src/data/trie.ts), [generator source](https://github.com/remusao/tldts/tree/597457f250c01dbc8781b73a5802402139433b28/packages/tldts-utils), and [build configuration](https://github.com/remusao/tldts/blob/597457f250c01dbc8781b73a5802402139433b28/packages/tldts/rollup.config.mjs) |
+| Exact PSL input | [`public_suffix_list.dat` at `publicsuffix/list` commit `52389f110536e0a394bb64e93ed532183506f2da`](https://raw.githubusercontent.com/publicsuffix/list/52389f110536e0a394bb64e93ed532183506f2da/public_suffix_list.dat), SHA-256 `29b7fe2c9816743363a3661a60cac7a656cb545b5a658d95075738e5f69eb45b` |
+
+The exact PSL input retains its original MPL source notice and per-rule notices. Its snapshot is the `publicsuffix` Git submodule of the package source commit. The published archive contains the bundle's source map with all 15 inputs embedded, including the derived trie and the inlined core. Any future change to the code or dataset is a manual reviewed update that requires verifying its exact artifacts and notices and assigning a new policy revision when interpretation changes.

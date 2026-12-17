@@ -30,7 +30,9 @@ Add one record per actual Codex work session under `sessions/`, using [`SESSION_
 
 [Stage 02D Plan review and closure](sessions/012-plan-review-closure.md) records 02C closure and metadata confirmation, the integrated review, readiness assessment and proposed Plan closure. See the [original Session 012 prompt](prompts/012-plan-review-closure.md) and [finalization continuation](sessions/012-plan-review-closure.md#finalization-continuation--16-december-2026) for independent Conditional Pass, bounded owner approval and actual metadata confirmations. Publication acknowledgment and closure followed in Session 015-R1.
 
-[Session 015 bounded receipt parser](sessions/015-bounded-receipt-parser.md) preserves the initial stop at the Plan closure gate. [015-R1](sessions/015-bounded-receipt-parser.md#session-015-r1--17-december-2026) records the independent publication verification, owner closure and Build authorization, and continuation results. [Finalization](sessions/015-bounded-receipt-parser.md#session-015-finalization--17-december-2026) records the independent implementation review, the two findings and their resolutions, and the authorized local commit scope.
+[Session 015 bounded receipt parser](sessions/015-bounded-receipt-parser.md) preserves the initial stop at the Plan closure gate. [015-R1](sessions/015-bounded-receipt-parser.md#session-015-r1--17-december-2026) records the independent publication verification, owner closure and Build authorization, and continuation results. [Finalization](sessions/015-bounded-receipt-parser.md#session-015-finalization--17-december-2026) records the independent implementation review, two resolved findings, and the local commit `48dc7ef479aa6abfd5342bea539a7d0d73882142` verified at Session 016 entry.
+
+[Session 016 domain classification and PSL](sessions/016-domain-classification-psl.md) records the approved dependency, local classifier and receipt validator, and original tests. [Finalization](sessions/016-domain-classification-psl.md#session-016-finalization--17-december-2026) records the independent PASS for the corrected offline scope, the 58-test result, owner authorization for one local commit, and the outstanding dependency and release obligations.
 
 ## Screenshots
 
@@ -44,7 +46,7 @@ See [`model-usage.md`](model-usage.md) for session-specific settings and their p
 
 | Evidence item | Location | Status |
 |---|---|---|
-| Session records | `sessions/` | Sessions 001–012 and 015 recorded. Pre-recovery evidence is unavailable. |
+| Session records | `sessions/` | Sessions 001–012 and 015–016 recorded. Pre-recovery evidence is unavailable. |
 | Screenshots | `screenshots/` | None recorded |
 | Research / discovery | [Stage 01 discovery](../docs/01-understand/discovery.md) | Working hypotheses, proposed protocol, three retained participant-supplied summaries and primary-source competitor comparison. |
 | Browser and dataset feasibility | [Stage 01C review](../docs/01-understand/technical-feasibility.md) | Documentation-based feasibility and licensing. Runtime checks are proposed. |

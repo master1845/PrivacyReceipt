@@ -1,4 +1,5 @@
 import { readReceiptJson, ReceiptRejection } from "./bounded-receipt-json.mjs";
+import { consentFixture, normalizeHostname, partyForDomains } from "./domain-policy.mjs";
 
 const MAX_ATTEMPTS = 10_000;
 const MAX_ROWS = 128;
@@ -25,8 +26,6 @@ const markerStates = ["observed", "unavailable", "ambiguous"];
 const uuidV4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/u;
 const revisionIdentifier = /^[A-Za-z0-9][A-Za-z0-9._-]*$/u;
 const reportedVersion = /^[0-9]+(?:\.[0-9]+){0,3}$/u;
-const dnsLabel = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/u;
-const ipv4 = /^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$/u;
 
 /**
  * Inspect a v1 receipt from a non-shared Uint8Array. The only successful outcome is a
@@ -82,17 +81,7 @@ function nullableBoolean(value) {
 
 function dnsName(value) {
   if (typeof value !== "string" || value.length === 0 || value.length > 253) reject();
-  if (!value.split(".").every((label) => dnsLabel.test(label))) reject("UNSAFE_INPUT");
-
-  // URL is used for local canonical-host syntax and rejects ambiguous IP spellings.
-  // Registrable names and the IDNA/PSL policy still require a separate domain check.
-  let hostname;
-  try {
-    hostname = new URL("http://" + value + "/").hostname;
-  } catch {
-    reject("UNSAFE_INPUT");
-  }
-  if (hostname !== value || ipv4.test(hostname)) reject("UNSAFE_INPUT");
+  if (normalizeHostname(value) !== value) reject("UNSAFE_INPUT");
   return value;
 }
 
@@ -158,7 +147,8 @@ function readControl(value, mode) {
   if (typeof value.fixture !== "string") reject();
   const revision = boundedInteger(value.revision, 1, 65_535);
   const protocol = boundedInteger(value.protocol, 1, 65_535);
-  if (value.fixture !== "consent-demo" || revision !== 1 || protocol !== 1) {
+  if (value.fixture !== consentFixture.id || revision !== consentFixture.revision ||
+      protocol !== consentFixture.protocol) {
     reject("UNSUPPORTED_VERSION");
   }
 
@@ -173,7 +163,7 @@ function readControl(value, mode) {
   }
 
   return Object.freeze({
-    fixture: "consent-demo",
+    fixture: consentFixture.id,
     revision,
     protocol,
     chrome: nullableVersion(value.chrome),
@@ -194,19 +184,15 @@ function readRow(value, site, control) {
   exactFields(value, ["domain", "party", "rule", "count"]);
   const domain = nullableDomain(value.domain);
   const party = oneOf(value.party, ["first", "third", "unknown"]);
-  const rule = oneOf(value.rule, [null, "fixture-1-tracker"]);
+  const rule = oneOf(value.rule, [null, consentFixture.trackerRule]);
   const count = boundedInteger(value.count, 1, MAX_ATTEMPTS);
 
-  if (site === null || domain === null) {
-    invariant(party === "unknown");
-  } else {
-    invariant(party === (site === domain ? "first" : "third"));
-  }
+  invariant(party === partyForDomains(site, domain));
   if (rule !== null) {
     // F-02 allows only a compatible reported rule/domain claim. A row cannot
     // establish which host triggered the rule or authenticate the observation.
-    invariant(control !== null && site === "fixture.test" &&
-      domain === "tracker.test" && party === "third");
+    invariant(control !== null && site === consentFixture.site &&
+      domain === consentFixture.trackerDomain && party === "third");
   }
   return Object.freeze({ domain, party, rule, count });
 }
