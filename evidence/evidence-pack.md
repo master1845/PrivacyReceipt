@@ -46,7 +46,7 @@ Add one record per actual Codex work session under `sessions/`, using [`SESSION_
 
 [Session 021-R1](sessions/021-local-storage-contracts.md#session-021-r1--storage-contract-corrections) records the reviewer’s original archive observations, the owner's explicit approval, the two offline corrections and Codex regression results. 021-F01 and 021-F02 await independent re-review. 021-F03 remains an integration obligation. The reported independent 824.089221 ms run lacks a supporting execution record.
 
-[Session 021 finalization](sessions/021-local-storage-contracts.md#independent-review-and-local-finalization) records the independently substantiated 199-test Linux run at 929.517275 ms and the archived repository source inspection. 021-F01 and 021-F02 are resolved within the offline contract. 021-F03 and 021-F04 remain open. The reported independent 824.089221 ms and 1629.958642 ms runs still lack supporting execution records. Codex manifest, working-tree and regression checks are recorded separately.
+[Session 021-P](sessions/021-local-storage-contracts.md#session-021-p--evidence-reconciliation) records independent verification of all 41 archive payloads, inspection of the archived repository source, and Linux TAP runs of 35 focused tests at 375.414465 ms and 199 complete tests at 1461.682688 ms. The earlier reported independent runs at 824.089221, 1629.958642 and 929.517275 ms lack available execution records. Codex checkout and regression checks remain separately attributed. 021-F01 and 021-F02 are resolved within the offline contract. 021-F03 and 021-F04 remain open.
 
 ## Screenshots
 
