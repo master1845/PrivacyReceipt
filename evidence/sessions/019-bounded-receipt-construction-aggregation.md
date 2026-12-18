@@ -2,7 +2,7 @@
 
 18 December 2026 · Stage 03 — Build · Offline synthetic implementation
 
-- **Authorization and prompt.** The owner requested “Session 019 — Bounded Receipt Construction and Aggregation” with a 90-minute active execution ceiling. The approved scope covers already-admitted synthetic attempts and sealed synthetic snapshots. The Plan describes live reduced events and v1 receipts. The owner clarified the previously unspecified synthetic call boundary by approving the proposed input, snapshot, provenance and exhaustion semantics in the Codex Desktop session. [Owner decision](../../docs/DECISIONS.md#session-019-bounded-receipt-construction-and-aggregation--18-december-2026).
+- **Authorization and prompt.** The owner requested “Session 019 — Bounded Receipt Construction and Aggregation” with a 90-minute active execution ceiling. The approved scope covers already-admitted synthetic attempts and sealed synthetic snapshots. The Plan describes live reduced events and v1 receipts. The supplied Codex decision record documents owner approval of the previously unspecified synthetic input, snapshot, provenance and exhaustion semantics. [Owner decision](../../docs/DECISIONS.md#session-019-bounded-receipt-construction-and-aggregation--18-december-2026).
 - **Model and effort.** GPT-6.2 Sol, High, verified in Codex Desktop for the active thread. High suited the validation, provenance, capacity and exact-byte boundaries. Session 019 retained the configured setting.
 - **Elapsed time.** 12 min 47 s from the Codex Desktop turn start at 06:46:12 UTC through the completed test and repository integrity checks at 06:58:59 UTC, before entering this measurement.
 - **Capabilities.** Local PowerShell and Git inspection, patch editing, Node.js v22.23.4 and native `node:test`, SHA-256 via PowerShell, read-only GitHub connector queries, and Codex Desktop thread metadata and history reads.
@@ -65,17 +65,17 @@ Codex Desktop verified GPT-6.2 Sol, Medium. The handoff measured 2 min 36 s thro
 
 ## Independent review and finalization — 18 December 2026
 
-The owner explicitly approved finalization and one local commit of the ten reviewed paths on `stage/03-build`, with approved parent `05acbc6ef1075928f699bbf07584807267b79cd2`. The supplied Codex decision record supports the original bounded input approval. ChatGPT's fresh review used that record as supplied. [Finalization decision](../../docs/DECISIONS.md#session-019-finalization--18-december-2026).
+The owner explicitly approved finalization and one local commit of the ten reviewed paths on `stage/03-build`, with approved parent `05acbc6ef1075928f699bbf07584807267b79cd2`. Codex created and verified local implementation commit `7ba5c3036cc4d1373952f6a968ef680ecbc0da14`. The supplied Codex decision record supports the original bounded input approval. ChatGPT had no independently authenticated conversation history for that approval. [Finalization decision](../../docs/DECISIONS.md#session-019-finalization--18-december-2026).
 
-The earlier ChatGPT report gave the authorized offline scope a PASS with two Low findings and no identified Critical, High or Medium findings. Separately, the fresh 18 December ChatGPT container verification in the authorization conversation checked the 200,191-byte archive and its SHA-256, all 31 entries, all 30 manifested payload hashes and sizes, the 18 unchanged prerequisite and reference blob identities, and the original parser blob identity. The independent blob checks compared archived bytes with the manifest identities. The fresh review inspected the actual aggregation and builder source, confirmed that `copyBytes()` returns independent copies of private validated bytes, and confirmed that the parser diff exports only the three existing constants. Earlier independent test execution claims for Sessions 015, 016 and 018 remain reported but unsubstantiated.
+ChatGPT reported a PASS for the authorized offline scope with two Low findings and no identified Critical, High or Medium findings. It also reported independent archive SHA-256, manifest payload and Git blob identity checks, aggregation and builder source inspection, parser diff inspection, and regression execution. The reviewer later acknowledged that the underlying tool records were unavailable to substantiate those claims. The verdict, inspections and all four reported independent execution durations, `343.581957 ms`, `329.461177 ms`, `390.493151 ms` and `347.257317 ms`, are **reported but unsubstantiated**. This supersedes the stronger provenance previously assigned to those reports, including the 019-P characterization of the `347.257317 ms` result. Independent archive and source verification remains pending substantiation. Earlier independent test execution claims for Sessions 015, 016 and 018 retain their existing reported-but-unsubstantiated status.
 
-The fresh ChatGPT tool execution ran the following command with Node.js v22.16.0. Its TAP summary was `1..90`, `tests 100`, `suites 0`, `pass 100`, `fail 0`, `cancelled 0`, `skipped 0`, `todo 0`, `duration_ms 329.461177`.
+Codex used the following command for the local regression checks.
 
 ```text
 node --test tests/unit/receipt-parser.test.mjs tests/unit/domain-policy.test.mjs tests/unit/receipt-wire.test.mjs tests/unit/receipt-aggregation.test.mjs tests/unit/receipt-builder.test.mjs
 ```
 
-| Finding | Disposition |
+| Reported review observation | Disposition pending substantiated independent source inspection |
 |---|---|
 | 019-F01 · Low · Trusted-record allocation | `record()` and `arrayLength()` in `receipt-aggregation.mjs` materialize property-key arrays with `Reflect.ownKeys()` before checking their length. This extends 018-F01. The supported boundary remains trusted in-process records and dense arrays. Arbitrary external objects and proxies remain out of scope for aggregation. |
 | 019-F02 · Low · Aggregate-to-snapshot consistency | The builder validates the supplied snapshot. Its outcome alone cannot tie the snapshot to a particular aggregate. Integrated finalization must establish that the receipt reflects the actual sealed aggregate, status, timing and scope. UNIT-004 and the shared capture obligations remain open. |
@@ -84,6 +84,24 @@ Finalization leaves production and test source bytes unchanged. The builder's pr
 
 Codex finalization used GPT-6.2 Sol, Medium, verified in Codex Desktop. Codex matched all ten working files against the review archive before documentation updates, verified the 18 local baseline blobs and original parser reference, and matched all eleven experimental artifact paths and digests. `node --version` reported `v22.23.4`. All five reviewed source and test files passed `node --check`. Codex separately ran the command above and recorded 100 passes, zero failures, skips, cancellations or todos, and TAP duration 434.8501 ms. The tests reproduced all five canonical examples, the synthetic Accept 2/3 and Reject 2/2 counts, status and unavailable phases, zero versus unavailable, safe capacity rejection, deterministic results, byte-copy isolation and mandatory structural and domain validation. Both eligibility flags remained false.
 
-Measured time from the finalization turn start at 07:25:43 UTC through the candidate and regression verification checkpoint at 07:26:26 UTC was 43 s. The finalization handoff records elapsed time through post-commit verification separately.
+Measured time from the finalization turn start at 07:25:43 UTC through the candidate and regression verification checkpoint at 07:26:26 UTC was 43 s. Total measured finalization through post-commit verification was 3 min 03 s.
+
+## Session 019-P — Blocked publication checkpoint
+
+Codex Desktop verified GPT-6.2 Sol, Medium. Measured execution was 2 min 12 s. Local and live remote baselines passed. The outgoing inventory matched all ten authorized paths, the five production and test hashes matched, and the parser diff only exported the three existing constants. Codex passed all 100 regression tests on Node.js v22.23.4 and the outgoing whitespace check. The checkpoint report identified no material privacy or security blocker. The evidence-integrity checkpoint failed because the committed documents presented unsubstantiated independent claims as established. The stop condition worked as intended. Codex stopped before the dry run, with no file changes, new or rewritten commits, or push.
+
+| Session 019 activity | Codex Desktop model and effort | Measured execution |
+|---|---|---|
+| Implementation | GPT-6.2 Sol, High | 12 min 47 s |
+| Review handoff | GPT-6.2 Sol, Medium | 2 min 36 s |
+| Finalization | GPT-6.2 Sol, Medium | 3 min 03 s |
+| Blocked publication checkpoint | GPT-6.2 Sol, Medium | 2 min 12 s |
+| Total before Session 019-E | | 20 min 38 s |
+
+## Session 019-E — Evidence integrity correction
+
+The owner authorized an evidence-only correction in this session record, `docs/PROGRESS.md` and `evidence/evidence-pack.md`, and one additional local documentation commit with the implementation commit preserved as parent. Codex Desktop verified GPT-6.2 Sol, Medium for this correction. Independent verification remains pending substantiation. The reported 019-F01 and 019-F02 observations remain open alongside 018-F01, 018-F02 and 016-F03.
+
+Codex verified the local implementation baseline and both live published refs, then ran `node --version` and the regression command above. Node.js v22.23.4 returned 100 passes, zero failures, skips, cancellations or todos, and a TAP duration of 492.3914 ms. The pre-stage checks confirmed the three authorized paths, exact production, test and vendor bytes, all eleven experimental artifact hashes, an empty index and clean whitespace checks. Elapsed time from 11:46:35 UTC through the pre-stage verification checkpoint at 11:48:36 UTC was 2 min 01 s.
 
 Browser experiments remain suspended. FEAS-001 remains held, FEAS-002 inconclusive, FEAS-003 gated, and FEAS-007, FEAS-008, UNIT-004, PLAN-CONS-001 and 016-F03 open. Live capture correctness, storage, transfer, comparison and release readiness remain unverified.
