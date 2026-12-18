@@ -1,9 +1,9 @@
 import { readReceiptJson, ReceiptRejection } from "./bounded-receipt-json.mjs";
 import { consentFixture, normalizeHostname, partyForDomains } from "./domain-policy.mjs";
 
-const MAX_ATTEMPTS = 10_000;
-const MAX_ROWS = 128;
-const MAX_HOSTS = 16;
+export const MAX_ATTEMPTS = 10_000;
+export const MAX_ROWS = 128;
+export const MAX_HOSTS = 16;
 const receiptFields = [
   "v", "run", "mode", "status", "reason", "site", "domainRev",
   "scope", "control", "phases", "total",

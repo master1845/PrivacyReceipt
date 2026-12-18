@@ -203,6 +203,19 @@ These decisions supersede the pending approvals and provisional schedule status 
 |---|---|---|
 | Decision | Authorize Session 018 finalization and one local commit | The owner approved the ten reviewed paths for the offline serializer after ChatGPT reported a PASS. The two low observations are documented as the trusted-record allocation limitation and a storage and transfer integration verification obligation. The independent test execution remains reported but unsubstantiated. Browser experiments and existing gate states are preserved. [Finalization evidence](../evidence/sessions/018-canonical-receipt-serialization.md#session-018-finalization--17-december-2026). |
 
+## Session 019 bounded receipt construction and aggregation — 18 December 2026
+
+| Type | Item | Detail |
+|---|---|---|
+| Decision | Authorize the bounded offline slice of BLD-007 | The owner authorized aggregation and receipt construction from already-admitted synthetic attempts and synthetic sealed snapshots. Browser experiments remain suspended. Existing gates, the architecture and the frozen acceptance criteria retain their scope and status. |
+| Decision | Approve the synthetic input contract and safe exhaustion outcome | The owner approved one trusted in-process `{phase, scheme, host}` record per admitted attempt, explicit phase availability, and exact v1 fields for a synthetic sealed snapshot. Event-derived rule labeling uses a code-owned synthetic context with the approved fixture identity, revisions, committed site and exact scope. Compatible snapshot labels remain synthetic claims. Capacity overflow returns a safe rejection without partial aggregates. [Session 019 record](../evidence/sessions/019-bounded-receipt-construction-aggregation.md). |
+
+## Session 019 finalization — 18 December 2026
+
+| Type | Item | Detail |
+|---|---|---|
+| Decision | Approve offline finalization and one local commit | The owner explicitly approved the ten reviewed Session 019 paths on `stage/03-build`, with parent `05acbc6ef1075928f699bbf07584807267b79cd2`, subject to candidate integrity and regression checks. The authorization covers one local commit. Browser experiments remain suspended and existing gate states remain in force. [Finalization and findings](../evidence/sessions/019-bounded-receipt-construction-aggregation.md#independent-review-and-finalization--18-december-2026). |
+
 ## Entry format
 
 For each new entry, include date, type (`Decision`, `Assumption`, or `Open question`), the item, rationale/evidence, consequences, and status. Link supporting research or evidence where available. Record superseded decisions rather than silently rewriting history.
