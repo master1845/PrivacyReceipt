@@ -30,6 +30,11 @@ The approved [revised roadmap](00-master-plan.md) supersedes the original dates 
 
 Existing exit criteria and the frozen MVP criteria remain mandatory. The schedule is subject to engineering quality, privacy safeguards and evidence integrity. See the [schedule approval record](DECISIONS.md#stage-02a-authorization-and-schedule--15-december-2026) and [bounded Session 015 authorization](DECISIONS.md#session-015-bounded-receipt-parser--17-december-2026).
 
+## Stage 03 Build updates
+
+- Session 019-P2 publication is reconciled at `f774e736fdd744a2d1121cdb73bfa4b1b9201cef`, six commits ahead of `main` and zero behind. The owner reports that ChatGPT independently checked publication metadata, changed paths, the evidence correction diff and zero available push workflow runs through the GitHub connector. This was separate from the earlier archive test run. [Publication reconciliation](../evidence/sessions/020-pure-comparison-calculations.md#session-019-p2-publication-reconciliation)
+- Session 020 advanced the offline portions of BLD-013 and UNIT-005. The owner approved local finalization after independent archive verification, 164 passing container tests and source inspection of the evaluator and calculator. The new integration observations 020-F01 and 020-F02 remain open alongside the earlier findings. BLD-013, UNIT-005 and MVP-09 remain open. Browser experiments remain suspended. [Session 020 finalization](../evidence/sessions/020-pure-comparison-calculations.md#independent-review-and-local-finalization)
+
 ## Stage 02 work packages
 
 | Work package | Status |

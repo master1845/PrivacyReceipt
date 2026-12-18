@@ -216,6 +216,20 @@ These decisions supersede the pending approvals and provisional schedule status 
 |---|---|---|
 | Decision | Approve offline finalization and one local commit | The owner explicitly approved the ten reviewed Session 019 paths on `stage/03-build`, with parent `05acbc6ef1075928f699bbf07584807267b79cd2`, subject to candidate integrity and regression checks. The authorization covers one local commit. Browser experiments remain suspended and existing gate states remain in force. [Finalization and findings](../evidence/sessions/019-bounded-receipt-construction-aggregation.md#independent-review-and-finalization--18-december-2026). |
 
+## Session 020 bounded offline comparison calculations — 18 December 2026
+
+| Type | Item | Detail |
+|---|---|---|
+| Decision | Authorize the offline portions of BLD-013 and UNIT-005 | The owner approved the offline condition evaluator and synthetic calculations on the specified Build baseline within a 90-minute active execution limit. The implementation is for independent review. Browser experiments remain suspended. |
+| Decision | Map two Guard 8 unknowns | The owner approved `LATE_START` for a null Start-before-navigation field and `NAVIGATION_MISMATCH` for a null committed fixture site. Preserve the existing interval consistency rule. Stable document, navigation lineage and unmatched reload verification remain runtime obligations. |
+| Decision | Keep general arithmetic outside the extension | The owner approved a Build-only calculator for the exact oracle rehearsal and synthetic non-oracle UNIT-005 cases. The extension evaluator returns immutable validated receipts and an offline field verdict. Both components return `comparisonEligible: false`. [Session 020](../evidence/sessions/020-pure-comparison-calculations.md) |
+
+## Session 020 finalization — 18 December 2026
+
+| Type | Item | Detail |
+|---|---|---|
+| Decision | Accept the bounded offline review and authorize one local commit | The owner approved recording the substantiated independent archive verification and source inspection, retaining 020-F01 and 020-F02 as open integration obligations, and committing the nine authorized paths on `stage/03-build`. The approved Guard 8 mappings and Build-only calculator boundary remain in force. [Finalization evidence](../evidence/sessions/020-pure-comparison-calculations.md#independent-review-and-local-finalization) |
+
 ## Entry format
 
 For each new entry, include date, type (`Decision`, `Assumption`, or `Open question`), the item, rationale/evidence, consequences, and status. Link supporting research or evidence where available. Record superseded decisions rather than silently rewriting history.

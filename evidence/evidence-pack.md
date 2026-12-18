@@ -40,6 +40,8 @@ Add one record per actual Codex work session under `sessions/`, using [`SESSION_
 
 [Session 019 bounded receipt construction and aggregation](sessions/019-bounded-receipt-construction-aggregation.md) records the approved synthetic input contract, offline implementation, and Codex archive and regression verification. The [finalization record](sessions/019-bounded-receipt-construction-aggregation.md#independent-review-and-finalization--18-december-2026) preserves the earlier reported but unsubstantiated ChatGPT verdict and checks, two reported Low findings, and owner approval for one local implementation commit. The [blocked publication checkpoint](sessions/019-bounded-receipt-construction-aggregation.md#session-019-p--blocked-publication-checkpoint) led to an [evidence-only correction](sessions/019-bounded-receipt-construction-aggregation.md#session-019-e--evidence-integrity-correction). The [Session 019-P2 record](sessions/019-bounded-receipt-construction-aggregation.md#session-019-p2--independent-archive-verification) documents the new owner-supplied tool-backed independent archive run, five archived file hashes and limited builder inspection. Complete independent source review remains outstanding. The session also reconciles the [Session 018-P publication](sessions/019-bounded-receipt-construction-aggregation.md#session-018-p-publication-reconciliation).
 
+[Session 020 pure comparison calculations](sessions/020-pure-comparison-calculations.md) records the owner-approved offline boundaries, ordered guards, synthetic oracle and 164 passing Build-local tests. [Independent review and local finalization](sessions/020-pure-comparison-calculations.md#independent-review-and-local-finalization) records fresh independent verification of the archive, 164 passing container tests, inspection of the two implementation modules and open obligations 020-F01 and 020-F02. The [Session 019-P2 publication reconciliation](sessions/020-pure-comparison-calculations.md#session-019-p2-publication-reconciliation) remains separate from the independent Session 019 archive test run.
+
 ## Screenshots
 
 Place only relevant, reviewed screenshots in `screenshots/`. Use descriptive filenames and link them from the associated session record. Review screenshots for credentials, personal data, and sensitive browsing details before retaining or publishing them.
@@ -52,7 +54,7 @@ See [`model-usage.md`](model-usage.md) for session-specific settings and their p
 
 | Evidence item | Location | Status |
 |---|---|---|
-| Session records | `sessions/` | Sessions 001–012 and 015–019, plus the 016-P and 018-P publication continuations, are recorded. Pre-recovery evidence is unavailable. |
+| Session records | `sessions/` | Sessions 001–012 and 015–020, including the 016-P and 018-P publication continuations and the 019-P2 reconciliation, are recorded. Pre-recovery evidence is unavailable. |
 | Screenshots | `screenshots/` | None recorded |
 | Research / discovery | [Stage 01 discovery](../docs/01-understand/discovery.md) | Working hypotheses, proposed protocol, three retained participant-supplied summaries and primary-source competitor comparison. |
 | Browser and dataset feasibility | [Stage 01C review](../docs/01-understand/technical-feasibility.md) | Documentation-based feasibility and licensing. Runtime checks are proposed. |
