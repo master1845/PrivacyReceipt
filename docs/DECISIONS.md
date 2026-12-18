@@ -230,6 +230,29 @@ These decisions supersede the pending approvals and provisional schedule status 
 |---|---|---|
 | Decision | Accept the bounded offline review and authorize one local commit | The owner approved recording the substantiated independent archive verification and source inspection, retaining 020-F01 and 020-F02 as open integration obligations, and committing the nine authorized paths on `stage/03-build`. The approved Guard 8 mappings and Build-only calculator boundary remain in force. [Finalization evidence](../evidence/sessions/020-pure-comparison-calculations.md#independent-review-and-local-finalization) |
 
+## Session 021 bounded offline local receipt storage — 18 December 2026
+
+| Type | Item | Detail |
+|---|---|---|
+| Decision | Authorize the offline slice of BLD-009 and UNIT-006 | The owner approved a bounded local repository and synthetic adapter tests in Build. Browser experiments remain suspended. Runtime integration, publication and stage changes require separate authorization. |
+| Decision | Set offline local capacity and account for record metadata | The owner approved 20 records and 1.5 MiB (1,572,864 bytes), including the UTF-8 key, exact canonical bytes and a two-byte version/origin envelope per record. A full store refuses new records without eviction. The proposed 512 KiB session budget is deferred. |
+| Decision | Approve explicit command and recovery policy | Single-use Save handles bind validated snapshots. Equal canonical contents for the same run return the existing ID. Different contents return a fixed conflict. Confirmed Delete verifies absence and invalidates older outstanding commands. A new explicit Save may follow deletion. Ambiguous adapter results invalidate commands and require a bounded explicit refresh after effects settle. [Session 021](../evidence/sessions/021-local-storage-contracts.md) |
+
+## Session 021-R1 storage contract corrections — 18 December 2026
+
+| Type | Item | Detail |
+|---|---|---|
+| Decision | Correct 021-F01 with a combined two-mutation limit | The owner approved two outstanding Save and Delete commands across preparation, queue residence and execution. A dispatched command occupies its slot through settlement, including when invalidated in the queue. The separate eight-operation bound on the serialized queue still applies. |
+| Decision | Correct 021-F02 with 36 application bytes of overhead per record | The owner approved canonical receipt length plus the 32-byte key, the two stored version/origin bytes and a two-byte logical allowance. The allowance adds no stored bytes. The 20-record and 1,572,864-byte limits still apply. The 512 KiB session budget remains deferred. |
+| Open question | Verify the adapter and identifier guarantees in 021-F03 | A future authorized runtime integration must establish exclusive repository ownership, exclude unauthorized concurrent writers, rule out late effects after settlement and supply fresh opaque IDs across instances and deletions. [Session 021-R1](../evidence/sessions/021-local-storage-contracts.md#session-021-r1--storage-contract-corrections) |
+
+## Session 021 finalization — 18 December 2026
+
+| Type | Item | Detail |
+|---|---|---|
+| Decision | Accept independent offline verification and authorize one local implementation commit | The owner approved finalization of the seven Session 021 paths on `stage/03-build` with parent `5e9acbfb3558ee5186c4509a70861573469a9d1e`. 021-F01 and 021-F02 are resolved within the offline contract. |
+| Open question | Verify adapter guarantees and extend Refresh ordering coverage | 021-F03 remains an integration obligation. 021-F04 is a non-blocking gap for a deterministic test of Refresh ahead of a dispatched queued mutation, deferred to storage integration or the formal Test stage. [Finalization evidence](../evidence/sessions/021-local-storage-contracts.md#independent-review-and-local-finalization) |
+
 ## Entry format
 
 For each new entry, include date, type (`Decision`, `Assumption`, or `Open question`), the item, rationale/evidence, consequences, and status. Link supporting research or evidence where available. Record superseded decisions rather than silently rewriting history.
