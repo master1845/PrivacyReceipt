@@ -48,6 +48,12 @@ Add one record per actual Codex work session under `sessions/`, using [`SESSION_
 
 [Session 021-P](sessions/021-local-storage-contracts.md#session-021-p--evidence-reconciliation) records independent verification of all 41 archive payloads, inspection of the archived repository source, and Linux TAP runs of 35 focused tests at 375.414465 ms and 199 complete tests at 1461.682688 ms. The earlier reported independent runs at 824.089221, 1629.958642 and 929.517275 ms lack available execution records. Codex checkout and regression checks remain separately attributed. 021-F01 and 021-F02 are resolved within the offline contract. 021-F03 and 021-F04 remain open.
 
+[Session 022 synthetic fixture logic](sessions/022-synthetic-fixture-logic.md) records the offline BLD-011 controller, fixed resource intentions, response checks and local regression results. Its baseline GitHub connector checks verified publication metadata. The prior Linux archive and regression executions remain attributed to their existing record. Browser-observed fixture determinism remains unverified.
+
+[Session 022 correction pass](sessions/022-synthetic-fixture-logic.md#authorized-review-correction-pass) records four dedicated tests requested by independent review, the owner's authorization and the local regression results. The revised package carries the fresh-extraction output and full test inventory.
+
+[Session 022 local finalization](sessions/022-synthetic-fixture-logic.md#independent-verification-and-local-finalization) records the owner-supplied independent ChatGPT verification of 38 GitHub baseline blob identities, 49 archive payloads and archive CRC. The independent complete suite passed 229 tests on Node.js v22.16.0 in 821.190562 ms TAP. Codex checkout review and local test results are recorded separately.
+
 ## Screenshots
 
 Place only relevant, reviewed screenshots in `screenshots/`. Use descriptive filenames and link them from the associated session record. Review screenshots for credentials, personal data, and sensitive browsing details before retaining or publishing them.
@@ -60,7 +66,7 @@ See [`model-usage.md`](model-usage.md) for session-specific settings and their p
 
 | Evidence item | Location | Status |
 |---|---|---|
-| Session records | `sessions/` | Sessions 001–012 and 015–021, including publication continuations and the Session 021 evidence reconciliation, are recorded. Pre-recovery evidence is unavailable. |
+| Session records | `sessions/` | Sessions 001–012 and 015–022, including publication continuations and the Session 021 evidence reconciliation, are recorded. Pre-recovery evidence is unavailable. |
 | Screenshots | `screenshots/` | None recorded |
 | Research / discovery | [Stage 01 discovery](../docs/01-understand/discovery.md) | Working hypotheses, proposed protocol, three retained participant-supplied summaries and primary-source competitor comparison. |
 | Browser and dataset feasibility | [Stage 01C review](../docs/01-understand/technical-feasibility.md) | Documentation-based feasibility and licensing. Runtime checks are proposed. |

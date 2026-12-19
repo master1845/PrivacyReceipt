@@ -253,6 +253,16 @@ These decisions supersede the pending approvals and provisional schedule status 
 | Decision | Accept independent offline verification and authorize one local implementation commit | The owner approved finalization of the seven Session 021 paths on `stage/03-build` with parent `5e9acbfb3558ee5186c4509a70861573469a9d1e`. 021-F01 and 021-F02 are resolved within the offline contract. |
 | Open question | Verify adapter guarantees and extend Refresh ordering coverage | 021-F03 remains an integration obligation. 021-F04 is a non-blocking gap for a deterministic test of Refresh ahead of a dispatched queued mutation, deferred to storage integration or the formal Test stage. [Finalization evidence](../evidence/sessions/021-local-storage-contracts.md#independent-review-and-local-finalization) |
 
+## Session 022 bounded offline synthetic fixture — 18 December 2026
+
+| Type | Item | Detail |
+|---|---|---|
+| Decision | Authorize the bounded offline portion of BLD-011 | The owner approved the versioned fixture logic, offline assets and deterministic tests within Stage 03. The approved resource roles, host policy and protocol govern the implementation. The experimental originals remain untracked. Candidate work awaits independent review. |
+| Decision | Keep fixture intentions and acknowledgement rehearsal in Build tooling | Implementation choice for this checkpoint. Reuse the tracked fixture identity, separate fixed responses from the controller, and require an injected positive acknowledgement tied to the one manual choice cue before returning post-choice intentions. Keep the existing post-choice deadline tied to the choice. |
+| Open question | Verify the runtime adapter and fixture oracle | Establish the BLD-012 acknowledgement and timing bounds, exact controlled scope and browser-observed requests after separate authorization. The offline checks establish local behavior and preserve the open feasibility and acceptance gates. [Session 022](../evidence/sessions/022-synthetic-fixture-logic.md) |
+| Decision | Authorize the Session 022 correction pass | The owner approved four dedicated offline tests for R022-01 through R022-04 and a revised review package after independent review. The correction uses the existing fixture contract. Any production defect exposed by the tests returns to the owner for review. [Correction evidence](../evidence/sessions/022-synthetic-fixture-logic.md#authorized-review-correction-pass) |
+| Decision | Accept the substantiated Session 022 review and authorize local finalization | The owner approved one local commit of the nine Session 022 paths after the revised archive review, a complete diff review and local regression. Runtime fixture verification, BLD-012 and the existing acceptance gates stay open. [Finalization evidence](../evidence/sessions/022-synthetic-fixture-logic.md#independent-verification-and-local-finalization) |
+
 ## Entry format
 
 For each new entry, include date, type (`Decision`, `Assumption`, or `Open question`), the item, rationale/evidence, consequences, and status. Link supporting research or evidence where available. Record superseded decisions rather than silently rewriting history.
