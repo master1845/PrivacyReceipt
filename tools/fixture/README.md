@@ -1,6 +1,6 @@
-# Consent fixture offline contract
+# Consent fixture
 
-Session 022 implements the offline portion of BLD-011 for `consent-demo`, fixture revision 1 and protocol revision 1. The fixture reuses the versioned identity and exact HTTP scope in the existing domain policy. Its resource and page definitions live under `tools/`. The earlier untracked `probe-1` feasibility server and browser harness have a different schedule and stay separate. [Frozen oracle](../../docs/01-understand/mvp-requirements.md#fixture-oracle) · [Controlled methodology](../../docs/01-understand/consent-methodology.md) · [Architecture §8.14](../../docs/02-plan/architecture.md#814-controlled-fixture-architecture)
+Session 022 implements the offline portion of BLD-011 for `consent-demo`, fixture revision 1 and protocol revision 1. Session 023 adds an independent Node HTTP service under `tools/` that serves the approved inert page and images. The fixture reuses the identity and exact HTTP scope in the existing domain policy. The earlier untracked `probe-1` feasibility harness has a different schedule. [Frozen oracle](../../docs/01-understand/mvp-requirements.md#fixture-oracle) · [Controlled methodology](../../docs/01-understand/consent-methodology.md) · [Architecture §8.14](../../docs/02-plan/architecture.md#814-controlled-fixture-architecture)
 
 ## Schedule
 
@@ -29,4 +29,30 @@ The cue reference associates an injected verdict with this offline run. The firs
 
 `fixtureResponse(scheme, host, method, route)` returns a fixed HTML or PNG response for the allowlisted tuples and the same fixed 404 for all other tuples. Every response is `no-store`. `renderFixturePage(state)` returns inert HTML snapshots with a live status region and labeled native controls, enabled in the ready snapshot. Actual event binding and DOM updates are future adapter work. The CSP permits an inline data PNG icon and forbids script and connections. No HTTP asset is referenced in the HTML. Validate whether Chrome emits an icon or other incidental eligible request before using this fixture for acceptance. The oracle requires zero unexplained eligible attempts. Redirect attribution is a separate scenario.
 
-Run `node --test tests/unit/consent-fixture.test.mjs` from the repository root for the offline rehearsal.
+## Local HTTP service
+
+`await startFixtureService(port = 0)` from `fixture-service.mjs` returns a frozen handle with the bound `host`, actual `port` and an async `close()` function. The listener binds to `127.0.0.1`. Pass 0 to let the OS choose a port. Call and await `close()` in a `finally` block to release the listener and its connections. Repeated calls share the same shutdown result. Invalid ports, bind failures and shutdown errors reject with fixed messages.
+
+The service matches a single, literal `Host` field and the original request target against the approved GET tuples. It rejects port suffixes (including `:80`), alternate host spellings, query strings, and encoded or absolute-form targets. A request that reaches the handler and misses the allowlist receives the fixed `no-store` 404. HEAD suppresses its body under HTTP semantics. Parser errors, CONNECT and upgrades close the socket. Request bodies and expectations are unsupported. The service stores no request data, serves fixed bytes and has no outbound network path.
+
+Run the tests from the repository root.
+
+```powershell
+node --test tests/unit/consent-fixture.test.mjs
+node --test tests/unit/fixture-service.test.mjs
+```
+
+The service tests connect directly to an ephemeral loopback port and send the bare synthetic Host field. The approved browser origin remains the HTTP URL in the schedule. Browser origin compatibility, reserved-name mapping and Chrome capture require separate runtime verification.
+
+## Future browser adapter
+
+The served document has disabled controls and a fixed status. The Node service does not execute or advance the controller. An authorized adapter needs these interfaces.
+
+| Interface | Minimum runtime behavior |
+|---|---|
+| Navigation and manual events | Use one controller per document with an explicit monotonic integer millisecond clock. Match the original navigation to the first intention and settle it once without a second document GET. Bind the two existing buttons to trusted click events and accept explicit Stop and abort inputs through the reviewed runtime interface. |
+| DOM updates and cues | Update the existing status text and button disabled states from the snapshot. Publish the one-time readiness and choice cues through a separately reviewed local interface. |
+| Resource dispatch | Consume issued image intentions once in order at the exact approved HTTP URLs. Bind load and error handlers before assigning each URL and settle each outcome by resource ID. After a choice, wait for the validated verdict before dispatching any post-choice image, including the acknowledgement image. |
+| BLD-012 acknowledgement | Use a separately validated verdict for the current document and choice. Associate the verdict with the original in-memory cue reference before passing it to the controller. A missed, invalid or late verdict fails the run under the existing contract. |
+
+Executing that adapter in the page requires owner approval. The proposed change is to add one fixed inline adapter with the existing controller logic and authorize its reviewed bytes with a CSP `script-src` hash. Extend the current `img-src data:` only with the four existing HTTP image URLs in the schedule. Keep the restrictive default, current base/form/frame restrictions and blocked network connections from scripts. This would change the approved document bytes and CSP, so the owner must also decide any fixture revision implications before implementation. A BLD-012 local cue and verdict interface requires separate approval. [Session 023 evidence](../../evidence/sessions/023-fixture-runtime-infrastructure.md)

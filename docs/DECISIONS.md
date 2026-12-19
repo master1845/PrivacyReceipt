@@ -263,6 +263,15 @@ These decisions supersede the pending approvals and provisional schedule status 
 | Decision | Authorize the Session 022 correction pass | The owner approved four dedicated offline tests for R022-01 through R022-04 and a revised review package after independent review. The correction uses the existing fixture contract. Any production defect exposed by the tests returns to the owner for review. [Correction evidence](../evidence/sessions/022-synthetic-fixture-logic.md#authorized-review-correction-pass) |
 | Decision | Accept the substantiated Session 022 review and authorize local finalization | The owner approved one local commit of the nine Session 022 paths after the revised archive review, a complete diff review and local regression. Runtime fixture verification, BLD-012 and the existing acceptance gates stay open. [Finalization evidence](../evidence/sessions/022-synthetic-fixture-logic.md#independent-verification-and-local-finalization) |
 
+## Session 023 fixture runtime infrastructure — 19 December 2026
+
+| Type | Item | Details |
+|---|---|---|
+| Decision | Close Session 022 and authorize a bounded Session 023 candidate | The owner acknowledged independent GitHub publication verification of `2730735c5b4f3fbb17ae2b98102ec5f45c95e57b` and approved the independent Node-only portion of BLD-011 within Stage 03. [Publication and scope](../evidence/sessions/023-fixture-runtime-infrastructure.md#session-022-publication) |
+| Decision | Serve the existing fixture definitions via an explicit loopback listener | The Session 023 candidate uses Node built-ins, a strict literal HTTP allowlist and an ephemeral port for tests. The caller owns startup and shutdown. The approved controller and response definitions remain the runtime contract. BLD-011 and BLD-012 stay open. [Implementation](../evidence/sessions/023-fixture-runtime-infrastructure.md#implementation) |
+| Open question | Approve the interactive document and CSP proposal | The current policy blocks script and the four HTTP images. A fixed hash-authorized inline adapter and precise image sources would change the document and CSP. Owner review must settle the proposal and any revision implications. The local marker and verdict interface, timing proof and browser verification remain pending. [Runtime boundary](../evidence/sessions/023-fixture-runtime-infrastructure.md#remaining-runtime-obligations) |
+| Decision | Accept the independent Session 023 review and authorize one local commit | The owner authorized the eight candidate paths after independent verification. R023-01 records the recovered transitive test input. R023-02 and R023-03 preserve the browser origin and approval obligations. [Review reconciliation](../evidence/sessions/023-fixture-runtime-infrastructure.md#independent-review-and-local-finalization) |
+
 ## Entry format
 
 For each new entry, include date, type (`Decision`, `Assumption`, or `Open question`), the item, rationale/evidence, consequences, and status. Link supporting research or evidence where available. Record superseded decisions rather than silently rewriting history.

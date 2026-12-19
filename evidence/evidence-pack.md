@@ -54,6 +54,10 @@ Add one record per actual Codex work session under `sessions/`, using [`SESSION_
 
 [Session 022 local finalization](sessions/022-synthetic-fixture-logic.md#independent-verification-and-local-finalization) records the owner-supplied independent ChatGPT verification of 38 GitHub baseline blob identities, 49 archive payloads and archive CRC. The independent complete suite passed 229 tests on Node.js v22.16.0 in 821.190562 ms TAP. Codex checkout review and local test results are recorded separately.
 
+[Session 022 publication reconciliation](sessions/023-fixture-runtime-infrastructure.md#session-022-publication) records the independently verified GitHub metadata acknowledged by the owner, including the expected parent, nine changed paths and zero push-triggered workflow runs returned.
+
+[Session 023 fixture runtime infrastructure](sessions/023-fixture-runtime-infrastructure.md) records the loopback HTTP service, its Node tests and the interactive adapter proposal. The [independent review and local finalization](sessions/023-fixture-runtime-infrastructure.md#independent-review-and-local-finalization) records archive and baseline verification, the authenticated receipt schema recovery, independent and local test results, and the open browser origin and owner approval obligations.
+
 ## Screenshots
 
 Place only relevant, reviewed screenshots in `screenshots/`. Use descriptive filenames and link them from the associated session record. Review screenshots for credentials, personal data, and sensitive browsing details before retaining or publishing them.
@@ -66,7 +70,7 @@ See [`model-usage.md`](model-usage.md) for session-specific settings and their p
 
 | Evidence item | Location | Status |
 |---|---|---|
-| Session records | `sessions/` | Sessions 001–012 and 015–022, including publication continuations and the Session 021 evidence reconciliation, are recorded. Pre-recovery evidence is unavailable. |
+| Session records | `sessions/` | Sessions 001–012 and 015–023, including publication continuations and evidence reconciliations, are recorded. Pre-recovery evidence is unavailable. |
 | Screenshots | `screenshots/` | None recorded |
 | Research / discovery | [Stage 01 discovery](../docs/01-understand/discovery.md) | Working hypotheses, proposed protocol, three retained participant-supplied summaries and primary-source competitor comparison. |
 | Browser and dataset feasibility | [Stage 01C review](../docs/01-understand/technical-feasibility.md) | Documentation-based feasibility and licensing. Runtime checks are proposed. |
