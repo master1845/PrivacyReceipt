@@ -233,6 +233,38 @@ test("checks row relationships and known scope coverage using registrable domain
   assert.equal(inspectReceiptDomains(encode(unresolved)).kind, "domain-validated");
 });
 
+test("keeps exact scope distinct from mixed private-suffix and unresolved aggregates", () => {
+  const bytes = changedExample(3, (value) => {
+    value.site = "alice.github.io";
+    value.scope.hosts = [
+      { scheme: "http", host: "cdn.alice.github.io" },
+      { scheme: "https", host: "cdn.alice.github.io" },
+      { scheme: "https", host: "cdn.bob.github.io" },
+      { scheme: "https", host: "github.io" },
+    ];
+    value.phases.observation = {
+      total: 4,
+      rows: [
+        { domain: null, party: "unknown", rule: null, count: 1 },
+        { domain: "alice.github.io", party: "first", rule: null, count: 2 },
+        { domain: "bob.github.io", party: "third", rule: null, count: 1 },
+      ],
+    };
+    value.total = 4;
+  });
+  const result = inspectReceiptDomains(bytes);
+  assert.equal(result.kind, "domain-validated");
+  assert.equal(result.provenance, "reported");
+  assert.deepEqual(result.candidate, JSON.parse(new TextDecoder().decode(bytes)));
+
+  const value = structuredClone(result.candidate);
+  // A parent-looking name does not provide coverage for a different tenant.
+  value.scope.hosts.splice(2, 1);
+  assertRejected(encode(value), "INVALID_INVARIANT");
+  value.scope.hosts.splice(2, 1, { scheme: "https", host: "cdn.bob.github.io" });
+  assertRejected(encode(value), "INVALID_INVARIANT");
+});
+
 test("rejects an unknown destination row when every declared scope host resolves", () => {
   for (const site of ["example.test", null]) {
     assertRejected(changedExample(2, (value) => {

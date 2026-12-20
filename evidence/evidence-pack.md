@@ -58,6 +58,8 @@ Add one record per actual Codex work session under `sessions/`, using [`SESSION_
 
 [Session 023 fixture runtime infrastructure](sessions/023-fixture-runtime-infrastructure.md) records the loopback HTTP service, its Node tests and the interactive adapter proposal. The [independent review and local finalization](sessions/023-fixture-runtime-infrastructure.md#independent-review-and-local-finalization) records archive and baseline verification, the authenticated receipt schema recovery, independent and local test results, and the open browser origin and owner approval obligations.
 
+[Session 030 parser, domain and provenance verification](sessions/030-parser-domain-provenance.md) records three new regression cases, the pinned PSL artifact audit and the Codex managed-environment results. The [participant-executed verification](sessions/030-parser-domain-provenance.md#participant-executed-verification-and-finalization) passed all 244 tests in regular PowerShell and resolves the local regression obligation. FEAS-007, FEAS-008, UNIT-004, 016-F03 and integrated BLD-016 remain open. The browser capture feasibility hold remains in effect.
+
 ## Screenshots
 
 Place only relevant, reviewed screenshots in `screenshots/`. Use descriptive filenames and link them from the associated session record. Review screenshots for credentials, personal data, and sensitive browsing details before retaining or publishing them.

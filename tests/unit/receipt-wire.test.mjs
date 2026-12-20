@@ -348,3 +348,52 @@ test("UNIT-004-V47 exact output requires structural and domain validation and ne
     rejected(input, code);
   }
 });
+
+test("UNIT-004 accepts equivalent external JSON and reserializes it to the exact v1 bytes", () => {
+  const expected = candidate(0);
+  const input = reverseObjectKeys(expected);
+  input.phases.post.rows.reverse();
+  const text = JSON.stringify(input, null, 2)
+    .replace('"v": 1', '"\\u0076": 1.0e0')
+    .replace('"total": 5', '"total": 50e-1');
+  const bytes = encoder.encode(text + "\n");
+  const before = bytes.slice();
+
+  const checked = revalidate(bytes);
+  assert.deepEqual(checked, input);
+  assert.deepEqual(revalidate(bytes), checked);
+  assert.deepEqual(bytes, before);
+  assert.deepEqual(serialized(checked), encoder.encode(JSON.stringify(expected)));
+});
+
+test("FEAS-007 keeps prohibited fields and unsafe strings out of domain-validated outcomes", (t) => {
+  const fetch = t.mock.method(globalThis, "fetch", () => assert.fail("unexpected fetch"));
+  const log = t.mock.method(console, "log", () => assert.fail("unexpected log"));
+  const error = t.mock.method(console, "error", () => assert.fail("unexpected error log"));
+  const sentinel = "s030-synthetic";
+  const original = encoder.encode(JSON.stringify(examples[0]));
+  const accepted = inspectReceiptDomains(original);
+  assert.equal(accepted.kind, "domain-validated");
+  const cases = [
+    ["INVALID_FIELDS", (receipt) => { receipt.url = "https://example.test/" + sentinel; }],
+    ["INVALID_FIELDS", (receipt) => { receipt.scope.hosts[0].query = sentinel; }],
+    ["INVALID_FIELDS", (receipt) => { receipt.control.confirm.profilePath = "/" + sentinel; }],
+    ["INVALID_FIELDS", (receipt) => { receipt.phases.post.rows[0].requestHeaders = sentinel; }],
+    ["INVALID_FIELDS", (receipt) => { receipt.phases.post.rows[0].cookieValue = sentinel; }],
+    ["UNSAFE_INPUT", (receipt) => { receipt.control.chrome = "<script>" + sentinel + "</script>"; }],
+    ["UNSAFE_INPUT", (receipt) => { receipt.scope.hosts[0].host = sentinel + "@fixture.test"; }],
+    ["UNSUPPORTED_VERSION", (receipt) => { receipt.domainRev = sentinel; }],
+  ];
+  for (const [code, edit] of cases) {
+    const input = candidate(0);
+    edit(input);
+    const bytes = encoder.encode(JSON.stringify(input));
+    const before = bytes.slice();
+    assert.deepEqual(inspectReceiptDomains(bytes), { kind: "rejected", importEligible: false, code });
+    assert.deepEqual(bytes, before);
+    rejected(input, code);
+  }
+  assert.deepEqual(inspectReceiptDomains(original), accepted);
+  assert.deepEqual(accepted.candidate, examples[0]);
+  for (const sink of [fetch, log, error]) assert.equal(sink.mock.callCount(), 0);
+});

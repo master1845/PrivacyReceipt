@@ -1,6 +1,6 @@
 # Project Progress
 
-Updated 18 December 2026. Stages 00–02 are complete with owner approval. After acknowledging independent ChatGPT GitHub verification of Stage 02D at `c783e31ecc11bae43dce9ffcb1b8da90e4ba7774`, the owner formally closed Plan and authorized Stage 03 and the bounded Session 015 continuation. [Owner decision](DECISIONS.md#session-015-r1-plan-closure-and-build-authorization--17-december-2026).
+Updated 20 December 2026. Stages 00–02 are complete with owner approval. After acknowledging independent ChatGPT GitHub verification of Stage 02D at `c783e31ecc11bae43dce9ffcb1b8da90e4ba7774`, the owner formally closed Plan and authorized Stage 03 and the bounded Session 015 continuation. [Owner decision](DECISIONS.md#session-015-r1-plan-closure-and-build-authorization--17-december-2026).
 
 | Stage | Status | Scope / exit gate | Notes |
 |---|---|---|---|
@@ -41,6 +41,8 @@ Existing exit criteria and the frozen MVP criteria remain mandatory. The schedul
 - The owner-authorized Session 022 correction pass added four dedicated tests for R022-01 through R022-04. The owner accepted the substantiated independent review of the revised archive and authorized local finalization. Codex passed 30 focused and 229 complete tests. The fixture contract and implementation stayed byte-identical to the original candidate. Stage 03 and the runtime gates remain open. [Finalization evidence](../evidence/sessions/022-synthetic-fixture-logic.md#independent-verification-and-local-finalization)
 - The owner acknowledged independent GitHub publication verification and closed Session 022. Published Build commit `2730735c5b4f3fbb17ae2b98102ec5f45c95e57b` had the expected parent and nine changed paths. It was one commit ahead of that baseline with zero behind. GitHub returned zero push-triggered workflow runs. [Publication reconciliation](../evidence/sessions/023-fixture-runtime-infrastructure.md#session-022-publication)
 - Session 023 adds the loopback-only Node service for the approved inert fixture. The owner accepted the independent ChatGPT review and authorized one local commit of the eight candidate paths. Independent and local final runs each passed 30 existing fixture tests, 12 service tests and 241 unit tests overall. R023-01 records the archive input recovery. R023-02 and R023-03 keep browser origin compatibility and the interactive document approval open. Browser experiments remain suspended. BLD-011, BLD-012 and the existing feasibility and acceptance gates remain open. [Session 023 finalization](../evidence/sessions/023-fixture-runtime-infrastructure.md#independent-review-and-local-finalization)
+
+- Session 030 added three parser and domain regression tests. Codex passed 79 focused tests and 232 tests outside the fixture-service suite. Its full suite had eleven loopback `EACCES` failures that also reproduced on the approved baseline. The participant subsequently passed all 244 tests in regular PowerShell, resolving the Session 030 local regression obligation. FEAS-007, FEAS-008, UNIT-004, 016-F03 and integrated BLD-016 remain open. The shared browser capture hold remains in effect. FEAS-001 is held, FEAS-002 inconclusive, FEAS-003 gated, and PLAN-CONS-001 open. [Session 030 finalization](../evidence/sessions/030-parser-domain-provenance.md#participant-executed-verification-and-finalization)
 
 ## Stage 02 work packages
 
