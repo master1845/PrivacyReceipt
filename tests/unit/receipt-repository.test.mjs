@@ -575,6 +575,37 @@ test("UNIT-006-V30 saved comparison arms retain false offline eligibility and ca
   assert.deepEqual(rejectArm.copyBytes(), receiptBytes(2, 1));
 });
 
+test("a stored imported interruption and a reused stored run cannot produce a diff", async () => {
+  const storage = testStore();
+  const repository = open(storage);
+  const interrupted = candidate(1, 2);
+  interrupted.status = "incomplete";
+  interrupted.reason = "continuity";
+  interrupted.phases.post = null;
+  interrupted.total = 2;
+  const acceptId = await savedId(repository, receiptBytes(1, 0));
+  const rejectId = await savedId(repository, encode(interrupted), true);
+  const accept = await repository.read(acceptId);
+  const rejectArm = await repository.read(rejectId);
+  assert.equal(rejectArm.imported, true);
+  assert.equal(rejectArm.comparisonEligible, false);
+
+  const pair = evaluateReceiptPairConditions(accept.copyBytes(), rejectArm.copyBytes());
+  assert.deepEqual(pair, {
+    kind: "rejected", code: "INCOMPLETE", comparisonEligible: false,
+    receipts: [
+      { receipt: accept.receipt, provenance: "reported" },
+      { receipt: interrupted, provenance: "reported" },
+    ],
+  });
+  const duplicate = evaluateReceiptPairConditions(rejectArm.copyBytes(), rejectArm.copyBytes());
+  assert.deepEqual(duplicate, {
+    kind: "rejected", code: "DUPLICATE_RUN", comparisonEligible: false,
+    receipts: [pair.receipts[1], pair.receipts[1]],
+  });
+  assert.deepEqual(mutations(storage), [["create", acceptId], ["create", rejectId]]);
+});
+
 test("UNIT-006-V31 a colliding opaque ID is rejected before reaching create", async () => {
   const storage = testStore();
   const repository = open(storage, { allocateId: () => "f".repeat(32) });

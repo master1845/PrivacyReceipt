@@ -86,6 +86,10 @@ See [`model-usage.md`](model-usage.md) for session-specific settings and their p
 | Verification logs | Session records | Local inspection, live remote checks and documentation checks summarized in session records |
 | Git commit references | Git history | Original December 3 commits preserved. Stage 00 finalization commit `3efeeb5f7e682e0d3b619ff05264db630bdc3347` verified locally and on GitHub. |
 
+## Session 032 local finalization
+
+[Session 032](sessions/032-fixture-comparison-static-privacy.md) records the fixture and receipt-condition regressions, a static and component privacy audit, and Codex's complete 249-test run with synthetic loopback access. Findings 032-F01 and 032-F02 are accepted within their offline contracts. [The substantiated independent review](sessions/032-fixture-comparison-static-privacy.md#independent-review-and-local-finalization) covers the final archive's SHA-256, CRC and 162-entry inventory, identification of the patch and manifest, and inspection of the candidate patch and session evidence. Earlier independent review claims for the initial archive remain unsubstantiated. Integrated runtime acceptance remains open.
+
 ## Before public submission
 
 Confirm official evidence rules, inspect each artifact for secret or personal data, verify links and claims, and keep limitations visible. Never fabricate research findings, tests, benchmarks, or competition evidence.

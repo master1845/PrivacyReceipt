@@ -274,6 +274,26 @@ test("malformed and stale inputs fail closed without echo, replay, or restart", 
   failed(choose(overflow, "accept", atMs + 9000), "CHOICE_TIMING");
 });
 
+test("the last safe clock deadline preserves the full post-choice window", () => {
+  const run = createConsentFixture();
+  const deadline = Number.MAX_SAFE_INTEGER;
+  const choiceAt = deadline - 10_000;
+  const readyAt = choiceAt - 9_000;
+  event(run, "prepare-baseline", readyAt);
+  event(run, "resource-result", readyAt, { id: "document", ok: true });
+  event(run, "resource-result", readyAt, { id: "baseline-neutral", ok: true });
+
+  const manual = choose(run, "reject", choiceAt);
+  assert.equal(manual.state.postEndMs, deadline);
+  const post = acknowledge(run, manual.cue, deadline - 1);
+  assert.deepEqual(post.intentions.map(({ id }) => id), ["acknowledgement", "post-neutral"]);
+  settle(run, post.intentions, deadline);
+  const stopped = event(run, "stop", deadline);
+  assert.equal(stopped.state.status, "complete");
+  assert.equal(stopped.state.postEndMs, deadline);
+  assert.deepEqual(event(run, "stop", deadline + 1), stopped);
+});
+
 test("exact synthetic tracker classification and unclassified neutral use the existing policy", () => {
   const context = { fixture: "consent-demo", revision: 1, protocol: 1, mode: "controlled", fixtureScopeVerified: true };
   assert.deepEqual(classifyObservation("fixture.test", "neutral.test", context), {
