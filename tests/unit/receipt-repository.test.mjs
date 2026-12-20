@@ -2,9 +2,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
+import { aggregateReceiptAttempts } from "../../extension/core/receipt-aggregation.mjs";
 import { buildReceipt } from "../../extension/core/receipt-builder.mjs";
 import { evaluateReceiptPairConditions } from "../../extension/core/receipt-conditions.mjs";
 import { inspectReceiptDomains } from "../../extension/core/receipt-domain-validator.mjs";
+import { inspectReceiptBytes } from "../../extension/core/receipt-parser.mjs";
 import { createReceiptRepository } from "../../extension/core/receipt-repository.mjs";
 import { serializeReceipt } from "../../extension/core/receipt-wire.mjs";
 
@@ -661,4 +663,120 @@ test("UNIT-006-V34 sharing the bounded FIFO releases a rejected dispatch slot an
   assert.deepEqual(await repository.save(replacement), rejected("INVALID_COMMAND"));
   assertMutationSlotsAvailable(repository);
   assert.deepEqual(mutations(storage), []);
+});
+
+test("UNIT-006-V36 Refresh ahead of dispatched Save and Delete invalidates both before storage access", {
+  timeout: 5_000,
+}, async () => {
+  const storage = testStore();
+  const repository = open(storage);
+  const id = await savedId(repository);
+  const saveCommand = prepared(repository.prepareSave(receiptBytes(2), false));
+  const deleteCommand = confirmDelete(repository, id);
+  storage.calls.length = 0;
+
+  const started = deferred();
+  const proceed = deferred();
+  const keys = storage.keys;
+  storage.keys = async (limit) => {
+    started.resolve();
+    await proceed.promise;
+    return keys(limit);
+  };
+  const refreshing = repository.refresh();
+  const saving = repository.save(saveCommand);
+  const deleting = repository.delete(deleteCommand);
+  try {
+    await started.promise;
+    assert.deepEqual(repository.prepareSave(receiptBytes(3), false), rejected("BUSY"));
+    assert.deepEqual(storage.calls, []);
+  } finally {
+    proceed.resolve();
+  }
+
+  assert.deepEqual(await Promise.all([refreshing, saving, deleting]), [
+    { kind: "refreshed" }, rejected("STALE_COMMAND"), rejected("STALE_COMMAND"),
+  ]);
+  assert.deepEqual(storage.calls, [["keys", 21], ["read", id]]);
+  assert.deepEqual([...storage.data.keys()], [id]);
+  assertMutationSlotsAvailable(repository);
+});
+
+test("UNIT-006-V37 Refresh rejects canonical-looking stored bytes whose rows contradict the declared scope", async () => {
+  const storage = testStore();
+  const repository = open(storage);
+  const expected = candidate(0, 2);
+  const id = await savedId(repository, encode(expected));
+  const inconsistent = structuredClone(expected);
+  // Keep the row syntactically valid and the party, order and counts consistent.
+  // Use a real PSL suffix so the failure is specifically the missing scope entry.
+  inconsistent.phases.post.rows[1].domain = "outside.net";
+  const bytes = encode(inconsistent);
+  assert.equal(inspectReceiptBytes(bytes).kind, "domain-validation-required");
+  assert.equal(inspectReceiptDomains(bytes).code, "INVALID_INVARIANT");
+  const envelope = Uint8Array.of(1, 0, ...bytes);
+  storage.data.set(id, envelope.slice());
+
+  assert.deepEqual(await repository.refresh(), rejected("CORRUPT_STORE"));
+  assert.deepEqual(await repository.read(id), rejected("REFRESH_REQUIRED"));
+  assert.deepEqual(storage.data.get(id), envelope);
+  assert.deepEqual(mutations(storage), [["create", id]]);
+});
+
+test("aggregate-derived synthetic receipt carries canonical v1 bytes through explicit Save and Delete", async () => {
+  const storage = testStore();
+  const repository = open(storage);
+  const expected = candidate(0);
+  const { mode, site, scope, control: { fixture, revision, protocol } } = expected;
+  const events = [
+    ["post", "tracker.test"], ["post", "neutral.test"], ["baseline", "neutral.test"],
+    ["post", "fixture.test"], ["baseline", "fixture.test"],
+  ].map(([phase, host]) => ({ phase, scheme: "http", host }));
+  const input = {
+    mode, site, scope, control: { fixture, revision, protocol },
+    availability: { baseline: true, post: true }, events,
+  };
+  const aggregate = aggregateReceiptAttempts(input);
+  assert.equal(aggregate.kind, "aggregated", aggregate.code);
+  assert.deepEqual(aggregate.phases, expected.phases);
+  assert.equal(aggregate.total, expected.total);
+  const reordered = aggregateReceiptAttempts({ ...input, events: [...events].reverse() });
+  assert.deepEqual(reordered, aggregate);
+
+  const snapshot = { ...expected, phases: aggregate.phases, total: aggregate.total };
+  const built = buildReceipt(snapshot);
+  assert.equal(built.kind, "built", built.code);
+  assert.equal(built.provenance, "synthetic");
+  const canonical = serializeReceipt(snapshot);
+  assert.equal(canonical.kind, "serialized", canonical.code);
+  const bytes = built.copyBytes();
+  // The published example is the byte oracle, including every allowed field.
+  assert.deepEqual(bytes, encode(expected));
+  assert.deepEqual(canonical.bytes, bytes);
+  const parsed = inspectReceiptDomains(bytes);
+  assert.equal(parsed.kind, "domain-validated", parsed.code);
+  assert.equal(parsed.provenance, "reported");
+  assert.deepEqual(parsed.candidate, expected);
+
+  const command = prepared(repository.prepareSave(bytes, false));
+  assert.deepEqual(storage.calls, []);
+  assert.equal(storage.data.size, 0);
+  const saved = await repository.save(command);
+  assert.equal(saved.kind, "saved", saved.code);
+  const { id } = saved;
+  assert.deepEqual(storage.calls, [["keys", 21], ["create", id], ["read", id]]);
+  assert.deepEqual(storage.data.get(id), Uint8Array.of(1, 0, ...canonical.bytes));
+  const record = await repository.read(id);
+  assert.equal(record.kind, "record");
+  assert.equal(record.imported, false);
+  assert.equal(record.importEligible, false);
+  assert.equal(record.comparisonEligible, false);
+  assert.deepEqual(record.receipt, expected);
+  assert.deepEqual(record.copyBytes(), canonical.bytes);
+
+  assert.deepEqual(await repository.delete(confirmDelete(repository, id)), { kind: "deleted", id });
+  assert.deepEqual(storage.calls.slice(-2), [["remove", id], ["read", id]]);
+  assert.deepEqual(await repository.read(id), rejected("NOT_FOUND"));
+  assert.deepEqual(mutations(storage), [["create", id], ["remove", id]]);
+  assert.equal(storage.data.size, 0);
 });
