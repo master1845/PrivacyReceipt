@@ -62,6 +62,10 @@ Add one record per actual Codex work session under `sessions/`, using [`SESSION_
 
 [Session 031 synthetic receipt, persistence and byte integrity](sessions/031-synthetic-receipt-persistence.md) records three offline regressions, a local privacy audit and the Codex-managed test results. The [participant's regular-PowerShell run](sessions/031-synthetic-receipt-persistence.md#participant-executed-full-regression-and-finalization) passed all 247 tests and resolves the session's local regression obligation. Dedicated offline Refresh ordering coverage resolves 021-F04. The [independent archive review](sessions/031-synthetic-receipt-persistence.md#evidence-attribution-and-remaining-obligations) covers ZIP integrity and SHA-256 plus inspection of the inventory, patch and evidence. Browser storage, lifecycle, native transfer and integrated privacy acceptance remain open.
 
+## Session 042 linked verification and provenance
+
+[Session 042](sessions/042-offline-candidate-verification.md) indexes the retained Codex offline reconstruction, 361-test regression and working acceptance matrix. Its linked attribution correction qualifies unsupported historical independent executions in 040-A, 040-D, 039-C, earlier count and timing claims, and the initial versus final Session 032 review. Original evidence and archives remain retained. Session 043 reconciles source and evidence separately on the approved Build checkout; native acceptance and distribution remain open.
+
 ## Screenshots
 
 Place only relevant, reviewed screenshots in `screenshots/`. Use descriptive filenames and link them from the associated session record. Review screenshots for credentials, personal data, and sensitive browsing details before retaining or publishing them.
@@ -93,3 +97,8 @@ See [`model-usage.md`](model-usage.md) for session-specific settings and their p
 ## Before public submission
 
 Confirm official evidence rules, inspect each artifact for secret or personal data, verify links and claims, and keep limitations visible. Never fabricate research findings, tests, benchmarks, or competition evidence.
+
+
+## Session 052 and 052-C
+
+[Final offline review and owner authorization](sessions/052-final-offline-review.md) records the 051 regression results, 052 source verdict and bounded local checkpoint. The [acceptance matrix](../docs/04-test/acceptance-matrix.md), [defect disposition](../docs/04-test/defect-disposition.md) and [provenance correction](provenance-corrections.md) retain the open native and licensing gates. No release or publication is authorized.

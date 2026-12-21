@@ -275,3 +275,75 @@ These decisions supersede the pending approvals and provisional schedule status 
 ## Entry format
 
 For each new entry, include date, type (`Decision`, `Assumption`, or `Open question`), the item, rationale/evidence, consequences, and status. Link supporting research or evidence where available. Record superseded decisions rather than silently rewriting history.
+
+## Session 039-D owner-approved v2 contract
+
+The owner approved the exact standalone v2 inventory and fixed observational-start-v1 policy after the contract stop review. Preserve legacy v1 canonical validation, view and explicit transfer. Keep controlled v2 unsupported until the exact Session 040 wire contract is defined. Native execution, fallback, the shared hold and publication remain separately authorized. See the versioned receipt contract in docs/02-plan/receipt-schema.md.
+
+## Session 040-C controlled v2 offline integration
+
+| Type | Item | Detail |
+| --- | --- | --- |
+| Decision | Adopt the approved controlled wire and reported origin contract | The owner approved D1–D3 and D5–D6. Retain the exact version two inventory, distinct observational-start-controlled-v1 policy, viewable oracle mismatch, confirmed reported comparison, and existing local provenance envelope. The wire's fixture revision refers to the approved portable schedule. |
+| Implementation boundary | Review reported pairs outside the extension | The offline workflow checks two imported snapshots, requests explicit confirmation and calculates with the existing arithmetic. The production worker has no reported comparison command or UI and refuses controlled capture preparation. Controlled v2 can be viewed and explicitly saved as an import. |
+| Open question | D4 and native qualification | 040-B stopped before launch and used zero Starts. The served runtime revision and fixture-only bridge remain deferred. Native execution, shared capture hold release, standalone fallback and distribution remain separately gated. |
+
+## Session 040-D offline reported comparison presentation
+
+| Type | Item | Detail |
+| --- | --- | --- |
+| Implementation boundary | Provide a self-contained review page outside the extension | Reuse the approved 040-C validation, immutable pair, separate confirmation and arithmetic. Review selects local files in memory and invalidates stale selections. Preserve the exact displayed reported provenance and unqualified result flags. |
+| Evidence boundary | Keep example inputs separate from imported observations | The page labels and uses test-only synthetic receipts for the example path. Switching to imported files clears both example selections. No native run or runtime qualification is inferred. |
+| Open question | Native qualification and production presentation remain gated | The same-PC isolation investigation closed with NO-GO. Preserve 040-B R1 and its environment gate. D4 and any eventual production comparison wiring await their respective approvals and evidence. |
+
+## Session 041 offline engineering consolidation
+
+| Type | Item | Detail |
+| --- | --- | --- |
+| Owner authorization | Consolidate the cumulative 040-D candidate outside the approved checkout | Preserve the approved repository, index and all eleven original untracked artifacts. Keep Build and the existing authorization gates in force. |
+| Routine correction | Permit the packaged popup stylesheet under extension CSP | Use a local-only style source. Preserve the existing optional exact-host flow, connection ban and production feature boundaries. Restore the approved sharing caution beside the export action. Extend the existing simulated capture-to-Save regression with synthetic privacy markers. |
+| Open question | Native shared and controlled scope | The same-PC isolation investigation remains closed with NO-GO. 040-B R1 is unchanged, with zero of three Starts consumed. D4 remains deferred. Native controlled receipt generation, production comparison, standalone fallback, shared hold release and distribution remain gated. |
+
+## Session 043 Stage 04 reconciliation authorization — 21 December 2026
+
+| Type | Item | Detail |
+| --- | --- | --- |
+| Decision | D042-01 and D042-02: accept the offline candidate and working matrix | The owner accepted the Codex-verified Session 042 offline reconstruction of the frozen Session 041 candidate and its working acceptance matrix. The 361 passing socket-free tests support offline behavior only. Eight MVP requirements are partially verified; MVP-06 and MVP-09 are blocked. No native acceptance follows. |
+| Decision | D042-03 and D042-04: approve linked provenance corrections and local reconciliation | The owner authorized accurate, scoped evidence corrections and the 44-path candidate source reconciliation against Build `3606eefe3c9a340bf5a2cc59d585e77476a99c69`, leaving all changes unstaged for independent review. Historical evidence and archives remain retained. This does not authorize staging, commit, publication or distribution. [Session 042 evidence](../evidence/sessions/042-offline-candidate-verification.md). |
+| Decision | Record current lifecycle position | General Stage 03 Build is conditionally closed; native Build qualification remains open. Stage 04 Test is in progress and not accepted. Shared capture remains on hold: FEAS-001 held, FEAS-002 inconclusive, FEAS-003 gated and PLAN-CONS-001 open. The 040-B R1 prelaunch gate remains blocked with zero of three witness Starts consumed. D4, production comparison, standalone fallback and distribution remain unauthorized; no qualified runnable release is established. |
+
+## Session 047 bounded remediation authorization — 21 December 2026
+
+| Type | Item | Detail |
+| --- | --- | --- |
+| Decision | Owner approval of D046-01 through D046-05 | The owner authorized Session 047 corrections for 044-F02 and 044-F03 and a separate offline investigation of the proposed Session 048 handoff. Session 047 does not implement that handoff or resolve 044-F01. |
+| Open question | Independent review and native qualification | The corrections remain subject to independent review. Shared capture and native qualification remain held. No staging, publication, stage transition or distribution is authorized. |
+
+
+## Session 049 approved navigation handoff
+
+The owner approved D048-01 through D048-06 and bounded Stage 04 production remediation of 044-F01. Raw selected target ownership, dedicated inert-tab creation, and navigation initiation move to the initiating packaged popup. The popup checks exact observed URL equality. The worker independently corroborates selected-tab and committed document identity and retains sole capture admission authority. A bounded transient document identifier may cross the initiating handoff boundary for inert binding and qualification only.
+
+Observable ambiguity fails closed. The worker cannot independently verify exact-path equality without receiving additional target information. Sender validation authenticates the packaged component and cannot prove the correctness of arbitrary code executing in it. Navigation-command causation remains unproven, including for observationally identical competing navigations. Native qualification and independent source review remain pending. The frozen MVP, permission scope and qualification holds remain in force.
+
+### Session 049 owner approvals
+
+- D048-01 accepts the conditionally feasible Session 048 prototype verdict.
+- D048-02 assigns temporary raw target ownership to the initiating popup.
+- D048-03 authorizes exact-target validation by the trusted packaged popup.
+- D048-04 permits bounded transient document-ID handoff for binding and qualification.
+- D048-05 requires independent worker document corroboration and fail-closed handling of observable ambiguity.
+- D048-06 authorizes bounded production implementation within Stage 04.
+
+The worker cannot verify exact-path equality independently. A valid document assertion relies on the trusted popup's comparison. Command causation remains unproven. Independent source review and native qualification remain pending.
+
+
+## Session 052-C owner approvals
+
+- D052-01 accepts the Session 051 remediation review.
+- D052-02 accepts final offline source readiness for unqualified development preservation.
+- D052-03 approves the proposed two-commit local checkpoint on stage/03-build.
+- D052-04 authorizes the four sanitized evidence records identified in the approved allowlist.
+- D052-05 authorizes exact-path staging and the two local commits.
+
+Publication, pull requests, merging, branch creation, native experiments, distribution and lifecycle transition remain unauthorized. The [Session 052 record](../evidence/sessions/052-final-offline-review.md) preserves qualification and licensing holds.
