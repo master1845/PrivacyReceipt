@@ -328,7 +328,7 @@ test("UNIT-004-V47 exact output requires structural and domain validation and ne
   rejected(wrongShape, "INVALID_INVARIANT");
 
   const wrongVersion = candidate();
-  wrongVersion.v = 2;
+  wrongVersion.v = 3;
   rejected(wrongVersion, "UNSUPPORTED_VERSION");
   const wrongFixture = candidate(0);
   wrongFixture.control.protocol = 2;

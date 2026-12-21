@@ -153,7 +153,7 @@ test("UNIT-006-V03 invalid bytes are rejected without storage or payload echo", 
   const repository = open(storage);
   const invalidInputs = [
     [encoder.encode(marker), "MALFORMED"],
-    [encode({ ...candidate(), v: 2 }), "UNSUPPORTED_VERSION"],
+    [encode({ ...candidate(), v: 3 }), "UNSUPPORTED_VERSION"],
     [new Uint8Array(64 * 1024 + 1), "FILE_SIZE"],
     [encode({ ...candidate(), importEligible: true, unexpected: marker }), "INVALID_FIELDS"],
     [encode({ ...candidate(), total: 1 }), "INVALID_INVARIANT"],

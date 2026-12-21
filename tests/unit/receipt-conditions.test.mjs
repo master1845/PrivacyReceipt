@@ -69,7 +69,7 @@ test("UNIT-005 matching fixture scope stays canonical through the trusted record
 });
 
 const invalidReceipts = [
-  ["unsupported wire version", "UNSUPPORTED_VERSION", (r) => { r.v = 2; }],
+  ["unsupported wire version", "UNSUPPORTED_VERSION", (r) => { r.v = 3; }],
   ["unsupported fixture", "UNSUPPORTED_VERSION", (r) => { r.control.fixture = "consent-demo-2"; }],
   ["unsupported fixture revision", "UNSUPPORTED_VERSION", (r) => { r.control.revision = 2; }],
   ["unsupported protocol revision", "UNSUPPORTED_VERSION", (r) => { r.control.protocol = 2; }],
@@ -255,8 +255,8 @@ test("UNIT-005 wrong post-choice counts or tuples fail even with unchanged total
 });
 
 test("UNIT-005 combined faults return the first applicable ordered code in either input order", () => {
-  rejects("INVALID_RECEIPT", Uint8Array.of(255), bytes(1, (r) => { r.v = 2; }), [false, false]);
-  rejects("UNSUPPORTED_VERSION", bytes(0, (a) => { a.v = 2; }), bytes(0), [false, true]);
+  rejects("INVALID_RECEIPT", Uint8Array.of(255), bytes(1, (r) => { r.v = 3; }), [false, false]);
+  rejects("UNSUPPORTED_VERSION", bytes(0, (a) => { a.v = 3; }), bytes(0), [false, true]);
   rejects("DUPLICATE_RUN", bytes(0, (a) => { a.status = "incomplete"; a.reason = "permission"; }), bytes(0));
   rejects("WRONG_MODE", bytes(2), bytes(4));
   rejects("INCOMPLETE", bytes(0), bytes(1, (r) => {

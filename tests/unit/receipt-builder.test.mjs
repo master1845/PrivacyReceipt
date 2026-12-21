@@ -170,7 +170,7 @@ test("structural and domain checks reject contradictory, unsupported or unapprov
   for (const total of [NaN, Infinity, -Infinity, 1.5, Number.MAX_SAFE_INTEGER + 1, -1, "5"]) {
     rejected({ ...snapshot, total });
   }
-  rejected({ ...snapshot, v: 2 }, "UNSUPPORTED_VERSION");
+  rejected({ ...snapshot, v: 3 }, "UNSUPPORTED_VERSION");
   rejected({ ...snapshot, domainRev: "psl-2" }, "UNSUPPORTED_VERSION");
   rejected({ ...snapshot, control: { ...snapshot.control, revision: 2 } }, "UNSUPPORTED_VERSION");
   rejected({ ...snapshot, control: { ...snapshot.control, protocol: 2 } }, "UNSUPPORTED_VERSION");

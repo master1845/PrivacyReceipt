@@ -60,7 +60,7 @@ The finalizer enforces these same structural and semantic invariants and the ful
 
 ## 9.5 Schema versioning
 
-Accept version 1 only. Unsupported receipt, fixture or parser policy versions give safe unsupported-version/revision outcomes and are never migrated by the MVP. Future migrations need a reviewed versioned adapter, privacy review, and explicit validation of eligibility compatibility.
+The legacy version 1 contract in this section is preserved. Session 039-D adds explicit standalone version 2 dispatch in §9.11. Unsupported receipt, fixture or parser policy versions give safe rejection outcomes. Neither supported version is automatically migrated. Future migrations need a reviewed versioned adapter, privacy review, and explicit validation of eligibility compatibility.
 
 ### Canonical v1 receipt bytes
 
@@ -523,3 +523,32 @@ Counts describe eligible request attempts in this fixture only. They do not esta
 | MVP-08 | Strict v1, bounded validation, explicit transfer, local origin. | Cross-profile round trip, hostile file cases and inert rendering. |
 | MVP-09 | Eligibility reasons, matched provenance, phase diff. | Negative pair cases and expected oracle diff. |
 | MVP-10 | Explicit allowlists, no raw fields, local record and explicit delete. | Privacy sentinels, network confinement, quota and deletion races. |
+
+## 9.11 Session 039-D owner-approved standalone v2 wire contract
+
+The standalone v2 object has exactly these 12 top-level fields.
+
+| Field | Required value or interpretation |
+| --- | --- |
+| `v` | Integer 2. |
+| `policy` | `observational-start-v1`. Permanently identifies the dedicated fresh-document capture semantics below. |
+| `run` | Existing lowercase receipt run UUIDv4. No browser- or account-linked identifier. |
+| `mode` | `standalone`. |
+| `status` | `finalized`. |
+| `reason` | null. |
+| `site` | Existing supported registrable domain or null. |
+| `domainRev` | Existing pinned domain policy revision. |
+| `scope` | Exact authorized scheme and hostname tuples under `hosts`, and `coverage: "limited"`. |
+| `control` | null. |
+| `phases` | Exactly one available `observation` phase with `total` and domain `rows`. Rows retain `domain`, `party`, `rule`, `count`. |
+| `total` | Number of admitted starts, equal to the observation phase total and its row sum. |
+
+Accepted Start precedes dedicated tab creation. Admission is limited to eligible request-start observations from qualified fresh-document lineage within authorized scope. Ordinary initial navigation and early unqualified observations are excluded. The first valid Stop synchronously closes admission. Late callbacks cannot alter the finalized result. The receipt represents admitted observations and may omit activity. Zero admitted observations does not establish zero network activity. Unavailable or interrupted runs have no portable successful receipt. No absolute timestamps, URLs or paths, browser identifiers, methods or resource types enter the wire.
+
+The version-aware parser and deterministic serializer retain the existing byte, depth, token, collection and UTF-8 limits, duplicate-key rejection, domain categories and nested field inventory. Standalone v2 has no synthetic rule classification. Legacy v1 retains its original status, semantics and canonical byte order for viewing, explicit saving and re-export. No record migration occurs. Cross-version comparison is rejected. At the Session 039-D checkpoint, controlled v2 remained outside the accepted wire inventory. The frozen v1 synthetic controlled fixture remains tested. Portable fields establish reported data only.
+
+## Session 040-C controlled v2 import and reported review
+
+The approved Session 040-A contract adds controlled v2 with the same twelve top-level fields, finalized status, null reason, and a separate observational-start-controlled-v1 measurement policy. The approved portable fixture is consent-demo revision 1, protocol 1, site fixture.test and domain revision psl-1. Exact fixture scope, both non-null phases, validated row tuples and sums, required observed markers and intrinsic elapsed bounds apply. The separate policy identifies the single qualified initial-document admission allowed for a future controlled producer. It does not change standalone observations.
+
+Controlled v2 can be viewed, explicitly imported into the existing local envelope, and canonically re-exported. It conveys reported conditions. Valid rows that disagree with the fixture oracle are viewable and ineligible for comparison. The Build-only workflow requires a compatible v2 pair with all reported conditions confirmed and then a separate operator affirmation that both runs followed the reviewed independent-profile protocol. Its review output confers neither runtime provenance nor product comparison eligibility. No controlled production capture or generation is enabled. The final served runtime fixture revision and bridge remain deferred under D4.

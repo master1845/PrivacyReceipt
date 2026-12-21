@@ -321,3 +321,8 @@ Accessed 15 December 2026. These are documented claims and design consequences; 
 | S12 | [tldts upstream](https://github.com/remusao/tldts) — parser supports private suffix opt-in, IDNA and IP handling, and upstream identifies MIT licensing. | Pin exact packaged version/data, verify notices and correctness. |
 | S13 | [MDN anchor download](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a) — local blob URLs can use download attribute, with browser behavior caveats. | Candidate explicit export without downloads grant; verify Chrome UX. |
 | S14 | [MDN Performance.now](https://developer.mozilla.org/en-US/docs/Web/API/Performance/now) — monotonic time relative to a time origin, with resolution and platform caveats. | Use for elapsed measurements within a context. Any bridge/worker/browser mapping and delivery bound needs evidence. |
+
+
+## Session 049 approved standalone navigation handoff
+
+The initiating packaged popup owns the temporary raw target, creates the dedicated inert tab and calls the navigation API after worker readiness. It checks exact observed start, commit and current URL equality. The worker receives exact origin patterns and a bounded transient document ID for binding and qualification. It corroborates the selected tab and current document independently and retains sole admission authority. It cannot independently verify exact-path equality. Observable ambiguity closes admission. Command-to-commit causation remains unproven and native qualification remains pending. See the Session 049 decision in [DECISIONS](../DECISIONS.md).

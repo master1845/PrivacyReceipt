@@ -50,8 +50,10 @@ const receiptFields = {
   total: scalar,
 };
 
+const versionTwoFields = { v: scalar, policy: scalar, ...receiptFields };
+
 /**
- * Serialize an exact v1 candidate from trusted in-process code. Records must be
+ * Serialize an exact versioned candidate from trusted in-process code. Records must be
  * ordinary same-realm objects (or null-prototype records) with own enumerable data
  * fields, and arrays must be ordinary dense same-realm arrays. External objects
  * and proxies are unsupported. Use the bounded parser for external receipt bytes.
@@ -59,7 +61,9 @@ const receiptFields = {
  */
 export function serializeReceipt(candidate) {
   try {
-    const wire = record(candidate, receiptFields);
+    if (candidate === null || typeof candidate !== "object") reject();
+    const version = ownData(candidate, "v");
+    const wire = record(candidate, version === 2 ? versionTwoFields : receiptFields);
     const bytes = new TextEncoder().encode(JSON.stringify(wire));
     // Domain inspection starts by passing these same bytes to the bounded parser.
     const checked = inspectReceiptDomains(bytes);

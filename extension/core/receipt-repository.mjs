@@ -122,6 +122,7 @@ export function createReceiptRepository(storage, { allocateId, byteLimit = LOCAL
       const inspected = inspectReceiptDomains(bytes);
       if (inspected.kind !== "domain-validated") return null;
       const receipt = inspected.candidate;
+      if (receipt.v === 2 && receipt.mode === "controlled" && value[1] !== 1) return null;
       const canonical = serializeReceipt(receipt);
       if (canonical.kind !== "serialized" || !equalBytes(bytes, canonical.bytes) || runs.has(receipt.run)) {
         return null;
@@ -159,6 +160,9 @@ export function createReceiptRepository(storage, { allocateId, byteLimit = LOCAL
     if (snapshot.kind === "rejected") return snapshot;
     const inspected = inspectReceiptDomains(snapshot);
     if (inspected.kind !== "domain-validated") return reject(inspected.code);
+    if (!imported && inspected.candidate.v === 2 && inspected.candidate.mode === "controlled") {
+      return reject("CONTROLLED_LOCAL_UNAVAILABLE");
+    }
     const canonical = serializeReceipt(inspected.candidate);
     if (canonical.kind !== "serialized") return reject(canonical.code);
     return issue("save", { run: inspected.candidate.run, bytes: canonical.bytes, imported });

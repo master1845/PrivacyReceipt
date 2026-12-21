@@ -2,7 +2,7 @@ import { serializeReceipt } from "./receipt-wire.mjs";
 
 /**
  * Build a receipt from a terminal synthetic snapshot supplied by trusted in-process
- * code. The snapshot has the exact v1 record shape. The serializer constructs a
+ * code. The snapshot has the exact record shape for its supported version. The serializer constructs a
  * fresh allowlisted candidate, orders it, and validates its exact bytes. Snapshot
  * conditions and rule labels remain synthetic claims. External receipt bytes use
  * the bounded parser. No caller flag establishes provenance or eligibility.

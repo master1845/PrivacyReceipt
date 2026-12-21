@@ -18,24 +18,29 @@ function calculate(acceptBytes, rejectBytes, mode, phaseNames) {
   const accept = inspectReceiptDomains(acceptBytes);
   const reject = inspectReceiptDomains(rejectBytes);
   if (accept.kind !== "domain-validated" || reject.kind !== "domain-validated" ||
-      accept.candidate.mode !== mode || reject.candidate.mode !== mode) {
+      accept.candidate.mode !== mode || reject.candidate.mode !== mode ||
+      accept.candidate.v !== reject.candidate.v || (mode === "controlled" && accept.candidate.v !== 1)) {
     return Object.freeze({
       kind: "rejected", code: "INVALID_SYNTHETIC_INPUT", comparisonEligible: false,
     });
   }
 
-  const a = accept.candidate;
-  const r = reject.candidate;
-  const phases = Object.fromEntries(phaseNames.map((name) => [name, summarizePhase(a.phases[name], r.phases[name])]));
   return Object.freeze({
     kind: "synthetic-calculation",
     comparisonEligible: false,
     arms: Object.freeze({ accept: describeArm(accept), reject: describeArm(reject) }),
-    // v1 receipt totals sum available phases. Arm status distinguishes a
-    // partial receipt total from a complete total.
-    totals: Object.freeze({ accept: a.total, reject: r.total }),
-    phases: Object.freeze(phases),
+    ...summarizeReceiptPair(accept.candidate, reject.candidate, phaseNames),
   });
+}
+
+/** Build-only arithmetic over previously validated, oriented receipt snapshots. */
+export function summarizeReceiptPair(accept, reject, phaseNames) {
+  const phases = Object.fromEntries(phaseNames.map((name) => [name, summarizePhase(accept.phases[name], reject.phases[name])]));
+  return {
+    // v1 receipt totals sum only available phases.
+    totals: Object.freeze({ accept: accept.total, reject: reject.total }),
+    phases: Object.freeze(phases),
+  };
 }
 
 function describeArm({ candidate: { scope, status, reason }, provenance }) {

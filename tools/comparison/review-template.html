@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- REVIEW_POLICY -->
+  <title>Reported fixture comparison · PrivacyReceipt</title>
+  <!-- REVIEW_STYLES -->
+  <!-- REVIEW_MODULE_MAP -->
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="product">PrivacyReceipt / Offline review</p>
+      <h1>Reported fixture comparison</h1>
+      <p class="summary">Review two consent receipts from the same fixture. Conditions come from the files and the operator’s confirmation. Native execution is unverified.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section aria-labelledby="selection-heading">
+      <div class="section-heading">
+        <div>
+          <h2 id="selection-heading">Select receipts</h2>
+          <p class="muted">Open two local JSON files or try the synthetic examples.</p>
+        </div>
+        <div class="actions">
+          <button type="button" id="examples">Use synthetic examples</button>
+          <button type="button" id="clear" class="quiet">Clear</button>
+        </div>
+      </div>
+      <p id="loading" role="status">Loading offline review…</p>
+      <p id="synthetic-note" class="notice" hidden>Synthetic walkthrough. These example counts were created for testing.</p>
+      <div class="receipt-grid">
+        <section class="card" aria-labelledby="first-heading">
+          <div class="section-heading">
+            <h3 id="first-heading">Receipt A</h3>
+            <button type="button" id="select-0">Choose file A</button>
+            <input type="file" id="file-0" accept=".json,application/json" hidden>
+          </div>
+          <div id="receipt-0" aria-live="polite"></div>
+        </section>
+        <section class="card" aria-labelledby="second-heading">
+          <div class="section-heading">
+            <h3 id="second-heading">Receipt B</h3>
+            <button type="button" id="select-1">Choose file B</button>
+            <input type="file" id="file-1" accept=".json,application/json" hidden>
+          </div>
+          <div id="receipt-1" aria-live="polite"></div>
+        </section>
+      </div>
+      <div class="actions review-actions">
+        <button type="button" id="review" class="primary" disabled>Check compatibility</button>
+      </div>
+      <p id="outcome" role="status" class="warning"></p>
+      <section id="confirmation" class="card callout" aria-live="polite" hidden></section>
+    </section>
+    <section id="report" class="card report" tabindex="-1" hidden></section>
+    <footer>
+      Counts describe observed request starts within the fixture scope. Coverage can omit activity.
+    </footer>
+  </main>
+  <!-- REVIEW_ENTRY -->
+</body>
+</html>

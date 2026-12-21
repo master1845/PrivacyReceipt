@@ -1,24 +1,14 @@
 import { consentFixture } from "../../extension/core/domain-policy.mjs";
 
-export { consentFixture };
+import { fixtureResources } from "../../extension/core/fixture-resources.mjs";
+
+export { consentFixture, fixtureResources };
 
 export const fixtureTiming = Object.freeze({
   readyToChoiceMinMs: 9_000,
   readyToChoiceMaxMs: 11_000,
   postChoiceMs: 10_000,
 });
-
-function resource(id, phase, host, route) {
-  return Object.freeze({ id, phase, scheme: consentFixture.scopeScheme, host, method: "GET", route });
-}
-
-export const fixtureResources = Object.freeze([
-  resource("document", "baseline", consentFixture.site, "/"),
-  resource("baseline-neutral", "baseline", "neutral.test", "/baseline-neutral.png"),
-  resource("acknowledgement", "post", consentFixture.site, "/acknowledgement.png"),
-  resource("post-neutral", "post", "neutral.test", "/post-neutral.png"),
-  resource("post-tracker", "post", consentFixture.trackerHost, "/post-tracker.png"),
-]);
 
 const [document, baselineNeutral, acknowledgement, postNeutral, postTracker] = fixtureResources;
 const acceptPost = Object.freeze([acknowledgement, postNeutral, postTracker]);

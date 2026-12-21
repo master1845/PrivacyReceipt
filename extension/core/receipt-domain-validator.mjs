@@ -20,22 +20,28 @@ export function inspectReceiptDomains(bytes) {
   // Structural validation already guarantees nonempty, unique scheme/host entries.
   const { hosts: scopeHosts } = candidate.scope;
   if (candidate.mode === "controlled") {
-    if (candidate.site !== null && candidate.site !== consentFixture.site) {
+    const exactFixture = candidate.v === 2 || candidate.status === "complete";
+    if ((candidate.v === 2 || candidate.site !== null) && candidate.site !== consentFixture.site) {
       return rejection("INVALID_INVARIANT");
     }
     if (scopeHosts.some(({ scheme, host }) =>
       scheme !== consentFixture.scopeScheme || !consentFixture.hosts.includes(host)) ||
-      (candidate.status === "complete" && scopeHosts.length !== consentFixture.hosts.length)) {
+      (exactFixture && scopeHosts.length !== consentFixture.hosts.length)) {
       return rejection("INVALID_INVARIANT");
     }
   }
   // Null is present only when at least one scoped destination is unresolved.
   const scopedDomains = new Set(scopeHosts.map(({ host }) => resolveRegistrableDomain(host)));
+  if (candidate.v === 2 && !scopedDomains.has(candidate.site)) return rejection("INVALID_INVARIANT");
   for (const phase of Object.values(candidate.phases)) {
     if (phase === null) continue;
-    for (const { domain } of phase.rows) {
+    for (const { domain, rule } of phase.rows) {
       if (domain !== null && resolveRegistrableDomain(domain) !== domain) return rejection("UNSAFE_INPUT");
       if (!scopedDomains.has(domain)) return rejection("INVALID_INVARIANT");
+      if (candidate.v === 2 && candidate.mode === "controlled" &&
+          domain === consentFixture.trackerDomain && rule !== consentFixture.trackerRule) {
+        return rejection("INVALID_INVARIANT");
+      }
     }
   }
 

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrivacyReceipt</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>PrivacyReceipt</h1>
+    <p id="state" role="status">Connecting to the capture worker…</p>
+  </header>
+  <main>
+    <section aria-labelledby="capture-heading">
+      <h2 id="capture-heading">Capture</h2>
+      <form id="prepare-form">
+        <label for="page">Page URL</label>
+        <input id="page" type="url" required maxlength="8192" autocomplete="off" spellcheck="false"
+          placeholder="https://example.com/page" aria-describedby="page-help">
+        <small id="page-help">HTTP or HTTPS, default port, with no credentials, query or fragment.</small>
+        <label for="hosts">Additional origins</label>
+        <textarea id="hosts" rows="2" maxlength="4300" spellcheck="false"
+          placeholder="https://assets.example.com" aria-describedby="hosts-help"></textarea>
+        <small id="hosts-help">One exact HTTP(S) origin per line. The page origin is included.</small>
+        <button id="prepare">Grant scope and prepare</button>
+      </form>
+      <details id="grant-details">
+        <summary>Retained browser permissions</summary>
+        <p>Each grant applies across Chrome for its origin. Capture uses only the dedicated tab.</p>
+        <ul id="grants"></ul>
+        <button id="read-grants" type="button">Refresh permissions</button>
+      </details>
+      <div class="actions">
+        <button id="renew" type="button" hidden>Renew worker</button>
+        <button id="start" type="button" hidden>Start in a new tab</button>
+        <button id="stop" type="button" hidden>Stop</button>
+        <button id="cancel" type="button" hidden>Cancel capture</button>
+        <button id="discard" type="button" hidden>Discard</button>
+        <button id="current" type="button" hidden>View current receipt</button>
+      </div>
+      <p>Dedicated tabs stay open after Stop, cancellation or interruption.</p>
+      <details>
+        <summary>What capture can observe</summary>
+        <p>Initial navigation, some early requests, activity outside selected permissions, browser-invisible activity and late callbacks can be omitted. Zero observations does not establish zero network activity.</p>
+        <p>Unsaved capture is volatile. Receipts are stored only after explicit Save.</p>
+      </details>
+    </section>
+    <section aria-labelledby="receipts-heading">
+      <h2 id="receipts-heading">Receipts</h2>
+      <div class="actions">
+        <button id="list" type="button">Refresh saved receipts</button>
+        <label class="file">Import JSON <input id="file" type="file" accept=".json,application/json"></label>
+      </div>
+      <label for="saved" id="saved-label" hidden>Saved receipt</label>
+      <select id="saved" hidden aria-labelledby="saved-label"></select>
+      <div id="receipt"></div>
+      <p id="export-warning" hidden>Exported receipts include the site, declared hosts and observed domains. Review these details before sharing.</p>
+      <div class="actions">
+        <button id="save" type="button" hidden>Save receipt</button>
+        <button id="export" type="button" aria-describedby="export-warning" hidden>Export JSON</button>
+        <button id="review-delete" type="button" hidden>Review deletion</button>
+      </div>
+      <div id="delete-review" hidden>
+        <p id="delete-label"></p>
+        <div class="actions">
+          <button id="delete" type="button">Confirm deletion</button>
+          <button id="cancel-delete" type="button">Keep receipt</button>
+        </div>
+      </div>
+    </section>
+    <p id="feedback" role="status" aria-live="polite"></p>
+  </main>
+  <script type="module" src="popup.mjs"></script>
+</body>
+</html>

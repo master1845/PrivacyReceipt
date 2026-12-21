@@ -119,3 +119,8 @@ Chrome limits visibility through host grants, restricted browser pages, cache an
 | MVP-08 | THR-002/011–014/019/020/024, safe local transfer | Round trip, hostile and refused import state checks. |
 | MVP-09 | THR-009/010/015/016/023, strict eligibility | All invalid classes and expected diff; reported provenance. |
 | MVP-10 | THR-001–004/011–014/017–021/024/025, local boundary and deletion | Synthetic leakage scan, outbound trace, deletion/reload and quota. |
+
+
+## Session 049 navigation trust boundary
+
+The trusted packaged popup performs exact-target checks locally. The worker validates initiating context, run state, selected tab, origin and document evidence. It cannot independently verify the selected path. A compromised trusted popup could assert a different same-origin document. Sender authentication does not establish code correctness. Identical-target competing navigation can be observationally indistinguishable from the requested navigation. Observable ambiguity fails closed, and native qualification remains pending. The transient document identifier is limited to binding and qualification and is excluded from receipts and persistence.

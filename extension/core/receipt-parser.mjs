@@ -4,6 +4,10 @@ import { consentFixture, normalizeHostname, partyForDomains } from "./domain-pol
 export const MAX_ATTEMPTS = 10_000;
 export const MAX_ROWS = 128;
 export const MAX_HOSTS = 16;
+export const OBSERVATION_POLICY = "observational-start-v1";
+export const CONTROLLED_OBSERVATION_POLICY = "observational-start-controlled-v1";
+export const CHOICE_WINDOW_MS = 10_000;
+export const TIMING_TOLERANCE_MS = 1_000;
 const receiptFields = [
   "v", "run", "mode", "status", "reason", "site", "domainRev",
   "scope", "control", "phases", "total",
@@ -28,7 +32,7 @@ const revisionIdentifier = /^[A-Za-z0-9][A-Za-z0-9._-]*$/u;
 const reportedVersion = /^[0-9]+(?:\.[0-9]+){0,3}$/u;
 
 /**
- * Inspect a v1 receipt from a non-shared Uint8Array. The only successful outcome is a
+ * Inspect a versioned receipt from a non-shared Uint8Array. The only successful outcome is a
  * frozen candidate awaiting domain validation. This API has no import verdict.
  */
 export function inspectReceiptBytes(bytes) {
@@ -138,7 +142,7 @@ function nullableVersion(value) {
   return value === null ? null : safeText(value, 32, reportedVersion);
 }
 
-function readControl(value, mode) {
+function readControl(value, mode, observational) {
   if (mode === "standalone") {
     invariant(value === null);
     return null;
@@ -162,20 +166,34 @@ function readControl(value, mode) {
     invariant(navToChoice[1] >= readyToChoice[0]);
   }
 
+  const chrome = nullableVersion(value.chrome);
+  const extension = nullableVersion(value.extension);
+  const versionSource = oneOf(value.versionSource, ["observed", "operator", "mixed"]);
+  const startBeforeNavigation = nullableBoolean(value.startBeforeNavigation);
+  const readiness = oneOf(value.readiness, markerStates);
+  const choiceToStop = readInterval(value.choiceToStop);
+  if (observational) {
+    invariant(versionSource === "operator" || (chrome !== null && extension !== null));
+    invariant(choice !== null && startBeforeNavigation === true &&
+      readiness === "observed" && marker === "observed");
+    invariant(readyToChoice !== null && navToChoice !== null && choiceToStop !== null);
+    invariant(readyToChoice[0] >= CHOICE_WINDOW_MS - TIMING_TOLERANCE_MS &&
+      readyToChoice[1] <= CHOICE_WINDOW_MS + TIMING_TOLERANCE_MS && choiceToStop[0] >= CHOICE_WINDOW_MS);
+  }
   return Object.freeze({
     fixture: consentFixture.id,
     revision,
     protocol,
-    chrome: nullableVersion(value.chrome),
-    extension: nullableVersion(value.extension),
-    versionSource: oneOf(value.versionSource, ["observed", "operator", "mixed"]),
+    chrome,
+    extension,
+    versionSource,
     choice,
-    startBeforeNavigation: nullableBoolean(value.startBeforeNavigation),
-    readiness: oneOf(value.readiness, markerStates),
+    startBeforeNavigation,
+    readiness,
     marker,
     readyToChoice,
     navToChoice,
-    choiceToStop: readInterval(value.choiceToStop),
+    choiceToStop,
     confirm: readConfirm(value.confirm),
   });
 }
@@ -253,23 +271,31 @@ function readPhases(value, mode, status, site, control, total) {
 function readStructure(value) {
   object(value);
   if (!Number.isSafeInteger(value.v)) reject();
-  if (value.v !== 1) reject("UNSUPPORTED_VERSION");
-  exactFields(value, receiptFields);
+  if (value.v !== 1 && value.v !== 2) reject("UNSUPPORTED_VERSION");
+  const observational = value.v === 2;
+  exactFields(value, observational ? [...receiptFields, "policy"] : receiptFields);
+  if (observational) {
+    if (value.policy !== OBSERVATION_POLICY && value.policy !== CONTROLLED_OBSERVATION_POLICY) {
+      reject("UNSUPPORTED_POLICY");
+    }
+    invariant(value.mode === (value.policy === OBSERVATION_POLICY ? "standalone" : "controlled"));
+  }
 
   const run = safeText(value.run, 36, uuidV4);
   const mode = oneOf(value.mode, ["standalone", "controlled"]);
-  const status = oneOf(value.status, ["complete", "incomplete"]);
+  const status = oneOf(value.status, observational ? ["finalized"] : ["complete", "incomplete"]);
   const reason = oneOf(value.reason, reasons);
-  invariant((status === "complete") === (reason === null));
+  invariant((status !== "incomplete") === (reason === null));
 
   const site = nullableDomain(value.site);
   const domainRev = safeText(value.domainRev, 32, revisionIdentifier);
   const scope = readScope(value.scope);
   invariant(scope.coverage === (mode === "standalone" ? "limited" : "fixture"));
-  const control = readControl(value.control, mode);
+  const control = readControl(value.control, mode, observational);
   const total = boundedInteger(value.total, 0, MAX_ATTEMPTS);
   const phases = readPhases(value.phases, mode, status, site, control, total);
   return Object.freeze({
-    v: 1, run, mode, status, reason, site, domainRev, scope, control, phases, total,
+    v: value.v, ...(observational && { policy: value.policy }),
+    run, mode, status, reason, site, domainRev, scope, control, phases, total,
   });
 }

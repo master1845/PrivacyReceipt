@@ -233,8 +233,8 @@ test("UNIT-004-V14 requires mathematically exact safe integers before schema che
   }
 });
 
-test("UNIT-004-V15 recognizes only wire version 1 and only fixture and protocol revision 1", () => {
-  for (const v of [0, 2, 9007199254740991]) {
+test("UNIT-004-V15 rejects unsupported wire, fixture and protocol revisions", () => {
+  for (const v of [0, 3, 9007199254740991]) {
     rejection(inspect({ ...standalone(), v }), "UNSUPPORTED_VERSION");
   }
   for (const v of ["1", null, true]) {
