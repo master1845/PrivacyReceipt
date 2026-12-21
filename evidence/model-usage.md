@@ -63,3 +63,14 @@ For each actual Codex session, record the session ID, date/time, lifecycle stage
 ## Sessions 052 and 052-C
 
 [Session 052](sessions/052-final-offline-review.md) records the offline review and local checkpoint work. Medium was requested. The exact served model, actual reasoning effort, selection rationale and overall duration remain unrecorded.
+
+## Sessions 057–060
+
+| Session | Requested effort | Actual served model | Actual effort | Duration |
+|---|---|---|---|---|
+| [057](sessions/057-licensing-diagnostic.md) | High | Unrecorded | Unrecorded | Unrecorded |
+| [058](sessions/058-upstream-provenance.md) | High | Unrecorded | Unrecorded | Unrecorded |
+| [059](sessions/059-targeted-reproducibility.md) | Medium | Unrecorded | Unrecorded | Unrecorded |
+| [060](sessions/060-licensing-closure.md) | Medium | Unrecorded | Unrecorded | Unrecorded |
+
+Session 060 used the active runtime for bounded documentation and artifact verification. No selection rationale or measured duration is recorded.

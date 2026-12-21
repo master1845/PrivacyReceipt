@@ -102,3 +102,12 @@ Confirm official evidence rules, inspect each artifact for secret or personal da
 ## Session 052 and 052-C
 
 [Final offline review and owner authorization](sessions/052-final-offline-review.md) records the 051 regression results, 052 source verdict and bounded local checkpoint. The [acceptance matrix](../docs/04-test/acceptance-matrix.md), [defect disposition](../docs/04-test/defect-disposition.md) and [provenance correction](provenance-corrections.md) retain the open native and licensing gates. No release or publication is authorized.
+
+## Sessions 057–060 — licensing closure
+
+- [057 diagnostic](sessions/057-licensing-diagnostic.md) established local integrity and identified missing inputs.
+- [058 provenance](sessions/058-upstream-provenance.md) records Codex retrieval and technical source availability.
+- [059 targeted reproducibility](sessions/059-targeted-reproducibility.md) records two Codex builds, the failed Lerna orchestration and evidence limitations.
+- [060 reconciliation](sessions/060-licensing-closure.md) independently checked retained archive integrity and ESM equality with the current vendor file. It records the owner-approved closure.
+
+Earlier claims of independent execution for Session 058 lack supporting execution records. The prior 059 review reported artifact inspection and verification, not independent rebuild execution. Session 060 verified retained bytes locally without repeating retrieval or rebuilding. Private evidence archives remain outside the repository.

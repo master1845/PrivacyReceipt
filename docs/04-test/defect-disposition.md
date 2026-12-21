@@ -19,3 +19,11 @@ The approved environment cannot currently satisfy the isolated lab gate. R1 rema
 Native shared capture requires selected and unrelated tabs, iframe and redirect attribution, cutoff and repeated Stop, worker interruption, permission revocation and privacy traces with positive controls. Verify UI, file transfer, explicit Save/Delete and reload durability. Stop on ambiguity, drift, prohibited data, unexpected traffic or uncertain cleanup. Retain bounded synthetic evidence and limitations.
 
 Controlled qualification requires separate D4 authorization, served fixture version and timing proof, two opposite-order fresh-profile pairs, exact oracle and negative controls. Production comparison remains gated. No native launch is authorized by the local checkpoint.
+
+## Session 060 — 016-F03
+
+| Finding | Disposition | Evidence |
+|---|---|---|
+| 016-F03 · Low | Closed by owner acceptance under D19 | [058 provenance](../../evidence/sessions/058-upstream-provenance.md), [059 targeted rebuild](../../evidence/sessions/059-targeted-reproducibility.md) and [060 reconciliation](../../evidence/sessions/060-licensing-closure.md). Full Lerna orchestration remains unverified. Distribution notice and covered-source access checks remain required. |
+
+Native proof obligations and the shared capture hold remain unchanged.

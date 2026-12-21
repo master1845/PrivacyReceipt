@@ -1,6 +1,6 @@
 # Project Progress
 
-Updated 21 December 2026. Stages 00–02 are complete with owner approval. General Stage 03 Build is conditionally closed, native Build qualification remains open, and Stage 04 Test is in progress. The owner accepted Session 042's offline candidate verification and working acceptance matrix, and authorized bounded unstaged reconciliation. The prior Build narrative below is historical. [Current decision](DECISIONS.md#session-043-stage-04-reconciliation-authorization--21-december-2026).
+Updated 21 December 2026. Stages 00–02 are complete with owner approval. General Stage 03 Build is conditionally closed, native Build qualification remains open, and Stage 04 Test is in progress. The owner accepted Session 042's offline candidate verification and working acceptance matrix, and authorized bounded unstaged reconciliation. The prior Build narrative below is historical. Session 060 records owner-approved closure of 016-F03 in the licensing reconciliation below. [Current decision](DECISIONS.md#session-043-stage-04-reconciliation-authorization--21-december-2026).
 
 | Stage | Status | Scope / exit gate | Notes |
 |---|---|---|---|
@@ -65,7 +65,7 @@ Session 041 consolidates 040-D within Stage 03 Build. The external review archiv
 
 The Session 047 candidate addresses 044-F02 and 044-F03 for independent review. The socket-free regression passed 375 tests. Individual receipt status and coverage are visible, and opening capture uses bounded, selected-tab corroboration. Native accessibility, file selection, layout, two-tab attribution and worker lifecycle qualification remain pending. 044-F01 remains open and excluded.
 
-General Build remains conditionally closed and native qualification remains open. Stage 04 is in progress. Shared capture remains held, FEAS-001 held, FEAS-002 inconclusive, FEAS-003 gated and PLAN-CONS-001 open. MVP-06 and MVP-09 remain blocked. R1 is blocked before launch with zero of three witness Starts consumed. D4 remains deferred. Production comparison, standalone fallback and distribution remain unauthorized. No qualified runnable release is established. The 016-F03 covered-source and licensing obligations remain outstanding.
+General Build remains conditionally closed and native qualification remains open. Stage 04 is in progress. Shared capture remains held, FEAS-001 held, FEAS-002 inconclusive, FEAS-003 gated and PLAN-CONS-001 open. MVP-06 and MVP-09 remain blocked. R1 is blocked before launch with zero of three witness Starts consumed. D4 remains deferred. Production comparison, standalone fallback and distribution remain unauthorized. No qualified runnable release is established. At this checkpoint, 016-F03 covered-source and licensing obligations remained outstanding.
 
 
 ## Session 049 authorized remediation
@@ -79,4 +79,12 @@ The Session 049 production handoff correction passed 399 socket-free tests and 1
 
 The owner approved D052-01 through D052-05 for unqualified local preservation on the existing Build branch. Session 051 recorded 156/156 focused and 406/406 socket-free passes. Session 052 accepted the remediation and offline source readiness. The [acceptance matrix](04-test/acceptance-matrix.md) and [defect disposition](04-test/defect-disposition.md) retain native proof obligations.
 
-Native Build qualification and Stage 04 acceptance remain open. Shared capture is held, FEAS-001 held, FEAS-002 inconclusive, FEAS-003 gated and PLAN-CONS-001 open. MVP-06 and MVP-09 remain blocked. R1 stopped before launch with zero of three witness Starts consumed. D4 is deferred, navigation-command causation is unproven, and production comparison, standalone fallback and distribution remain unauthorized. 016-F03 remains open. No qualified runnable release is established.
+Native Build qualification and Stage 04 acceptance remain open. Shared capture is held, FEAS-001 held, FEAS-002 inconclusive, FEAS-003 gated and PLAN-CONS-001 open. MVP-06 and MVP-09 remain blocked. R1 stopped before launch with zero of three witness Starts consumed. D4 is deferred, navigation-command causation is unproven, and production comparison, standalone fallback and distribution remain unauthorized. At Session 052-C, 016-F03 remained open. No qualified runnable release is established.
+
+## Session 060 licensing reconciliation — current disposition
+
+D17–D21 were owner-approved on 21 December. **016-F03 is closed by owner acceptance** of Session 058 provenance and technical source availability and Session 059 targeted reproducibility with limitations. The licensing continuation has ended and lifecycle management returns to the master conversation. See the [decision register](DECISIONS.md#session-060-licensing-closure--21-december-2026) and [Session 060](../evidence/sessions/060-licensing-closure.md).
+
+Stage 03 remains conditionally closed with native Build qualification outstanding. Stage 04 remains in progress with acceptance blocked. Shared capture stays held, FEAS-001 held, FEAS-002 inconclusive, FEAS-003 gated and PLAN-CONS-001 open. MVP-06 and MVP-09 remain blocked. R1 stopped before launch with zero of three witness Starts consumed. D4 remains deferred and navigation-command causation unproven. Production comparison, standalone fallback and distribution remain unauthorized. No qualified runnable release is established. Stage 05 remains unauthorized.
+
+The prior open 016-F03 entries above describe historical status. Future distribution still requires MIT and MPL-2.0 notice preservation and corresponding covered-source access verification.

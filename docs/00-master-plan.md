@@ -74,3 +74,7 @@ See the [owner-approved Understand closure and handoff](01-understand/closure.md
 ## Evidence and open risks
 
 Record real sessions using `evidence/SESSION_TEMPLATE.md`. Keep model and effort unrecorded unless verified. Preserve Git history and obtain owner approval to commit or push. Earlier Codex session evidence is unavailable. Official contest requirements, browser runtime behavior, and any external dataset distribution rights remain open.
+
+## Session 060 licensing disposition
+
+The owner accepted D17–D21 on 21 December. [016-F03 closure](DECISIONS.md#session-060-licensing-closure--21-december-2026) ends the licensing continuation and returns lifecycle management to the master conversation. Native Build qualification and Stage 04 acceptance remain open. Stage 05 and distribution remain unauthorized. Future distribution requires MIT and MPL-2.0 notices and access to the corresponding covered Source Code Form.

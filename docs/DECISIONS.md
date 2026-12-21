@@ -347,3 +347,23 @@ The worker cannot verify exact-path equality independently. A valid document ass
 - D052-05 authorizes exact-path staging and the two local commits.
 
 Publication, pull requests, merging, branch creation, native experiments, distribution and lifecycle transition remain unauthorized. The [Session 052 record](../evidence/sessions/052-final-offline-review.md) preserves qualification and licensing holds.
+
+## Session 060 licensing closure — 21 December 2026
+
+The owner approved D17–D21 in the Stage 03 conversation and returned lifecycle management to the master conversation. The [master checkpoint](../evidence/sessions/060-licensing-closure.md) records the approval and evidence reconciliation.
+
+| Decision | Owner disposition |
+|---|---|
+| D17 | Accepted Session 058 upstream provenance and technical source availability. |
+| D18 | Accepted Session 059 targeted ESM reproducibility and documented limitations. |
+| D19 | Closed 016-F03 by owner acceptance. |
+| D20 | Ended the Stage 03 licensing continuation. |
+| D21 | Returned lifecycle management to the master conversation. |
+
+Closure covers the pinned dependency evidence. Full Lerna release orchestration remains unverified. Future distribution must preserve MIT and MPL-2.0 notices and provide access to corresponding covered Source Code Form. Native qualification, shared capture, comparison and distribution gates remain in force. Stage 03 and Stage 04 are incomplete. Stage 05 is not authorized.
+
+## Session 060 local checkpoint approval
+
+The participant explicitly approved D22 for the twelve reviewed documentation paths and one local commit with message `docs: record licensing closure and reconcile evidence`. The master conversation's review disposition was Conditional PASS. The reviewed archive and its limitations are recorded in [Session 060](../evidence/sessions/060-licensing-closure.md).
+
+D22 grants no push, merge, publication, lifecycle transition or distribution authorization. Stage 03 and Stage 04 remain incomplete.
