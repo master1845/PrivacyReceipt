@@ -367,3 +367,7 @@ Closure covers the pinned dependency evidence. Full Lerna release orchestration 
 The participant explicitly approved D22 for the twelve reviewed documentation paths and one local commit with message `docs: record licensing closure and reconcile evidence`. The master conversation's review disposition was Conditional PASS. The reviewed archive and its limitations are recorded in [Session 060](../evidence/sessions/060-licensing-closure.md).
 
 D22 grants no push, merge, publication, lifecycle transition or distribution authorization. Stage 03 and Stage 04 remain incomplete.
+
+## Session 078 local checkpoint — 22 December 2026
+
+The owner confirmed D077-01 through D077-04 for local offline remediation acceptance, separate local engineering and evidence commits, and preservation of all qualification holds. This authorization permits the exact local checkpoint only. No push, merge, release, publication, fallback activation, native experiment or lifecycle transition is authorized. The Session 078 record preserves the unavailable Session 077 archive and does not credit its reported digest as authenticated.

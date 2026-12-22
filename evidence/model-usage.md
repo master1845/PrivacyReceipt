@@ -74,3 +74,7 @@ For each actual Codex session, record the session ID, date/time, lifecycle stage
 | [060](sessions/060-licensing-closure.md) | Medium | Unrecorded | Unrecorded | Unrecorded |
 
 Session 060 used the active runtime for bounded documentation and artifact verification. No selection rationale or measured duration is recorded.
+
+## Session 078
+
+The owner requested Medium reasoning effort. The actual served model and effective reasoning effort were not verified and are left unclaimed. No model metadata was inferred from prior sessions.

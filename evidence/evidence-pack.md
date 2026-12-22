@@ -111,3 +111,7 @@ Confirm official evidence rules, inspect each artifact for secret or personal da
 - [060 reconciliation](sessions/060-licensing-closure.md) independently checked retained archive integrity and ESM equality with the current vendor file. It records the owner-approved closure.
 
 Earlier claims of independent execution for Session 058 lack supporting execution records. The prior 059 review reported artifact inspection and verification, not independent rebuild execution. Session 060 verified retained bytes locally without repeating retrieval or rebuilding. Private evidence archives remain outside the repository.
+
+## Session 078 local checkpoint
+
+[Session 078](sessions/078-local-engineering-evidence-checkpoint.md) records the two stopped artifact-recovery attempts, authenticated Session 073–075 archives, fresh targeted negative and positive controls, provenance limitations, the local engineering commit, and the retained qualification holds. The original Session 065 record is included unchanged. The external review archive records both commits and final preservation checks.
