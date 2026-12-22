@@ -2,8 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { openHandoffPort } from "../../extension/core/popup-handoff.mjs";
+import { createHandoffPopup } from "../../extension/core/popup-handoff.mjs";
 import { createChromeCaptureAdapter } from "../../extension/core/chrome-capture-adapter.mjs";
-import { setupHandoff, prepareHandoff, activeHandoff, manualHandoff, bindManual,
+import { mockBrowser, setupHandoff, prepareHandoff, activeHandoff, manualHandoff, bindManual,
   deferred, flush, ids, selectedPage, extraOrigin } from "./handoff-browser.mjs";
 
 const selected = 21;
@@ -502,7 +503,7 @@ test("unconfirmed exact grants cannot prepare",async()=>{
 });
 test("stale opening timers and post-Stop navigation cannot change a sealed result",async()=>{
   const h=await activeHandoff();
-  for(let i=0;i<4;i++) h.env.timers.replay(i);
+  h.env.timers.replayCleared();
   assert.equal((await h.status()).state,"active");
   const first=await stopped(h);
   h.env.navigate(selected,"https://www.site.test/later");
@@ -553,4 +554,633 @@ test("adapter observation capacity fails closed",async()=>{
   for(let id=1;id<=10001;id++) h.env.request({requestId:String(id)});
   assert.equal((await h.command("stop")).state,"unavailable");
   assert.equal((await h.command("current-receipt")).json,undefined);
+});
+
+const siteGrant = "https://www.site.test/*";
+const assetGrant = "https://assets.test/*";
+const otherGrant = "https://other.test/*";
+const permissionSnapshot = origins => ({ permissions:["webRequest","webNavigation"], origins });
+async function directPrepare(env, patterns = [siteGrant,assetGrant]) {
+  const channel = openHandoffPort(env.popup,env.timers);
+  const initial = await channel.request({type:"status"});
+  const result = await channel.request({type:"prepare",epoch:initial.epoch,session:null,
+    mode:"standalone",origin:"https://www.site.test",patterns});
+  return {channel,initial,result,send:(type,fields={})=>channel.request({
+    type,epoch:initial.epoch,session:result.session,...fields,
+  })};
+}
+
+test("zero retained grants register synchronously but cannot arm capture",async()=>{
+  const env=mockBrowser({grants:[],requireRebind:true});
+  const adapter=createChromeCaptureAdapter(env.worker,env.timers);
+  assert.equal(env.requests.onBeforeRequest.size(),1);
+  assert.equal(env.requests.onBeforeRedirect.size(),1);
+  await adapter.ready;
+  assert.equal(env.listenerOperations.length,2);
+  const h=await directPrepare(env);
+  assert.equal(h.result.state,"unavailable");
+  assert.notEqual((await h.send("start")).state,"accepted-start");
+  assert.equal(env.browserCalls.length,0);
+  h.channel.close();
+});
+
+test("an omitted optional origins field permits idle boot without binding",async()=>{
+  let omit=true;
+  const env=mockBrowser({grants:[],requireRebind:true,getAll:({snapshot})=>
+    omit?{permissions:snapshot.permissions}:snapshot});
+  await createChromeCaptureAdapter(env.worker,env.timers).ready;
+  assert.equal(env.listenerOperations.length,2);
+  omit=false;env.grants.push(siteGrant,assetGrant);
+  env.permissions.onAdded.emit({origins:[siteGrant,assetGrant]});await flush();
+  const direct=await directPrepare(env);
+  assert.equal(direct.result.state,"renewal-required");
+  assert.notEqual((await direct.send("start")).state,"accepted-start");direct.channel.close();
+});
+
+test("retained grant startup rebinds exact callbacks before simulated delivery",async()=>{
+  const env=mockBrowser({requireRebind:true});
+  const adapter=createChromeCaptureAdapter(env.worker,env.timers);
+  const initial=env.listenerOperations.slice();
+  assert.equal(initial.length,2);
+  assert.ok(env.requests.onBeforeRequest.hasListener(initial[0].fn));
+  assert.ok(env.requests.onBeforeRedirect.hasListener(initial[1].fn));
+  env.request();
+  env.requests.onBeforeRedirect.emit({});
+  assert.deepEqual(env.deliveries,[]); // Membership alone cannot deliver.
+  await adapter.ready;
+  assert.deepEqual(env.listenerOperations.map(x=>x.op),["add","add","remove","remove","add","add"]);
+  for(let i=0;i<2;i++){
+    assert.equal(env.listenerOperations[i+2].fn,initial[i].fn);
+    assert.equal(env.listenerOperations[i+4].fn,initial[i].fn);
+    assert.deepEqual(env.listenerOperations[i+4].filter,{urls:["http://*/*","https://*/*"]});
+  }
+  assert.equal(env.requests.onBeforeRequest.size(),1);
+  assert.equal(env.requests.onBeforeRedirect.size(),1);
+  const popup=createHandoffPopup(env.popup,{timers:env.timers});
+  assert.equal((await popup.prepare(selectedPage,extraOrigin)).ok,true);
+  assert.equal((await popup.start()).state,"active");
+  env.request();
+  env.requests.onBeforeRedirect.emit({tabId:99});
+  const s=await env.message({type:"status"});
+  const stopped=await env.message({type:"stop",epoch:s.epoch,session:s.session});
+  assert.equal(stopped.state,"finalized");
+  assert.equal(stopped.observation.attempts.length,1);
+  assert.ok(env.deliveries.includes("onBeforeRequest"));
+  assert.ok(env.deliveries.includes("onBeforeRedirect"));
+});
+
+test("simulated missing delivery remains observable even with listener membership",async()=>{
+  const options={requireRebind:true};
+  const h=await activeHandoff(options);
+  options.suppressDelivery=true;
+  assert.equal(h.env.requests.onBeforeRequest.size(),1);
+  h.env.request();
+  assert.equal((await stopped(h)).receipt.total,0);
+  assert.deepEqual(h.env.deliveries,[]);
+});
+
+test("retained startup counts simulated request and redirect delivery",async()=>{
+  const h=await activeHandoff({requireRebind:true});
+  h.env.request();
+  h.env.requests.onBeforeRedirect.emit({tabId:selected,frameId:0,type:"image",requestId:"100",
+    initiator:"https://www.site.test",url:"https://assets.test/private",
+    redirectUrl:"https://assets.test/next",documentId:ids.root,documentLifecycle:"active",timeStamp:11});
+  h.env.request({url:"https://assets.test/next",timeStamp:12});
+  assert.deepEqual(h.env.deliveries,["onBeforeRequest","onBeforeRedirect","onBeforeRequest"]);
+  assert.equal((await stopped(h)).receipt.total,2);
+});
+
+for(const initial of [[],[siteGrant]]) {
+  test("explicit renewal after "+(initial.length?"additional":"first")+" grant",async()=>{
+    const h=await setupHandoff({grants:initial,requireRebind:true});
+    h.env.grants.splice(0,h.env.grants.length,siteGrant,assetGrant);
+    h.env.permissions.onAdded.emit({origins:[assetGrant]});
+    await flush();
+    const attempted=await directPrepare(h.env);
+    assert.equal(attempted.result.state,"renewal-required");
+    assert.notEqual((await attempted.send("start")).state,"accepted-start");
+    let reloads=0;h.env.worker.runtime.reload=()=>{reloads++;};
+    const old=await h.status();
+    await h.command("renew");await h.command("renew");
+    assert.equal(reloads,1);
+    attempted.channel.close();
+    h.env.restart();
+    const next=createChromeCaptureAdapter(h.env.worker,h.env.timers);await next.ready;
+    const fresh=await h.status();
+    assert.notEqual(fresh.epoch,old.epoch);
+    assert.equal(fresh.state,"idle");
+    assert.equal((await h.env.message({type:"stop",epoch:old.epoch,session:old.session})).reason,"stale-command");
+    const popup=createHandoffPopup(h.env.popup,{timers:h.env.timers});
+    assert.equal((await popup.prepare(selectedPage,extraOrigin)).ok,true);
+    assert.equal((await popup.start()).state,"active");
+    h.env.request();
+    const stoppedRun=await h.command("stop");
+    assert.equal(stoppedRun.state,"finalized");
+    assert.equal(stoppedRun.observation.attempts.length,1);
+  });
+}
+
+test("partial denial leaves retained grants visible and creates no tab",async()=>{
+  const h=await setupHandoff({grants:[],partialDenial:true,requireRebind:true});
+  assert.equal((await h.popup.prepare(selectedPage,extraOrigin)).ok,false);
+  await flush();
+  assert.deepEqual(h.env.grants,[siteGrant]);
+  assert.equal(h.env.browserCalls.filter(x=>x.type==="permission-request").length,1);
+  assert.equal(h.env.browserCalls.some(x=>x.type==="create"),false);
+  assert.equal((await h.status()).state,"idle");
+});
+
+test("idle removal binds only the stable remaining scope",async()=>{
+  const h=await setupHandoff({grants:[siteGrant,assetGrant,otherGrant],requireRebind:true});
+  h.env.grants.pop();h.env.permissions.onRemoved.emit({origins:[otherGrant]});
+  await flush();
+  const direct=await directPrepare(h.env);
+  assert.equal(direct.result.state,"ready");
+  assert.equal((await direct.send("start")).state,"accepted-start");
+  direct.channel.close();
+  assert.equal((await h.status()).state,"unavailable");
+  assert.equal(h.env.requests.onBeforeRequest.size(),1);
+});
+
+for(const stage of ["preparation","ready","opening","active","sealing"]) {
+  test("permission removal interrupts "+stage+" without rebinding the run",async()=>{
+    const h=await setupHandoff({requireRebind:true});
+    let channel, pending;
+    if(stage==="preparation"){
+      const gate=deferred();const get=h.env.permissions.getAll.bind(h.env.permissions);
+      h.env.permissions.getAll=()=>gate.promise;
+      pending=directPrepare(h.env);await flush();
+      h.env.revoke();gate.resolve(permissionSnapshot([siteGrant,assetGrant]));
+      const direct=await pending;channel=direct.channel;
+      assert.equal(direct.result.state,"unavailable");h.env.permissions.getAll=get;
+    } else {
+      const direct=await directPrepare(h.env);channel=direct.channel;
+      assert.equal(direct.result.state,"ready");
+      if(stage==="opening") assert.equal((await direct.send("start")).state,"accepted-start");
+      if(stage==="active" || stage==="sealing"){
+        channel.close();
+        // Start a separate real handoff on a fresh worker.
+        h.env.restart();
+        const next=createChromeCaptureAdapter(h.env.worker,h.env.timers);await next.ready;
+        const popup=createHandoffPopup(h.env.popup,{timers:h.env.timers});
+        assert.equal((await popup.prepare(selectedPage,extraOrigin)).ok,true);
+        assert.equal((await popup.start()).state,"active");
+        h.env.request();
+        if(stage==="sealing"){
+          const gate=deferred();h.env.permissions.getAll=()=>gate.promise;
+          pending=h.command("stop");await flush();h.env.revoke();
+          assert.equal((await pending).state,"unavailable");
+          gate.resolve(permissionSnapshot([siteGrant,assetGrant]));await flush();
+        } else h.env.revoke();
+      } else h.env.revoke();
+    }
+    const operations=h.env.listenerOperations.length;
+    await flush();
+    assert.equal((await h.status()).state,"unavailable");
+    assert.equal(h.env.listenerOperations.length,operations);
+    assert.equal((await h.command("current-receipt")).json,undefined);
+    channel?.close();
+  });
+}
+
+test("repeated notices supersede a pending startup sample",async()=>{
+  const gate=deferred();let calls=0;
+  const env=mockBrowser({requireRebind:true,getAll:({snapshot})=>++calls===1?gate.promise:snapshot});
+  const adapter=createChromeCaptureAdapter(env.worker,env.timers);
+  env.permissions.onRemoved.emit({origins:[]});
+  env.permissions.onRemoved.emit({origins:[]});
+  await adapter.ready;await flush();
+  const operations=env.listenerOperations.length;
+  gate.resolve(permissionSnapshot([otherGrant]));await flush();
+  assert.equal(env.listenerOperations.length,operations);
+  assert.equal(operations,6);
+  const direct=await directPrepare(env);
+  assert.equal(direct.result.state,"ready");direct.channel.close();
+});
+
+test("permission change during post-registration sample cannot publish stale readiness",async()=>{
+  const gate=deferred();let calls=0;
+  const env=mockBrowser({requireRebind:true,getAll:({snapshot})=>++calls===2?gate.promise:snapshot});
+  const adapter=createChromeCaptureAdapter(env.worker,env.timers);
+  await flush();
+  assert.equal(env.listenerOperations.length,6);
+  env.grants.splice(0,env.grants.length,siteGrant);
+  env.permissions.onRemoved.emit({origins:[assetGrant]});
+  await adapter.ready;await flush();
+  gate.resolve(permissionSnapshot([siteGrant,assetGrant]));await flush();
+  assert.equal(env.listenerOperations.length,10);
+  const direct=await directPrepare(env,[siteGrant]);
+  assert.equal(direct.result.state,"ready");direct.channel.close();
+});
+
+test("silent unstable snapshots exhaust the bounded reconciliation attempts",async()=>{
+  let calls=0;
+  const env=mockBrowser({getAll:()=>permissionSnapshot(++calls%2?[siteGrant]:[assetGrant]),
+    contains:()=>true,requireRebind:true});
+  await createChromeCaptureAdapter(env.worker,env.timers).ready;
+  assert.equal(calls,4);
+  assert.equal(env.listenerOperations.length,10);
+  const direct=await directPrepare(env,[siteGrant]);
+  assert.equal(direct.result.reason,"invalid-state");direct.channel.close();
+});
+
+test("valid snapshot mismatch exhaustion permits one bounded explicit recovery", async () => {
+  let calls = 0, stable = false;
+  const env = mockBrowser({ requireRebind: true, getAll: ({ snapshot }) => {
+    calls++;
+    return stable || calls % 2 === 1 ? snapshot : permissionSnapshot([siteGrant]);
+  } });
+  await createChromeCaptureAdapter(env.worker, env.timers).ready;
+  assert.equal(calls, 4);
+  let direct = await directPrepare(env);
+  assert.equal(direct.result.reason, "invalid-state");
+  assert.equal(direct.result.session, null);
+  direct.channel.close();
+  stable = true;
+  direct = await directPrepare(env);
+  assert.equal(direct.result.reason, "invalid-state");
+  assert.equal(direct.result.session, null);
+  await flush();
+  assert.equal(calls, 8);
+  direct.channel.close();
+  direct = await directPrepare(env);
+  assert.equal(direct.result.state, "ready");
+  assert.ok(direct.result.session);
+  direct.channel.close();
+});
+
+test("mismatch exhaustion during recovery does not restore the spent allowance", async () => {
+  let calls = 0, stable = false;
+  const env = mockBrowser({ requireRebind: true, getAll: ({ snapshot }) => {
+    calls++;
+    return stable || calls % 2 === 1 ? snapshot : permissionSnapshot([siteGrant]);
+  } });
+  await createChromeCaptureAdapter(env.worker, env.timers).ready;
+  await directPrepare(env).then(({ channel }) => channel.close());
+  let direct = await directPrepare(env);
+  assert.equal(direct.result.reason, "invalid-state");
+  direct.channel.close();
+  await flush();
+  assert.equal(calls, 8);
+  stable = true;
+  for (let i = 0; i < 10; i++) {
+    direct = await directPrepare(env);
+    assert.equal(direct.result.reason, "invalid-state");
+    assert.equal(direct.result.session, null);
+    direct.channel.close();
+    await env.message({ type: "status" });
+  }
+  assert.equal(calls, 8);
+});
+
+test("reconciliation timeout fences late permission results",async()=>{
+  const gate=deferred();
+  const env=mockBrowser({getAll:()=>gate.promise});
+  const adapter=createChromeCaptureAdapter(env.worker,env.timers);
+  env.timers.advance(5001);await adapter.ready;
+  gate.resolve(permissionSnapshot([siteGrant,assetGrant]));await flush();
+  assert.equal(env.listenerOperations.length,2);
+  const direct=await directPrepare(env);
+  assert.equal(direct.result.reason,"invalid-state");direct.channel.close();
+});
+
+test("capture cannot prepare before the post-registration sample completes",async()=>{
+  const gate=deferred();let calls=0;
+  const env=mockBrowser({requireRebind:true,getAll:({snapshot})=>++calls===2?gate.promise:snapshot});
+  const adapter=createChromeCaptureAdapter(env.worker,env.timers);
+  await flush();
+  const early=await directPrepare(env);
+  assert.equal(early.result.reason,"invalid-state");early.channel.close();
+  gate.resolve(permissionSnapshot([siteGrant,assetGrant]));await adapter.ready;
+  const later=await directPrepare(env);
+  assert.equal(later.result.state,"ready");later.channel.close();
+});
+
+test("reconciliation remediation: idle removal leaves early Prepare without a session", async () => {
+  const gate = deferred();
+  let delay = false;
+  const h = await setupHandoff({ grants: [siteGrant, assetGrant, otherGrant], requireRebind: true,
+    getAll: ({ snapshot }) => {
+      if (!delay) return snapshot;
+      delay = false;
+      return gate.promise;
+    },
+  });
+  delay = true;
+  h.env.grants.pop();
+  h.env.permissions.onRemoved.emit({ origins: [otherGrant] });
+  await flush();
+
+  const early = await directPrepare(h.env);
+  assert.equal(early.result.state, "idle");
+  assert.equal(early.result.session, null);
+  assert.equal(early.result.reason, "invalid-state");
+  early.channel.close();
+  assert.equal(h.env.browserCalls.length, 0);
+
+  gate.resolve(permissionSnapshot([siteGrant, assetGrant]));
+  await flush();
+  const later = await directPrepare(h.env);
+  assert.equal(later.result.state, "ready");
+  const repeated = await directPrepare(h.env);
+  assert.equal(repeated.result.reason, "invalid-state");
+  assert.equal(repeated.result.session, later.result.session);
+  repeated.channel.close();
+  assert.equal((await later.send("start")).state, "accepted-start");
+  later.channel.close();
+});
+
+for (const api of ["getAll", "contains"]) {
+  test(`reconciliation remediation: startup ${api} rejection recovers in the same worker`, async () => {
+    let failed = true;
+    const env = mockBrowser({ requireRebind: true, [api]: ({ snapshot, covered }) => {
+      if (failed) throw new Error("synthetic permission API failure");
+      return snapshot ?? covered;
+    } });
+    await createChromeCaptureAdapter(env.worker, env.timers).ready;
+    const initial = await env.message({ type: "status" });
+    assert.equal(env.listenerOperations.length, 2);
+
+    failed = false;
+    const retry = await directPrepare(env);
+    assert.equal(retry.result.session, null);
+    retry.channel.close();
+    await flush();
+    assert.equal(env.listenerOperations.length, 6);
+    const recovered = await directPrepare(env);
+    assert.equal(recovered.result.epoch, initial.epoch);
+    assert.equal(recovered.result.state, "ready");
+    assert.equal(env.browserCalls.length, 0);
+    recovered.channel.close();
+  });
+}
+
+test("reconciliation remediation: startup timeout recovers with a fresh sample and ignores stale completion", async () => {
+  const stale = deferred(), recovery = deferred();
+  const env = mockBrowser({ requireRebind: true,
+    getAll: ({ call, snapshot }) => call === 1 ? stale.promise : call === 2 ? recovery.promise : snapshot,
+  });
+  const adapter = createChromeCaptureAdapter(env.worker, env.timers);
+  env.timers.advance(5001);
+  await adapter.ready;
+  const initial = await env.message({ type: "status" });
+  const retry = await directPrepare(env);
+  assert.equal(retry.result.session, null);
+  retry.channel.close();
+
+  stale.resolve(permissionSnapshot([siteGrant, assetGrant]));
+  await flush();
+  assert.deepEqual(await env.message({ type: "status" }), initial);
+  assert.equal(env.listenerOperations.length, 2);
+  const pending = await directPrepare(env);
+  assert.equal(pending.result.session, null);
+  pending.channel.close();
+
+  recovery.resolve(permissionSnapshot([siteGrant, assetGrant]));
+  await flush();
+  assert.equal(env.listenerOperations.length, 6);
+  const recovered = await directPrepare(env);
+  assert.equal(recovered.result.epoch, initial.epoch);
+  assert.equal(recovered.result.state, "ready");
+  recovered.channel.close();
+});
+
+test("reconciliation remediation: polling never retries and repeated Prepare starts at most one recovery", async () => {
+  const gate = deferred();
+  const env = mockBrowser({ getAll: ({ call }) => {
+    if (call === 1) throw new Error("synthetic permission API failure");
+    return gate.promise;
+  } });
+  await createChromeCaptureAdapter(env.worker, env.timers).ready;
+  const channel = openHandoffPort(env.popup, env.timers);
+  const initial = await channel.request({ type: "status" });
+  for (let poll = 0; poll < 20; poll++) {
+    assert.deepEqual(await env.message({ type: "status" }), initial);
+    assert.deepEqual(await channel.request({ type: "status" }), initial);
+  }
+  assert.deepEqual(env.permissionSamples(), { getAll: 1, contains: 0 });
+
+  const prepare = { type: "prepare", epoch: initial.epoch, session: null, mode: "standalone",
+    origin: "https://www.site.test", patterns: [siteGrant, assetGrant] };
+  for (let attempt = 0; attempt < 10; attempt++) {
+    assert.equal((await channel.request(prepare)).session, null);
+  }
+  assert.deepEqual(env.permissionSamples(), { getAll: 2, contains: 0 });
+  env.timers.advance(5001);
+  await flush();
+  for (let attempt = 0; attempt < 10; attempt++) {
+    assert.deepEqual(await env.message({ type: "status" }), initial);
+    assert.equal((await channel.request(prepare)).session, null);
+  }
+  gate.resolve(permissionSnapshot([siteGrant, assetGrant]));
+  await flush();
+  assert.equal(env.permissionSamples().getAll, 2);
+  assert.equal(env.listenerOperations.length, 2);
+  assert.deepEqual(await env.message({ type: "status" }), initial);
+  channel.close();
+});
+
+test("reconciliation remediation: notices supersede a recovery and an addition still requires explicit renewal", async () => {
+  const stale = deferred();
+  const env = mockBrowser({ requireRebind: true, getAll: ({ call, snapshot }) => {
+    if (call === 1) throw new Error("synthetic permission API failure");
+    return call === 3 ? stale.promise : snapshot;
+  } });
+  let reloads = 0;
+  env.worker.runtime.reload = () => { reloads++; };
+  await createChromeCaptureAdapter(env.worker, env.timers).ready;
+  const retry = await directPrepare(env);
+  assert.equal(retry.result.session, null);
+  retry.channel.close();
+  await flush();
+  assert.equal(env.listenerOperations.length, 6);
+
+  env.grants.pop();
+  env.permissions.onRemoved.emit({ origins: [assetGrant] });
+  env.grants.push(assetGrant, otherGrant);
+  env.permissions.onAdded.emit({ origins: [assetGrant, otherGrant] });
+  await flush();
+  stale.resolve(permissionSnapshot([siteGrant, assetGrant]));
+  await flush();
+  assert.equal(env.listenerOperations.length, 10);
+  assert.equal(reloads, 0);
+  const renewed = await directPrepare(env, [siteGrant, assetGrant, otherGrant]);
+  assert.equal(renewed.result.state, "renewal-required");
+  assert.equal((await renewed.send("start")).state, "renewal-required");
+  const renew = { type: "renew", epoch: renewed.result.epoch, session: renewed.result.session };
+  await env.message(renew);
+  await env.message(renew);
+  assert.equal(reloads, 1);
+  renewed.channel.close();
+});
+
+for (const phase of ["initial", "confirmation"]) {
+  test(`reconciliation remediation: delayed timeout cannot publish an expired ${phase} sample`, async () => {
+    const gate = deferred();
+    const env = mockBrowser({ requireRebind: true, getAll: ({ call, snapshot }) =>
+      call === (phase === "initial" ? 1 : 2) ? gate.promise : snapshot,
+    });
+    const adapter = createChromeCaptureAdapter(env.worker, env.timers);
+    await flush();
+    const operations = phase === "initial" ? 2 : 6;
+    assert.equal(env.listenerOperations.length, operations);
+    env.timers.elapse(5001); // Advance the monotonic clock without servicing the timer queue.
+    gate.resolve(permissionSnapshot([siteGrant, assetGrant]));
+    await adapter.ready;
+    assert.equal(env.listenerOperations.length, operations);
+    const expired = await directPrepare(env);
+    assert.equal(expired.result.state, "idle");
+    assert.equal(expired.result.session, null);
+    expired.channel.close();
+    await flush();
+    const recovered = await directPrepare(env);
+    assert.equal(recovered.result.state, "ready");
+    recovered.channel.close();
+  });
+}
+
+test("permission removal during a pending Start fences the old sample",async()=>{
+  const h=await manualHandoff({requireRebind:true}),gate=deferred();
+  h.env.permissions.getAll=()=>gate.promise;
+  const starting=h.send("start");await flush();
+  h.env.revoke();
+  assert.equal((await starting).state,"unavailable");
+  gate.resolve(permissionSnapshot([siteGrant,assetGrant]));await flush();
+  assert.equal((await h.status()).state,"unavailable");h.channel.close();
+});
+
+test("silent scope change before navigation authorization closes the run",async()=>{
+  const h=await manualHandoff({requireRebind:true});
+  await bindManual(h);
+  h.env.grants.pop();
+  assert.equal((await h.send("arm-navigation")).state,"unavailable");
+  assert.equal((await h.command("current-receipt")).json,undefined);h.channel.close();
+});
+
+test("silent scope change before root qualification closes the run",async()=>{
+  const h=await manualHandoff({requireRebind:true}),tab=await bindManual(h);
+  await h.send("arm-navigation");h.env.navigate(tab,selectedPage);
+  h.env.grants.pop();
+  assert.equal((await h.send("qualify",{documentId:ids.root})).state,"unavailable");
+  assert.equal((await h.command("current-receipt")).json,undefined);h.channel.close();
+});
+
+test("failed rebind after removal cannot recover in the same worker",async()=>{
+  let fail=false;
+  const h=await setupHandoff({requireRebind:true,listenerFault:({op})=>{
+    if(fail && op==="remove") throw Error("synthetic");
+  }});
+  fail=true;h.env.grants.pop();h.env.permissions.onRemoved.emit({origins:[assetGrant]});
+  await flush();
+  const count=h.env.listenerOperations.length;
+  fail=false;h.env.permissions.onRemoved.emit({origins:[]});await flush();
+  assert.equal(h.env.listenerOperations.length,count);
+  const direct=await directPrepare(h.env,[siteGrant]);
+  assert.equal(direct.result.state,"unavailable");
+  assert.notEqual((await direct.send("start")).state,"accepted-start");direct.channel.close();
+});
+
+test("interrupted worker replacement requires new explicit preparation and Start",async()=>{
+  const h=await activeHandoff({requireRebind:true}),old=await h.status();
+  h.env.request();h.env.restart();
+  const next=createChromeCaptureAdapter(h.env.worker,h.env.timers);await next.ready;
+  const fresh=await h.status();
+  assert.equal(fresh.state,"idle");assert.notEqual(fresh.epoch,old.epoch);
+  assert.equal((await h.env.message({type:"stop",epoch:old.epoch,session:old.session})).reason,"stale-command");
+  assert.equal((await h.command("current-receipt")).json,undefined);
+  h.env.request();
+  const direct=await directPrepare(h.env);
+  assert.equal(direct.result.state,"ready");
+  assert.equal((await direct.send("start")).state,"accepted-start");direct.channel.close();
+});
+
+for(const fault of [1,2,3,4,5,6]) {
+  test("listener operation "+fault+" failure keeps the worker closed",async()=>{
+    const env=mockBrowser({requireRebind:true,listenerFault:(_,count)=>{if(count===fault) throw Error("synthetic");}});
+    await createChromeCaptureAdapter(env.worker,env.timers).ready;
+    assert.equal(env.requests.onBeforeRequest.size(),0);
+    assert.equal(env.requests.onBeforeRedirect.size(),0);
+    const count=env.listenerOperations.length;
+    const samples=env.permissionSamples();
+    env.permissions.onRemoved.emit({origins:[]});await flush();
+    assert.equal(env.listenerOperations.length,count);
+    const direct=await directPrepare(env);
+    assert.equal(direct.result.reason,"invalid-state");direct.channel.close();
+    await flush();
+    assert.deepEqual(env.permissionSamples(),samples);
+  });
+}
+
+for(const sample of [null,{}, {permissions:["webRequest"],origins:[siteGrant]},
+  permissionSnapshot(["https://*/*"]),permissionSnapshot([siteGrant,siteGrant])]) {
+  test("malformed startup permission sample fails closed "+JSON.stringify(sample),async()=>{
+    const env=mockBrowser({getAll:()=>sample});
+    await createChromeCaptureAdapter(env.worker,env.timers).ready;
+    const direct=await directPrepare(env);
+    assert.equal(direct.result.reason,"invalid-state");direct.channel.close();
+  });
+}
+
+test("false contains and permission exceptions cannot establish binding",async()=>{
+  for(const options of [{contains:()=>false},{getAll:()=>{throw Error("synthetic");}}]){
+    const env=mockBrowser(options);
+    await createChromeCaptureAdapter(env.worker,env.timers).ready;
+    const direct=await directPrepare(env);
+    assert.equal(direct.result.reason,"invalid-state");direct.channel.close();
+  }
+});
+
+test("silent scope change at Start invalidates the binding and prevents a tab",async()=>{
+  const h=await prepareHandoff({requireRebind:true});
+  h.env.grants.pop(); // No notice, to exercise the boundary resample.
+  assert.equal((await h.popup.start()).ok,false);
+  assert.equal((await h.status()).state,"unavailable");
+  assert.equal(h.env.browserCalls.some(x=>x.type==="create"),false);
+  assert.equal((await h.command("current-receipt")).json,undefined);
+});
+
+test("a failed permission sample requires a fresh binding after discard",async()=>{
+  const h=await setupHandoff({requireRebind:true});
+  const getAll=h.env.permissions.getAll.bind(h.env.permissions);
+  h.env.permissions.getAll=async()=>{throw Error("synthetic");};
+  const first=await directPrepare(h.env);
+  assert.equal(first.result.state,"unavailable");
+  const count=h.env.listenerOperations.length;
+  h.env.permissions.getAll=getAll;
+  assert.equal(h.env.listenerOperations.length,count);
+  assert.equal((await h.command("discard")).state,"idle");
+  await flush();
+  assert.equal(h.env.listenerOperations.length,count+4);
+  const next=await directPrepare(h.env);
+  assert.equal(next.result.state,"ready");
+  assert.equal((await next.send("start")).state,"accepted-start");
+  first.channel.close();next.channel.close();
+});
+
+test("closed listener callbacks do not inspect URL data",async()=>{
+  const h=await setupHandoff({requireRebind:true});
+  let reads=0;
+  h.env.requests.onBeforeRequest.emit({tabId:selected,get url(){reads++;throw Error("synthetic");}});
+  h.env.requests.onBeforeRedirect.emit({tabId:selected,get url(){reads++;throw Error("synthetic");}});
+  assert.equal(reads,0);
+});
+
+test("final permission mismatch prevents publication and never swaps during sealing",async()=>{
+  const h=await activeHandoff({requireRebind:true});
+  h.env.request();
+  const count=h.env.listenerOperations.length;
+  h.env.grants.pop();
+  assert.equal((await h.command("stop")).state,"unavailable");
+  assert.equal(h.env.listenerOperations.length,count);
+  assert.equal((await h.command("current-receipt")).json,undefined);
+});
+
+test("repeated Stop and terminal receipt survive a later permission notice",async()=>{
+  const h=await activeHandoff({requireRebind:true});
+  h.env.request();
+  const first=await stopped(h);
+  const count=h.env.listenerOperations.length;
+  h.env.revoke();h.env.request({requestId:"101"});await flush();
+  assert.deepEqual(await stopped(h),first);
+  assert.equal(h.env.listenerOperations.length,count);
 });

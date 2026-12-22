@@ -16,6 +16,14 @@ const OPEN_MS = 15_000;
 const RUN_MS = 300_000;
 const SEAL_MS = 5_000;
 const CHILD_LIMIT = 127;
+const BIND_ATTEMPTS = 2;
+const BIND_MS = 5_000;
+const BIND_CANCELLED = Symbol();
+
+function sameScope(left, right) {
+  return Array.isArray(left) && Array.isArray(right) && left.length === right.length &&
+    left.every(x => right.some(y => x.scheme === y.scheme && x.host === y.host));
+}
 
 function scopeFromPatterns(patterns) {
   if (!Array.isArray(patterns) || patterns.length > MAX_HOSTS) return null;
@@ -77,8 +85,130 @@ export function createChromeCaptureAdapter(api, timers = globalThis, receipts) {
   const popup = api.runtime.getURL("popup.html");
   const extensionOrigin = api.runtime.getURL("").replace(/\/$/, "");
   let permissionRevision = 0;
+  let bindingGeneration = 0;
+  let binding = null;
+  let registrationFailed = false;
+  let startedGeneration = -1;
+  let sampleFailure = null;
+  let reconciliationScheduled = false;
+  let reconciliation = null;
   let bootReady = false;
   let ctx = null;
+
+  // The pair has one owner for the lifetime of this worker. Membership checks
+  // establish structural consistency only. Native delivery still needs testing.
+  const requestListener = event => request(event, false);
+  const redirectListener = event => request(event, true);
+  const listeners = [
+    [api.webRequest.onBeforeRequest, requestListener],
+    [api.webRequest.onBeforeRedirect, redirectListener],
+  ];
+
+  function invalidateBinding() {
+    binding = null;
+    bindingGeneration++;
+    sampleFailure = null;
+    reconciliation?.cancel();
+  }
+
+  function clearListeners() {
+    for (const [event, callback] of listeners) {
+      try { event.removeListener(callback); } catch {}
+    }
+  }
+
+  function registerPair(replace) {
+    if (registrationFailed) return false;
+    try {
+      if (replace) {
+        for (const [event, callback] of listeners) event.removeListener(callback);
+        if (listeners.some(([event, callback]) => event.hasListener(callback))) throw new Error();
+      }
+      for (const [event, callback] of listeners) event.addListener(callback, httpRequests);
+      if (!listeners.every(([event, callback]) => event.hasListener(callback))) throw new Error();
+      return true;
+    } catch {
+      // A partial swap has uncertain ownership. Never attempt another swap in
+      // this worker, even if best-effort cleanup appears to succeed.
+      registrationFailed = true;
+      invalidateBinding();
+      clearListeners();
+      return false;
+    }
+  }
+
+  function currentBinding(run, hosts = run?.listenerBinding?.hosts) {
+    return Boolean(binding && run?.listenerBinding === binding && binding.epoch === epoch &&
+      binding.revision === permissionRevision && binding.generation === bindingGeneration &&
+      sameScope(binding.hosts, hosts) && !registrationFailed);
+  }
+
+  function boundScope(run, hosts) {
+    if (currentBinding(run, hosts)) return true;
+    if (binding && binding === run?.listenerBinding) invalidateBinding();
+    return false;
+  }
+
+  function canReconcile(generation) {
+    return generation === bindingGeneration && !registrationFailed && !ctx && core.status().state === "idle";
+  }
+
+  async function reconcile(generation, recovery = false) {
+    if (!canReconcile(generation) || (!recovery && startedGeneration === generation)) return;
+    startedGeneration = generation;
+    const deadline = now() + BIND_MS;
+    let cancel;
+    const cancelled = new Promise(resolve => { cancel = () => resolve(BIND_CANCELLED); });
+    const operation = reconciliation = { cancel };
+    const timer = timers.setTimeout(cancel, BIND_MS);
+    const sample = () => Promise.race([permissionSample(), cancelled]);
+    const acceptSample = (hosts, revision) => {
+      if (!canReconcile(generation) || revision !== permissionRevision) return false;
+      // The timer also releases hung operations. The monotonic clock governs
+      // acceptance when a sample resumes before a delayed timer task runs.
+      if (hosts && hosts !== BIND_CANCELLED && now() < deadline) return true;
+      sampleFailure = recovery ? "retry-spent" : "retry-available";
+      return false;
+    };
+    try {
+      for (let attempt = 0; attempt < BIND_ATTEMPTS; attempt++) {
+        const revision = permissionRevision;
+        const hosts = await sample();
+        if (!acceptSample(hosts, revision)) return;
+        // Empty grants allow idle boot and the existing explicit renewal flow.
+        // A swap is synchronous and only occurs with no capture context.
+        if (hosts.length && !registerPair(true)) return;
+        const confirmed = await sample();
+        if (!acceptSample(confirmed, revision)) return;
+        if (!sameScope(hosts, confirmed)) continue;
+        if (!bootReady) {
+          core.dispatch({ type: "boot", hosts });
+          bootReady = true;
+        }
+        if (hosts.length) {
+          binding = Object.freeze({ epoch, revision, generation,
+            hosts: Object.freeze(hosts.map(host => Object.freeze({ ...host }))) });
+        }
+        sampleFailure = null;
+        return;
+      }
+      if (canReconcile(generation)) sampleFailure = recovery ? "retry-spent" : "retry-available";
+    } catch {
+      // Unexpected errors leave admission closed. No error text crosses the adapter boundary.
+    } finally {
+      timers.clearTimeout(timer);
+      if (reconciliation === operation) reconciliation = null;
+    }
+  }
+
+  function scheduleReconciliation() {
+    if (reconciliationScheduled || registrationFailed || ctx || core.status().state !== "idle") return;
+    reconciliationScheduled = true;
+    queueMicrotask(() => {
+      reconciliationScheduled = false;
+      void reconcile(bindingGeneration);
+    });
+  }
 
   function status(extra) {
     return Object.freeze({
@@ -179,25 +309,34 @@ export function createChromeCaptureAdapter(api, timers = globalThis, receipts) {
 
   async function permissionSample() {
     const revision = permissionRevision;
-    const snapshot = await api.permissions.getAll();
-    const permissions = snapshot?.permissions;
-    if (!Array.isArray(permissions) || permissions.length !== mandatoryPermissions.size ||
-        new Set(permissions).size !== mandatoryPermissions.size ||
-        !permissions.every((permission) => mandatoryPermissions.has(permission))) return null;
-    const hosts = scopeFromPatterns(snapshot.origins ?? []);
-    if (hosts === null) return null;
-    const covered = hosts.length === 0 || await api.permissions.contains({ origins: [...snapshot.origins] });
-    return revision === permissionRevision && covered === true ? hosts : null;
+    try {
+      const snapshot = await api.permissions.getAll();
+      const permissions = snapshot?.permissions;
+      if (!Array.isArray(permissions) || permissions.length !== mandatoryPermissions.size ||
+          new Set(permissions).size !== mandatoryPermissions.size ||
+          !permissions.every((permission) => mandatoryPermissions.has(permission))) return null;
+      // Chrome's Permissions shape makes origins optional. Its absence grants
+      // no host access and can only establish an idle, unbound boot.
+      const origins = snapshot && !Object.hasOwn(snapshot, "origins") ? [] : snapshot?.origins;
+      const hosts = scopeFromPatterns(origins);
+      if (hosts === null) return null;
+      const covered = hosts.length === 0 || await api.permissions.contains({ origins: [...origins] });
+      return revision === permissionRevision && covered === true ? hosts : null;
+    } catch {
+      return null;
+    }
   }
 
   function noticed(change) {
     permissionRevision++;
+    invalidateBinding();
     core.dispatch({ type: "permission-notice", change });
     if (ctx) {
       ctx.revision++;
       if (ctx.renewal) finishRenewal(ctx, ctx.renewal, "permission-changed");
       progress(ctx);
     }
+    scheduleReconciliation();
   }
 
   // The inert port supplies a single candidate. Unrelated tab events allocate no ledger.
@@ -344,6 +483,7 @@ export function createChromeCaptureAdapter(api, timers = globalThis, receipts) {
     const run = selected(details);
     const state = core.status().state;
     if (!run || (state !== "active" && state !== "document-qualification")) return;
+    if (!boundScope(run, run.listenerBinding?.hosts)) { fail(run); return; }
     // Hand off only on the same stack. The core gates IDs and reduces URL fields before mutating.
     const fields = {
       tabId: details.tabId, frameId: details.frameId, frameType: details.frameType,
@@ -364,16 +504,25 @@ export function createChromeCaptureAdapter(api, timers = globalThis, receipts) {
     // path stays unavailable pending native qualification and the reviewed bridge.
     if (message.mode !== "standalone") return status({ reason: "controlled-capture-unavailable" });
     const state = core.status().state;
-    if (ctx || !bootReady || (state !== "idle" && state !== "renewal-required")) return status({ reason: "invalid-state" });
+    if (ctx || reconciliationScheduled || reconciliation || (state !== "idle" && state !== "renewal-required")) {
+      return status({ reason: "invalid-state" });
+    }
     const hosts = scopeFromPatterns(message.patterns);
     if (!hosts?.length) return status({ reason: "permission-unavailable" });
     const target = hosts.find(({ scheme, host }) => scheme + "://" + host === message.origin);
     if (!target) return status({ reason: "unsupported-target" });
+    if (sampleFailure === "retry-available") {
+      // One explicit Prepare can spend the recovery budget for this generation.
+      // Status polling stays read-only, and no command is queued to create a run.
+      sampleFailure = "retry-spent";
+      void reconcile(bindingGeneration, true);
+    }
+    if (sampleFailure || !bootReady) return status({ reason: "invalid-state" });
     const result = core.dispatch({ type: "prepare", hosts, target, mode: message.mode });
     if (!result.handle && result.state !== "renewal-required") return status({ reason: result.reason ?? "unsupported-target" });
     const run = {
       id: globalThis.crypto.randomUUID(), handle: result.handle, patterns: [...message.patterns],
-      tab: null, origin: message.origin, owner, candidate: null, revision: 0, children: new Map(), deadlineRevision: 0, timer: null,
+      tab: null, origin: message.origin, owner, listenerBinding: binding, candidate: null, revision: 0, children: new Map(), deadlineRevision: 0, timer: null,
     };
     run.aborted = new Promise(resolve => { run.abort = resolve; });
     ctx = run;
@@ -382,7 +531,12 @@ export function createChromeCaptureAdapter(api, timers = globalThis, receipts) {
     const prepared = new Promise((resolve) => { run.resolvePreparation = resolve; });
     permissionSample().then((verified) => {
       if (!live(run, ["permission-preparation"])) return;
+      const bound = boundScope(run, verified);
       send(run, "verify-permissions", { hosts: verified });
+      if (core.status().state === "ready" && !bound) {
+        fail(run, "permission-unavailable");
+        return;
+      }
       progress(run);
     }).catch(() => { if (live(run, ["permission-preparation"])) fail(run); });
     return prepared;
@@ -392,11 +546,10 @@ export function createChromeCaptureAdapter(api, timers = globalThis, receipts) {
     if (!live(run, ["ready"]) || run.starting) return status({ reason: "invalid-state" });
     run.starting = true;
     try {
-      const hosts = await permissionSample();
+      const hosts = await Promise.race([permissionSample(), run.aborted]);
       if (!live(run, ["ready"])) return status({ reason: "stale-command" });
-        const expected = scopeFromPatterns(run.patterns);
-      if (!hosts || hosts.length !== expected.length ||
-          !expected.every(x => hosts.some(y => x.scheme === y.scheme && x.host === y.host))) {
+      const expected = scopeFromPatterns(run.patterns);
+      if (!boundScope(run, hosts) || !sameScope(hosts, expected)) {
         return fail(run, "permission-unavailable");
       }
       send(run, "start");
@@ -445,11 +598,10 @@ export function createChromeCaptureAdapter(api, timers = globalThis, receipts) {
     run.arming = true;
     const revision = run.revision;
     try {
-      const hosts = await permissionSample();
+      const hosts = await Promise.race([permissionSample(), run.aborted]);
       const expected = scopeFromPatterns(run.patterns);
-      if (!live(run, ["inert-document"]) || run.revision !== revision || !hosts ||
-          hosts.length !== expected.length ||
-          !expected.every(x => hosts.some(y => x.scheme === y.scheme && x.host === y.host))) {
+      if (!live(run, ["inert-document"]) || run.revision !== revision ||
+          !boundScope(run, hosts) || !sameScope(hosts, expected)) {
         return fail(run, "permission-unavailable");
       }
       const effect = send(run, "authorize-navigation");
@@ -465,11 +617,11 @@ export function createChromeCaptureAdapter(api, timers = globalThis, receipts) {
     const [hosts, current, frame] = await Promise.all([
       permissionSample(), api.tabs.get(tab), api.webNavigation.getFrame({ tabId: tab, frameId: 0 }),
     ]);
+    if (!live(run, ["document-qualification"])) return null;
     const expected = scopeFromPatterns(run.patterns);
-    const valid = Boolean(hosts && hosts.length === expected.length &&
-      expected.every(x => hosts.some(y => x.scheme === y.scheme && x.host === y.host)) &&
+    const valid = boundScope(run, hosts) && sameScope(hosts, expected) &&
       current?.id === tab && normalTab(current) && frameIsCurrent(frame, "outermost_frame") &&
-      frame.parentFrameId === -1 && requestOrigin(frame.url) === run.origin);
+      frame.parentFrameId === -1 && requestOrigin(frame.url) === run.origin;
     return valid ? frame.documentId : null;
   }
 
@@ -481,7 +633,8 @@ export function createChromeCaptureAdapter(api, timers = globalThis, receipts) {
     let activationTimer;
     try {
       const verified = await Promise.race([qualificationSample(run, tab), run.aborted]);
-      if (verified !== document || !live(run, ["document-qualification"]) || run.tab !== tab || run.revision !== revision) {
+      if (verified !== document || !live(run, ["document-qualification"]) || run.tab !== tab ||
+          run.revision !== revision || !currentBinding(run)) {
         return fail(run, "root-unqualified");
       }
       run.activating = true;
@@ -492,7 +645,7 @@ export function createChromeCaptureAdapter(api, timers = globalThis, receipts) {
       progress(run);
       const timeout = new Promise(resolve => { activationTimer = timers.setTimeout(() => resolve(null), SEAL_MS); });
       const activated = await Promise.race([api.tabs.update(tab, { active: true }), timeout, run.aborted]);
-      if (!live(run, ["active"]) || activated?.id !== tab || !normalTab(activated)) {
+      if (!live(run, ["active"]) || !currentBinding(run) || activated?.id !== tab || !normalTab(activated)) {
         return fail(run, "tab-activation");
       }
       return status();
@@ -511,7 +664,7 @@ export function createChromeCaptureAdapter(api, timers = globalThis, receipts) {
         permissionSample(), api.webNavigation.getFrame({ tabId: tab, frameId: 0 }), api.tabs.get(tab),
       ]);
       if (live(run, ["sealing"]) && run.tab === tab) {
-        if (!frameIsCurrent(frame, "outermost_frame") || frame.parentFrameId !== -1 ||
+        if (!boundScope(run, hosts) || !frameIsCurrent(frame, "outermost_frame") || frame.parentFrameId !== -1 ||
             currentTab?.id !== tab || !normalTab(currentTab)) fail(run);
         else send(run, "publish", {
           seal, hosts, tab, ...frameProjection(frame, 0), origin: requestOrigin(frame.url),
@@ -600,6 +753,10 @@ export function createChromeCaptureAdapter(api, timers = globalThis, receipts) {
       receipts?.discard();
       send(run, "discard");
       ctx = null;
+      if (!binding) {
+        invalidateBinding();
+        scheduleReconciliation();
+      }
       return status();
     }
     return status();
@@ -705,15 +862,9 @@ export function createChromeCaptureAdapter(api, timers = globalThis, receipts) {
   api.webNavigation.onErrorOccurred.addListener((event) => invalidate(event.tabId, "navigation-error"));
   api.webNavigation.onHistoryStateUpdated.addListener((event) => invalidate(event.tabId, "history-change"));
   api.webNavigation.onReferenceFragmentUpdated.addListener((event) => invalidate(event.tabId, "fragment-change"));
-  api.webRequest.onBeforeRequest.addListener((event) => request(event, false), httpRequests);
-  api.webRequest.onBeforeRedirect.addListener((event) => request(event, true), httpRequests);
-
-  // Listener registration is complete in the worker's top-level stack.
-  const bootRevision = permissionRevision;
-  const ready = permissionSample().then((hosts) => {
-    if (hosts === null && permissionRevision === bootRevision) return;
-    core.dispatch({ type: "boot", hosts: hosts ?? [] });
-    bootReady = true;
-  }).catch(() => {});
+  // Register synchronously for MV3 wake, then establish the permission-bound
+  // pair asynchronously. No capture can arm before the latter completes.
+  registerPair(false);
+  const ready = reconcile(bindingGeneration);
   return Object.freeze({ ready });
 }

@@ -13,6 +13,7 @@ function attachInert(api) {
 export function event() {
   const listeners = new Set();
   return { addListener:fn => listeners.add(fn), removeListener:fn => listeners.delete(fn),
+    hasListener:fn => listeners.has(fn),
     clear:() => listeners.clear(), emit:(...args) => {
       let first; for (const fn of [...listeners]) { const value = fn(...args); first ??= value; } return first;
     }, size:() => listeners.size };
@@ -34,12 +35,49 @@ export function mockBrowser(options = {}) {
   const ext = "chrome-extension://abcdefgh/";
   const selected = 21, tabs = new Map(), frames = new Map();
   const wire = [], browserCalls = [], grants = [...(options.grants ?? ["https://www.site.test/*","https://assets.test/*"])];
+  const listenerOperations = [], deliveries = [];
+  const grantKey = () => [...grants].sort().join("|");
+  // This is a transport model. Registration membership and simulated delivery
+  // are independent, and neither establishes actual Chrome delivery.
+  function requestEvent(name) {
+    const listeners = new Map();
+    let additions = 0;
+    function operation(op, fn, filter) {
+      const entry = { name, op, fn, filter };
+      listenerOperations.push(entry);
+      options.listenerFault?.(entry, listenerOperations.length);
+    }
+    return {
+      addListener(fn, filter) {
+        operation("add", fn, filter);
+        if (!listeners.has(fn)) {
+          additions++;
+          listeners.set(fn, { key: grantKey(), enabled: !options.requireRebind || additions > 1 });
+        }
+      },
+      removeListener(fn) { operation("remove", fn); listeners.delete(fn); },
+      hasListener: fn => listeners.has(fn),
+      size: () => listeners.size,
+      clear: () => { listeners.clear(); additions = 0; },
+      emit(...args) {
+        let first;
+        for (const [fn, registration] of [...listeners]) {
+          if (options.suppressDelivery || !registration.enabled || (options.requireRebind &&
+              (!grants.length || registration.key !== grantKey()))) continue;
+          deliveries.push(name);
+          const value = fn(...args); first ??= value;
+        }
+        return first;
+      },
+    };
+  }
   let clock = 0, serial = 0, timerId = 0;
   const timers = new Map(), scheduled = [];
   const timerApi = {
     performance:{now:() => clock},
     setTimeout(fn,ms) { const id=++timerId; scheduled.push(fn); timers.set(id,{fn,at:clock+ms}); return id; },
     replay(index) { scheduled[index]?.(); },
+    replayCleared() { scheduled.forEach((fn,index) => { if (!timers.has(index+1)) fn(); }); },
     clearTimeout(id) { timers.delete(id); },
     elapse(ms) { clock+=ms; },
     advance(ms) { clock+=ms; for (const [id,t] of [...timers]) if (t.at<=clock) {timers.delete(id);t.fn();} },
@@ -106,9 +144,16 @@ export function mockBrowser(options = {}) {
     frames.set(id,f);
     nav.onCommitted.emit({...f,tabId:id,frameId:0,transitionType:"link",transitionQualifiers:[],...overrides});
   }
+  let getAllCalls = 0, containsCalls = 0;
   const permissions = {onAdded:event(),onRemoved:event(),
     async request({origins}) {
       browserCalls.push({type:"permission-request",origins:[...origins]});
+      if (options.partialDenial) {
+        const added = origins.filter(p => !grants.includes(p)).slice(0, 1);
+        grants.push(...added);
+        if (added.length) permissions.onAdded.emit({origins:added});
+        return false;
+      }
       if (options.denied) return false;
       if (options.grantNew) {
         for (const p of origins) if (!grants.includes(p)) grants.push(p);
@@ -116,13 +161,21 @@ export function mockBrowser(options = {}) {
       }
       return origins.every(p=>grants.includes(p));
     },
-    async getAll() { return {permissions:["webRequest","webNavigation"],origins:[...grants]}; },
-    async contains({origins}) { return origins.every(p=>grants.includes(p)); },
+    async getAll() {
+      getAllCalls++;
+      const snapshot = {permissions:["webRequest","webNavigation"],origins:[...grants]};
+      return options.getAll ? options.getAll({snapshot,call:getAllCalls}) : snapshot;
+    },
+    async contains({origins}) {
+      containsCalls++;
+      const covered = origins.every(p=>grants.includes(p));
+      return options.contains ? options.contains({covered,call:containsCalls}) : covered;
+    },
   };
   const common = {permissions,tabs:tabApi,webNavigation:{...nav,async getFrame({tabId,frameId}) {
     if (options.getFrame) return options.getFrame(tabId,frameId,env);
     return clone(frames.get(tabId));
-  }},webRequest:{onBeforeRequest:event(),onBeforeRedirect:event()}};
+  }},webRequest:{onBeforeRequest:requestEvent("onBeforeRequest"),onBeforeRedirect:requestEvent("onBeforeRedirect")}};
   function context(sender) {
     return {...common,runtime:{id:"abcdefgh",getURL:p=>ext+p,onConnect,onMessage,
       connect:({name})=>connect(name,clone(sender))}};
@@ -147,8 +200,9 @@ export function mockBrowser(options = {}) {
       if (handled !== true) resolve(null);
     });
   }
-  const env = {message,restart,popup,worker,wire,browserCalls,tabs,frames,grants,selected,ids,nav,permissions,
+  const env = {message,restart,popup,worker,wire,browserCalls,listenerOperations,deliveries,tabs,frames,grants,selected,ids,nav,permissions,
     tabsApi:tabApi,requests:common.webRequest,rootFrame,navigate,commit,request,revoke,timers:timerApi,
+    permissionSamples: () => ({ getAll: getAllCalls, contains: containsCalls }),
     context,connect,ext};
   return env;
 }
