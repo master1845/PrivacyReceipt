@@ -1,5 +1,17 @@
 # Project Progress
 
+## Current status — 26 December 2026
+
+Under D109-01 through D109-06 the owner accepted REL-001 and its inventory, repeatability and license checks, closed Build and Test unconditionally and authorized Stage 05 Review. MVP acceptance is 10/10 for the original MV3 candidate. Independent Session 110 review, Git publication, release and further transitions remain separate. Earlier statuses below are historical.
+
+## Session 110 · Stage 05 Review
+
+[Final review and Git reconciliation](05-review/110-final-review.md) authenticated the 36 files and both packages. Offline production regression passed 438/438. 110-F01 reproduced a stale current receipt across controller states in simulation. Hold controlled distribution and Stage 05 closure for owner disposition, scoped remediation and independent verification. 110-F02 concerns comparison wording. No publication or Stage 06 authorization. [Execution record](../evidence/sessions/110-final-review.md).
+
+## Session 086 offline handoff recovery
+
+The authenticated Session 085 report records an unverified activation. Offline regressions demonstrated a preparation timer surviving Start, premature inert-frame sampling and acceptance of an unconfirmed activation response. The bounded candidate corrects these cases; the historical native cause remains unknown. See the review package (local evidence only). 065-F01 and all native, privacy, comparison and release holds remain open. Stage 04 continues.
+
 Updated 21 December 2026. Stages 00–02 are complete with owner approval. General Stage 03 Build is conditionally closed, native Build qualification remains open, and Stage 04 Test is in progress. The owner accepted Session 042's offline candidate verification and working acceptance matrix, and authorized bounded unstaged reconciliation. The prior Build narrative below is historical. Session 060 records owner-approved closure of 016-F03 in the licensing reconciliation below. [Current decision](DECISIONS.md#session-043-stage-04-reconciliation-authorization--21-december-2026).
 
 | Stage | Status | Scope / exit gate | Notes |
@@ -92,3 +104,223 @@ The prior open 016-F03 entries above describe historical status. Future distribu
 ## Session 078 local checkpoint — 22 December 2026
 
 The owner-approved offline listener remediation was committed locally as cdb6dfc5db7520c923bb3e6b72d5e3406d63f249. Fresh Session 078 verification authenticated the Session 073–075 historical archives, matched the Session 075 live candidate and reproduced the two mismatch-recovery tests as a Session 073 failure and Session 075 pass. This supports offline development only. Historical Session 076 counts remain reported results, and the broader diagnostic's eleven loopback EACCES failures remain separately recorded. The original Session 077 resumed archive is unavailable and was not authenticated. Session 065 evidence is included byte-identically. 065-F01, native production qualification, shared capture and privacy qualification remain open. MVP acceptance remains 0/10 absent approved acceptance evidence. D4 remains deferred, controlled comparison gated, standalone fallback and release unauthorized. Stage 03 and Stage 04 acceptance remain outstanding; Stage 05 is unauthorized. See [Session 078](../evidence/sessions/078-local-engineering-evidence-checkpoint.md).
+
+## Session 089 — offline handoff correction
+
+The authenticated Session 086 candidate failed four targeted controls. The corrected candidate passed 155 focused and 478 socket-free tests, syntax and static checks. See the Session 089 review (local evidence only) for limitations and the manual retest runbook.
+
+No native test was executed. 065-F01 and all formal qualification holds remain open. Stage 04 acceptance, controlled comparison, distribution and lifecycle transition remain gated.
+
+## Session 091 — native diagnosis and standalone design
+
+Session 089 was authenticated against its archive, sidecar and inventory. The Session 090 failure is participant-reported and its cause remains unknown. Session 091 adds bounded, privacy-safe diagnostics and proposes selected-tab standalone capture for owner review. See the Session 091 package (local evidence only).
+
+No native run was executed. 065-F01, shared capture and privacy qualification remain open. FEAS-001 stays held, FEAS-002 inconclusive, FEAS-003 gated and PLAN-CONS-001 open. No release or lifecycle transition is authorized.
+
+## Session 092 — selected-tab standalone candidate
+
+The owner approved the Session 091 architecture for implementation. The candidate uses action-invoked detection, exact optional grants, explicit Start and worker-owned selected-document admission. Standalone no longer creates or navigates a preparation tab. The separate controlled path remains gated pending integration and native qualification.
+
+See the Session 092 review (local evidence only) for offline results and the native retest runbook. No native capture or lifecycle transition occurred. 065-F01 and all qualification holds remain open.
+
+## Session 094 — selected-tab detection correction
+
+Session 093 reported failed automatic and manual detection. Session 094 authenticated the Session 092 candidate and corrected a demonstrated document-token format mismatch. Origin detection now precedes permission-bound document qualification. The worker rechecks the reviewed document and exact grants at Start. See the Session 094 review (local evidence only) for verification and the native retest. The specific native cause remains unconfirmed.
+
+No native capture or receipt was produced in Session 094. 065-F01, shared capture and privacy qualification remain open or held. FEAS-001 stays held, FEAS-002 inconclusive, FEAS-003 gated and PLAN-CONS-001 open. Controlled comparison, release and lifecycle transition remain gated.
+
+
+## Session 096 controlled comparison candidate
+
+The Session 096 review (local evidence only) authenticates the Session 094 baseline and records the participant-reported Session 095 standalone smoke checkpoint. Both native smoke runs reportedly finalized three observations with limited coverage. The expected-origin mismatch was not run natively.
+
+Controlled comparison is implemented for offline review under D091-04. The focused and socket-free suites passed 104 and 414 tests respectively. Native controlled verification and formal acceptance remain pending. No lifecycle transition occurred. 065-F01 and all qualification holds remain active.
+
+## Session 098 controlled preparation remediation
+
+Session 097 reported 097-F01 with no valid controlled receipts or pairs. Session 098 authenticated 096 and demonstrated offline failures when the initial tab URL is hidden or the committed frame is delayed. The bounded correction and diagnostics passed offline regression. See the Session 098 review (local evidence only) and native retest (local evidence only).
+
+Native causation and controlled qualification remain unconfirmed. 065-F01, formal acceptance and distribution holds remain in force. No lifecycle transition occurred.
+
+## Session 101-A — qualification preparation
+
+The Session 098 production candidate and Session 100 evidence were reconciled.
+Test-only fixture and negative-corpus tooling were added for bounded native
+qualification preparation. The 101-A review (local evidence only)
+records the verification results, ten-criterion matrix, proposed runbook and
+remaining observer and worker evidence limitations.
+
+No native execution or system configuration change occurred. 065-F01,
+FEAS-001, FEAS-002, FEAS-003, PLAN-CONS-001 and distribution holds remain open
+or held as previously recorded. Stage 04 acceptance and lifecycle transition
+remain unauthorized.
+
+## Session 102 evidence reconciliation
+
+The Session 102 review (local evidence only)
+records participant-reported 101-B results, missing artifacts, bounded source
+corrections and socket-free verification. Native redirect attribution remains
+unresolved. Independent runtime privacy, outbound and worker evidence remain
+open. No native run or lifecycle transition was authorized or performed.
+
+## Session 103-B — diagnostic preparation
+
+The 103-B review (local evidence only) records the isolated transient diagnostic, offline verification and consolidated native proposal. The preserved production candidate remains unchanged. Native diagnosis, functional retest and disposable restart remain subject to separate authorization. No acceptance or lifecycle transition is recorded.
+
+## Session 104-A qualification-method feasibility
+
+The owner accepted AC03 for the audited candidate under D103D-02.
+The 104-A review (local evidence only)
+records conditional P01/W01/W02 methods and blocked P02 attribution.
+Only socket-free logic was tested. No native qualification was performed.
+Acceptance remains 1/10 and all other holds remain in force. Independent
+review and owner approval are required before 104-B or native work.
+
+## Session 104-B qualification preparation
+
+The 104-B handoff (local evidence only)
+records isolated privacy and worker tooling, fixture and corpus corrections,
+the CSS-only production change and socket-free verification. Native
+calibration and qualification remain unexecuted. P02 remains blocked.
+Acceptance remains 1/10, with AC03 accepted for the audited candidate.
+Distribution, fallback and lifecycle transitions remain gated.
+
+## Session 104-C — consolidated native qualification continuation
+
+The owner authorized a temporary loopback mapping for the three synthetic
+fixture names subject to verified backup, elevated port 80 preflight, DNS
+flush, exact restoration and original-hash verification. The authorization
+and participant command sheet are recorded in the Session 104-C native
+evidence directory. No hosts change or native test has yet been executed;
+Batch A awaits participant-run preflight evidence.
+
+Session 100 positive comparison receipts and recovered Session 103-C receipt
+and redirect evidence were reauthenticated read-only against the current
+validator. The two positive comparison pairs can be reused under their
+reported provenance. The prior N11 screenshot is corroborative but lacks an
+ordered fixture ledger and candidate identity, so one targeted failed-resource
+control remains necessary. P02 stays blocked and formal acceptance remains
+1/10. The 104-B verifier replay incident was restored from the authenticated
+archive and recorded in the Session 104-C baseline.
+
+## Session 104-C popup correction
+
+Batch A participant evidence was reconciled and the calibration popup showed
+severe horizontal collapse. The intrinsic-width correction and 22 targeted
+offline tests passed. New candidate identities and the retest limitations are
+recorded in UI-FIX-01-RETEST (local evidence only).
+Native visual retest remains pending on the participant laptop. P02 and
+formal acceptance holds remain in force.
+
+The participant's corrected popup and finalized receipt screenshots now
+show readable layout and one admitted observation. The two reported fixture
+snapshots are valid. Candidate identity confirmation and the remaining native
+calibration are pending. See `B-CSS-POPUP-RETEST-01.json` in the 104-C evidence.
+
+The participant supplied a standalone synthetic export and matching receipt
+screenshot. The current validator accepted the export and reproduced its exact
+canonical bytes. It contains one limited-coverage first-party observation.
+The export and validation record are preserved in the 104-C evidence. Storage
+transitions, scanner summaries and worker method calibration remain pending.
+
+Session 104-C Batch B received fixed worker and controller calibration flags.
+The participant reported a passive W01 transition and supplied a W02
+registration showing a worker-only Stop control. No interruption was performed.
+Chrome reported missing webRequest host access in the ungranted W profile.
+See B-C-W-METHOD-RECONCILIATION-05.json for scope and limitations. P01 runtime
+qualification and W01/W02 qualification remain pending. P02 remains blocked.
+
+Session 104-C AC01 attempt 01 remains inconclusive after loss of the held
+response. The supplied two-observation export is canonical. AC02 attempt 01
+has valid reported fixture arrivals and a corroborated navigation interruption.
+Intermediate extension admission counts remain unobserved, so AC02 remains
+inconclusive. See the two attempt reconciliation records in 104-C native evidence.
+
+AC06's targeted failed-resource control showed disabled choices and a
+preparation timeout without a comparable arm. AC07's empty receipt exported
+canonically with zero observations and visible focus. The normal fixture
+returned valid setup and empty snapshots. P02 remains blocked.
+
+## Session 106 — bounded Build remediation
+
+The authenticated production candidate is unchanged. F105-01 and F105-13
+were corrected in qualification tooling and covered by socket-free tests.
+The integrated regression passed 438 tests and the qualification suite passed
+84. See actual results (local evidence only).
+
+Owner decisions D106-01–10 establish 4/10 acceptance. AC01, AC02, AC04, AC05
+and AC08 await targeted verification; AC10 remains blocked. P01 is incomplete
+and P02 remains blocked pending calibrated native evidence. The held-response
+cause remains unresolved. The 107 runbook (local evidence only)
+is proposed only. Build-local closure is proposed for review. Native Build
+qualification, Stage 04 acceptance, distribution and lifecycle holds remain.
+
+## Session 108 continuation — implementation checkpoint
+
+The owner accepted AC01, AC02 and AC04 under D108-B01–03, bringing formal acceptance to 7/10. Separate AC05 and P02 diagnostic packages were implemented under D108-B04–06 and verified offline. AC05 passed 17 focused tests, P02 passed 24 socket-free tests, and the integrated production regression passed 438 tests. The first P02 test run had one test-isolation failure, corrected without relaxing receiver limits. See the continuation handoff (local evidence only).
+
+Native execution remains unapproved under D108-B07. AC05, AC08 privacy, P01 and P02 qualification remain open. Production and historical evidence are preserved. No release, Git publication or lifecycle transition occurred.
+
+## Session 108 — native B/C checkpoint
+
+The participant completed the bounded AC05 revocation and targeted C/Q controller file observations. AC05 is proposed for acceptance, subject to owner review. P01 has targeted support with browser-managed coverage limitations. AC08 remains pending outbound qualification and AC10 remains blocked. Selective deletion retains its bounded pass.
+
+The offline P02 source review identified a safety-budget accounting gap for incomplete POST headers. No receiver or calibration extension was executed. Bounded remediation requires owner approval. Production, distribution and lifecycle holds remain in force. Formal acceptance remains 7/10. See the native handoff (local evidence only).
+
+## Session 108 D — bounded P02 receiver remediation
+
+Owner decisions D108-D01–D07 establish formal acceptance of 8/10, including AC05 with unknown browser delivery retained. The participant confirmed Q diagnostic disposal and disposable-window closure. Codex did not independently observe cleanup.
+
+The separate P02 r1 derivative corrects early method accounting and bounds serial reads and writes against the receiver lifetime. The socket-free suite passed 49 tests. The new regression subset failed against the original as expected. Production and historical evidence remain unchanged. See the remediation handoff (local evidence only).
+
+AC08 functional support remains bounded and privacy qualification pending. AC10 remains blocked on sufficient P01 and P02 evidence. Native calibration and production observation each require separate owner authorization. No lifecycle or distribution hold was lifted.
+
+
+## Session 108 G — P02 native calibration continuation
+
+The owner authorized one further run, P02-R1-A03, using unchanged R1. Five positive controls succeeded with reported initiators. The CSP-blocked control was observed. Two receiver rejections remain unattributed, so calibration is inconclusive. The participant reports cleanup, grant removal, port release and exact hosts restoration. Formal acceptance remains 8/10. No further native attempt or production observation is authorized by this record. See the Attempt 03 review (local evidence only).
+
+## Session 108 H — offline recovery assessment
+
+The authenticated Attempt 03 evidence supports five positive controls and the specific CSP block. Two rejections remain unattributed. Source and historical automated evidence support bounded P01 application paths. AC08 privacy remains pending and AC10 blocked. The recovery handoff (local evidence only) proposes a minimal diagnostic derivative for owner review. No native run or implementation change occurred.
+
+
+## Session 108 I — offline diagnostic derivative
+
+The separate P02 R2 candidate adds fixed aggregate rejection classification. The guarded R1 and R2 suites passed 49/49 and 58/58 respectively. The policy comparison passed 25 sequences with 86 simulated requests. No native calibration or production observation was performed.
+
+Formal acceptance remains 8/10. Attempt 03 remains inconclusive. AC08 privacy is pending and AC10 blocked. Selective deletion retains its bounded pass. The R2 handoff (local evidence only) proposes a targeted verification subject to explicit owner approval. Build and Test remain open.
+
+## Session 108 J - targeted R2 verification, 26 December 2026
+
+A01 was interrupted. Separately authorized A02 ended with four accepted POSTs, one rejected GET and no preflight. The GET lacks attribution and two page fetches followed one reported click. Targeted verification is inconclusive. Combined calibration is blocked. Hosts and ports were verified after cleanup. Grant removal is participant-confirmed.
+
+Formal acceptance remains 8/10. AC08 privacy is pending and AC10 blocked. Build and Test remain open. Production observation and distribution remain gated. See the native handoff (local evidence only).
+
+
+## Session 108 K/L | 2026-12-26
+
+Owner retains 8/10, AC08 privacy pending and AC10 blocked. Attempt 03 and R2 remain inconclusive. Further calibration is suspended. Offline assessment proposes one bounded unchanged-production observation for independent review. Execution requires separate approval. Build and Test remain open. All distribution and publication holds remain. See K/L record (local evidence only).
+
+
+## Session 108 P | AC08 owner acceptance
+
+D108-P02 records formal owner acceptance of AC08 on authenticated production source, historical automated checks and the Profile A and B local transfer, canonical byte equality, rejection and persistence records. Formal MVP acceptance is 9/10. AC01 through AC09 are accepted. AC10 remains open. Bounded selective deletion remains supported. Build and Test remain open. AC08 acceptance retains documented observer and error-visibility limitations.
+Owner acceptance and evidence (local evidence only).
+
+
+## Session 108 Q | CDP feasibility
+
+Formal acceptance remains 9/10. AC10 remains open. The offline assessment identified unpaused attachment ordering as the unresolved prerequisite. Separate approval applies to any observer implementation or execution. CDP feasibility handoff (local evidence only).
+
+
+## Session 108 T | NetLog preparation
+
+Formal acceptance remains 9/10. AC10 remains open. The offline review identified an unresolved Chrome 159 default-mode NetLog attribution and completeness prerequisite. Native execution remains separately gated. NetLog preparation handoff (local evidence only).
+
+
+## Session 109 — current Build and Test status
+
+Formal owner-approved MVP acceptance is **10/10**. D108-X01 accepts AC10. D108-X02 accepts the bounded layered-method observation limits, D108-X03 accepts the historical verifier and Git reconciliation, and D108-X04 concludes the native privacy investigation. Earlier progress entries preserve the statuses at their checkpoints.
+
+REL-001 **passed** under D108-X05 for the approved 36-file production snapshot, tree SHA-256 `10c5a51dfa307dd6ad3d693bada815e379146284c56de5d00571dfb98c9023c5`. Independent offline application packaging runs produced identical ZIP bytes and complete content manifests with verified notices. **Unconditional Stage 03 Build and Stage 04 Test closure is recommended.** Both stages remain open under D108-X06 pending independent review and separate owner closure approval. Stage 05, release smoke, publication and distribution retain their separate gates. Session 109 handoff (local evidence only)

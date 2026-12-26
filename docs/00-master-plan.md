@@ -1,6 +1,8 @@
 # PrivacyReceipt — Revised master plan
 
-Version 1.8 | Status updated 17 December 2026 | Stage 02 closed, Stage 03 authorized
+Version 1.9 | Current status — 26 December 2026
+
+Under D109-01 through D109-06 the owner accepted REL-001 and its inventory, repeatability and license checks, closed Build and Test unconditionally and authorized Stage 05 Review. MVP acceptance is 10/10 for the original MV3 candidate. Independent Session 110 review, Git publication, release and further transitions remain separate. Earlier statuses below are historical.
 
 ## Authority and scope
 

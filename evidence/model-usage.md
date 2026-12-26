@@ -78,3 +78,15 @@ Session 060 used the active runtime for bounded documentation and artifact verif
 ## Session 078
 
 The owner requested Medium reasoning effort. The actual served model and effective reasoning effort were not verified and are left unclaimed. No model metadata was inferred from prior sessions.
+
+## Session 108 continuation
+
+Codex used the active runtime for repository inspection, shell execution, source editing, hashing, socket-free tests and evidence preparation. The environment identifies Codex as based on GPT-6. The exact served model identifier and effective reasoning effort were not independently verified. No native browser or receiver execution occurred.
+
+## Session 109 — offline package verification
+
+Codex used a GPT-6-based runtime as identified by the environment. Exact served model and effective reasoning effort were unverified and remain unrecorded. PowerShell, ripgrep, read-only Git, Python and workspace editing supported the archive search, two offline package creation runs, archive CRC and SHA-256 checks, complete payload comparison, notice inspection, preservation check and closeout evidence. No Chrome execution occurred. Actual commands and capability record (local evidence only)
+
+## Session 110 — 26 December 2026 · Review
+
+Exact model — Unrecorded — verify. Effective reasoning effort — Unrecorded — verify. The runtime identifies a GPT-6-based Codex environment. High was recommended for source, privacy and history review. [Execution record](sessions/110-final-review.md) covers manual repository-aware review, PowerShell, Python, Node, read-only Git and GitHub metadata. No dedicated review action or independent ChatGPT verdict claimed.

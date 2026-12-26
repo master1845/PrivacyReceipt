@@ -1,5 +1,13 @@
 # Evidence Pack Index
 
+## Current status — 26 December 2026
+
+Under D109-01 through D109-06 the owner accepted REL-001 and its inventory, repeatability and license checks, closed Build and Test unconditionally and authorized Stage 05 Review. MVP acceptance is 10/10 for the original MV3 candidate. Independent Session 110 review, Git publication, release and further transitions remain separate. Earlier statuses below are historical.
+
+## Session 110 · 26 December 2026
+
+[Session](sessions/110-final-review.md) · [Prompt](prompts/110-final-review.md) · [Review and Git plan](../docs/05-review/110-final-review.md) · [Inventory](session-110-review/reconciliation.json) · [Checks](session-110-review/offline.json). The independent handoff and verification receipt are local under session-110-review. Review closure blocked by 110-F01. No independent outcome recorded.
+
 Stages 00–02 are complete with owner approval. The owner authorized Stage 03 on 17 December 2026. Official contest rules remain unverified. Pre-recovery Codex session evidence is unavailable, according to the participant. The two December 3 commits establish project history.
 
 ## Session records
@@ -115,3 +123,20 @@ Earlier claims of independent execution for Session 058 lack supporting executio
 ## Session 078 local checkpoint
 
 [Session 078](sessions/078-local-engineering-evidence-checkpoint.md) records the two stopped artifact-recovery attempts, authenticated Session 073–075 archives, fresh targeted negative and positive controls, provenance limitations, the local engineering commit, and the retained qualification holds. The original Session 065 record is included unchanged. The external review archive records both commits and final preservation checks.
+
+## Session 108 continuation
+
+Implementation review (local evidence only) records owner decisions D108-B01–08, baseline authentication, bounded diagnostic implementations, offline verification and native approval gates. Batch A remains preserved. No native execution occurred.
+
+
+## Session 108 P | AC08 owner acceptance
+
+D108-P02 records formal owner acceptance of AC08 on authenticated production source, historical automated checks and the Profile A and B local transfer, canonical byte equality, rejection and persistence records. Formal MVP acceptance is 9/10. AC01 through AC09 are accepted. AC10 remains open. Bounded selective deletion remains supported. Build and Test remain open. AC08 acceptance retains documented observer and error-visibility limitations.
+Owner acceptance and evidence (local evidence only).
+
+
+## Session 109 — final packaging and closeout readiness
+
+D108-X01–X06 establish formal MVP acceptance at 10/10, accept the bounded layered-method observations and historical verifier and Git reconciliation, conclude the native privacy investigation, and authorize this offline check under a separate closure gate. Session 109 (local evidence only) records the authenticated Session 108 handoff, approved 36-file production identity, two matching application ZIPs, licensing and notice verification, and the unconditional Build and Test closure recommendation. The review ZIP and adjacent hash and verification records are available locally for independent review. Both stages remain open pending separate owner approval.
+
+The owner-reported independent ChatGPT inspection of the Session 108 reconciliation covers its archive SHA-256, CRC, 13 entries and inspection of the final AC10 matrix and closure recommendation. The Session 109 per-payload and loose-copy checks are attributable to Codex. Production validator execution and historical test results retain their original provenance.

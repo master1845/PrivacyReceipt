@@ -1,5 +1,9 @@
 # Stage 04 acceptance coverage
 
+## Current status — 26 December 2026
+
+Under D109-01 through D109-06 the owner accepted REL-001 and its inventory, repeatability and license checks, closed Build and Test unconditionally and authorized Stage 05 Review. MVP acceptance is 10/10 for the original MV3 candidate. Independent Session 110 review, Git publication, release and further transitions remain separate. Earlier statuses below are historical.
+
 The [frozen requirements](../01-understand/mvp-requirements.md) and [test strategy](../02-plan/test-strategy.md) govern acceptance. Session 051 recorded 156/156 focused and 406/406 socket-free passes, with static and simulated privacy checks passing. Session 052 reviewed the source and evidence. Eight requirements have partial offline coverage. MVP-06 and MVP-09 remain blocked. No current native acceptance is established.
 
 | Requirement and frozen criterion | Test families and offline variants | Historical native evidence | Pending proof and blockers | Disposition |
@@ -20,3 +24,98 @@ Test families identify the strategy coverage. Unnumbered synthetic cases are des
 ## Session 060 licensing reconciliation
 
 016-F03 is closed by owner acceptance of the [Session 058](../../evidence/sessions/058-upstream-provenance.md) and [Session 059](../../evidence/sessions/059-targeted-reproducibility.md) evidence. The MVP-03 row's provenance obligation is satisfied within that scope. Native classification proof remains pending and MVP-03 remains partial. No other MVP disposition changes. Stage 04 acceptance remains blocked.
+
+## Session 106 owner-approved acceptance
+
+| Criterion | Disposition |
+|---|---|
+| AC01 | Pending targeted verification |
+| AC02 | Pending targeted verification |
+| AC03 | Owner-accepted, authenticated CSS-only candidate |
+| AC04 | Pending targeted verification |
+| AC05 | Pending targeted verification |
+| AC06 | Owner-accepted, recovered pairs and negative control with provenance limits |
+| AC07 | Owner-accepted, combined UI/renderer evidence with loaded-identity limits |
+| AC08 | Pending targeted verification |
+| AC09 | Owner-accepted, combined corpus/source/renderer evidence with native limits |
+| AC10 | Blocked |
+
+Formal owner-approved acceptance is 4/10 under D106-02–05. P01 remains
+incomplete pending targeted source-to-sink calibration. P02 remains blocked
+pending the D106-06 layered method and defensible native attribution.
+D106-07 separately accounts for explicit fixed-fixture navigation. All other
+unauthorized extension outbound activity remains prohibited. See the
+privacy assessment (local evidence only).
+
+## Session 108 continuation — owner-approved acceptance
+
+| Criterion | Current disposition |
+|---|---|
+| AC01 | Accepted D108-B01, combined native and automated evidence with repeated-Stop limitation |
+| AC02 | Accepted D108-B02, split production/diagnostic evidence |
+| AC03 | Previously accepted D106-02 |
+| AC04 | Accepted D108-B03, lifecycle evidence limitations |
+| AC05 | Inconclusive, native diagnostic evidence pending |
+| AC06 | Previously accepted D106-03 |
+| AC07 | Previously accepted D106-04 |
+| AC08 | Functional evidence supported, privacy obligations pending |
+| AC09 | Previously accepted D106-05 |
+| AC10 | Blocked pending P01 and P02, bounded deletion pass retained |
+
+Formal acceptance is 7/10. The implementation review (local evidence only) records offline results and remaining gates. Native execution and formal closure remain unauthorized.
+
+## Session 108 — native B/C proposed dispositions
+
+| Criterion | Proposed disposition |
+|---|---|
+| AC05 | Bounded PASS proposed from native revocation, fixed admission counts and source/regression evidence. Browser delivery after revocation remains unknown. |
+| AC08 | Canonical and negative import observations supported. Privacy source evidence and bounded controller observations support no silent persistence and no imported execution. Outbound qualification remains gated on P02. |
+| AC10 | Blocked. P01 retains browser-managed coverage limits, P02 needs bounded receiver remediation and separate approval. Selective deletion retains its bounded pass. |
+
+Formal acceptance remains 7/10. The proposed count is 8/10 if the owner accepts AC05. No stage closure or distribution approval was granted. See the native review (local evidence only).
+
+## Session 108 D — owner acceptance and offline remediation
+
+| Criterion | Current disposition |
+|---|---|
+| AC01–AC04 | Accepted |
+| AC05 | Accepted under D108-D01 on combined evidence. Browser delivery after revocation remains unknown. |
+| AC06–AC07 | Accepted |
+| AC08 | Functional import and rejection supported. Privacy qualification remains pending. |
+| AC09 | Accepted |
+| AC10 | Blocked pending sufficient P01 and P02 qualification. Selective deletion retains its bounded pass. |
+
+Formal acceptance is 8/10. P02 r1 is verified offline only and requires separate native execution approval. See the remediation review (local evidence only).
+
+
+## Session 108 G — P02 Attempt 03
+
+No acceptance changes. Formal acceptance remains 8/10. The owner-authorized P02-R1-A03 run supported five initiator-attributed positive controls and the observed CSP block. Two receiver rejections remain unexplained, so P02 calibration is inconclusive. AC08 privacy remains pending and AC10 blocked. See the attempt handoff (local evidence only).
+
+## Session 108 H — recovery assessment
+
+Formal acceptance remains 8/10. AC08 functional import and rejection remain supported with privacy pending. AC10 remains blocked on sufficient P01 and P02 evidence. Selective deletion retains its bounded pass. The closure matrix (local evidence only) records the remaining obligations and proposed recovery path.
+
+
+## Session 108 P | AC08 owner acceptance
+
+D108-P02 records formal owner acceptance of AC08 on authenticated production source, historical automated checks and the Profile A and B local transfer, canonical byte equality, rejection and persistence records. Formal MVP acceptance is 9/10. AC01 through AC09 are accepted. AC10 remains open. Bounded selective deletion remains supported. Build and Test remain open. AC08 acceptance retains documented observer and error-visibility limitations.
+Owner acceptance and evidence (local evidence only).
+
+
+## Session 109 — current owner-approved acceptance
+
+| Frozen criterion | Formal owner acceptance and retained evidence scope |
+|---|---|
+| AC01 / MVP-01 | D108-B01, combined cutoff evidence with repeated-Stop limitation |
+| AC02 / MVP-02 | D108-B02, combined production and diagnostic run evidence |
+| AC03 / MVP-03 | D106-02, authenticated CSS-only candidate |
+| AC04 / MVP-04 | D108-B03, combined evidence with lifecycle visibility limits |
+| AC05 / MVP-05 | D108-D01, combined revocation evidence with browser delivery after revocation unknown |
+| AC06 / MVP-06 | D106-03, recovered controlled pairs and negative control with provenance bounds |
+| AC07 / MVP-07 | D106-04, combined UI and renderer evidence with loaded-identity limits |
+| AC08 / MVP-08 | D108-P02, cross-profile transfer and negative import with observer and error-visibility bounds |
+| AC09 / MVP-09 | D106-05, combined corpus, source and renderer evidence with native limits |
+| AC10 / MVP-10 | D108-X01 and D108-X02, combined privacy evidence with bounded observation and selective-deletion findings |
+
+Formal MVP acceptance is **10/10**. The owner accepted AC10 under the approved layered methodology while preserving the frozen requirements. The native privacy investigation is concluded under D108-X04. Earlier entries describe historical checkpoints. REL-001 passed as a separate package check. Build and Test remain open pending independent review and separate owner closure approval. Final AC10 evidence (local evidence only) · Session 109 closure matrix (local evidence only)

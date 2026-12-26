@@ -1,5 +1,9 @@
 # Decisions and Assumptions
 
+## Session 086 engineering disposition
+
+Within the owner's standing approval for routine fixes, retain the existing permission and document contracts. Give Start its own bounded opening timer, wait for the expected inert commit when the initial frame is unavailable, and require an active tab response. Report fixed local failure categories only. These changes need independent review and native qualification; the historical failure mechanism remains unproven. No owner gate or lifecycle decision is recorded.
+
 This log records material product and architecture decisions. Proposed choices from `PROJECT_PLAN.md` remain hypotheses until reviewed at the appropriate lifecycle stage. Add dated entries as decisions are made; distinguish decisions from assumptions and open questions.
 
 ## Current baseline
@@ -371,3 +375,319 @@ D22 grants no push, merge, publication, lifecycle transition or distribution aut
 ## Session 078 local checkpoint — 22 December 2026
 
 The owner confirmed D077-01 through D077-04 for local offline remediation acceptance, separate local engineering and evidence commits, and preservation of all qualification holds. This authorization permits the exact local checkpoint only. No push, merge, release, publication, fallback activation, native experiment or lifecycle transition is authorized. The Session 078 record preserves the unavailable Session 077 archive and does not credit its reported digest as authenticated.
+
+## Session 089 engineering disposition
+
+Within the existing handoff contract, retain worker ownership of activation and delay admission until the selected tab, document and permission scope are confirmed. Allow the worker to complete that bounded activation after popup focus loss. Wait for the worker's own commit and expose fixed volatile failure categories. These are offline engineering corrections awaiting manual review. The Session 088 native cause remains unknown. No owner gate or lifecycle decision is recorded.
+
+## Session 091 engineering disposition
+
+Retain D048 and all qualification holds pending owner review. Add a bounded volatile handoff sequence and allowlisted popup failure categories for targeted diagnosis. The selected-tab standalone design and activeTab permission are proposed for owner approval. No architecture or permission change has been approved or implemented. Controlled comparison remains gated.
+
+## Session 092 — owner-approved selected-tab architecture
+
+The owner approved D091-01 through D091-06 for bounded standalone implementation and offline regression. Session 091 remains the design record.
+
+| Decision | Approved scope |
+|---|---|
+| D091-01 | Use the existing selected tab for standalone capture. Supersede D048-02 through D048-06 for standalone handoff. |
+| D091-02 | Use action-invoked activeTab detection, with manual origin confirmation and additional origins in advanced options. |
+| D091-03 | The worker owns admission and lifecycle. Revalidate the reviewed tab, document and exact grants at Start and Stop. |
+| D091-04 | Keep controlled comparison separate with a persistent controller and optional scripting reserved for the fixture bridge. Integration follows native standalone verification. |
+| D091-05 | Preserve the ten acceptance criteria, privacy guarantees and qualification holds. |
+| D091-06 | Accelerate implementation and offline regression within this session. Native verification remains separate. |
+
+The selected-tab listener pair is reconciled while idle after grant changes and confirmed before admission. Capture uses only the explicitly reviewed subset of retained exact grants. Permission changes during a run fail closed. No standalone-only release fallback is authorized.
+
+## Session 094 engineering disposition
+
+Keep the approved selected-tab architecture. Detect the action-visible origin independently, then bind the current document in the worker after exact permission review and recheck it at Start. Accept Chrome's 32-character hexadecimal document tokens while retaining separate UUID checks for extension-generated commands. The Session 092 mock concealed the token mismatch. Native causation and qualification remain unconfirmed. See the Session 094 assessment (local evidence only). No owner gate or lifecycle decision is recorded.
+
+
+## Session 096 controlled implementation
+
+The participant authorized bounded implementation under D091-04 after the reported Session 095 standalone smoke checkpoint. The candidate keeps the selected-tab path and adds a separate worker-owned controlled controller, exact fixture grants and a packaged isolated bridge. The fixed fixture waits for the worker's manual-choice acknowledgement before issuing existing post-choice resources. Clock uncertainty, identity loss, permission loss and invalid pairs fail closed.
+
+These are implementation choices within the authorized scope. No native qualification, release approval or lifecycle transition was granted. See Session 096 (local evidence only).
+
+## Session 098 controlled preparation remediation
+
+097-F01 records the participant-reported high-severity controlled tab qualification failure. The exact native cause remains unknown. Within D091-04, the candidate waits for a committed blank frame, uses its document identity instead of requiring a permission-sensitive tab URL, and rechecks before automatic navigation. It retains exact grants and the existing fixture admission gates. Fixed preparation stages and a bounded readiness deadline support the next native retest. See Session 098 (local evidence only). No owner gate or lifecycle decision is recorded.
+
+## Session 101-A owner authorization
+
+The participant supplied D100-01 through D100-06 for bounded qualification
+preparation. D100-01 accepts the Session 100 reconciliation subject to findings.
+D100-02 permits reuse of the positive Session 099 comparison evidence.
+D100-03 permits synthetic fixture and test tooling improvements without
+production changes. D100-04 permits observer and worker feasibility assessment
+only. D100-05 authorizes consolidated preparation. D100-06 preserves frozen
+requirements, distribution holds and lifecycle boundaries.
+
+Session 101-A proposes separate owner approval for native execution and for
+privacy-safe observer calibration in an isolated environment. No such approval
+or hold closure is recorded. See the review package (local evidence only).
+
+## Session 102 engineering disposition
+
+Retain the frozen acceptance criteria and existing capture policy. Correct the
+invalid UTF-8 timing separator and report an unaccepted ready marker when
+bridge installation succeeded before the preparation deadline. The native
+redirect discrepancy remains unresolved pending attributable event evidence.
+No owner acceptance, risk disposition, or lifecycle transition is recorded.
+
+## Session 103-B — approved diagnostic preparation
+
+The participant supplied approval of D103-01 through D103-05 for baseline authentication, isolated diagnostic implementation, bounded offline testing, evidence recovery, native runbook preparation and review packaging. The approval preserves the production candidate and all frozen requirements.
+
+The 103-B handoff (local evidence only) records the implementation and limits. Native execution, system changes, new permissions or dependencies, risk acceptance, distribution, staging and lifecycle transitions remain unauthorized. 065-F01 and the feasibility holds retain their dispositions.
+
+## Session 103-D and 104-A owner authorization
+
+The participant supplied D103D-01 through D103D-05. The Session 103-D
+audit and reconciliation are accepted. AC03 alone is accepted for the
+audited candidate. Remaining acceptance and distribution holds stay in
+force. Session 104-A qualification-method investigation and the bounded
+104-A through 104-D roadmap are approved subject to subsequent review gates.
+
+The 104-A review (local evidence only)
+records proposed methods and limitations. It grants no native execution,
+production correction, fallback, release or lifecycle transition.
+
+## Session 104-B owner authorization
+
+The participant supplied D104A-01 through D104A-07. The 104-A feasibility
+findings are accepted for bounded tooling preparation. Isolated P01
+instrumentation and calibration tooling, W01/W02 evidence tooling, fixture and
+corpus corrections, and a CSS-only production correction are authorized.
+P02 remains a separate critical blocker. Frozen acceptance, distribution holds
+and lifecycle gates remain in force. No native execution, risk waiver or
+fallback is authorized. AC03 remains the sole accepted criterion for the
+audited candidate.
+
+The engineering disposition and outstanding native limitations are recorded in
+the 104-B handoff (local evidence only).
+
+## Session 104-C temporary environment authorization — 24 December 2026
+
+The participant authorized one temporary loopback hosts mapping for
+`fixture.test`, `neutral.test` and `tracker.test`, subject to byte-identical
+backup verification and recorded SHA-256, definitive elevated port 80
+listener verification, exclusive loopback resolution, DNS flush, and
+byte-for-byte restoration with original-hash verification during cleanup.
+No unrelated process termination or firewall, registry, or browser security
+change is authorized. This environment approval does not change frozen
+acceptance, P02, distribution holds, or lifecycle gates. Participant execution
+and preflight evidence are pending; no host file change is yet recorded.
+
+## Session 104-C popup correction
+
+The participant requested correction of the collapsed popup and a fresh test.
+A CSS-only intrinsic-width correction and separately identified calibration
+and production derivatives were prepared. Original candidate evidence remains
+unchanged. Native visual verification is pending. No acceptance, distribution,
+P02 waiver or lifecycle transition was authorized.
+
+## Session 106 — owner-approved bounded remediation
+
+The participant supplied D106-01 through D106-10. The approvals apply to the
+authenticated 104-C CSS-only production candidate and the evidence limits in
+Session 105 (local evidence only).
+
+| Decision | Approved scope |
+|---|---|
+| D106-01 | Accept the Session 105 recovery findings and bounded closure plan. |
+| D106-02 | Carry AC03 acceptance to the authenticated CSS-only derivative. |
+| D106-03 | Accept AC06 on recovered comparison pairs and negative-control evidence, with provenance limitations. |
+| D106-04 | Accept AC07 on combined UI captures and renderer evidence, with loaded-identity limitations. |
+| D106-05 | Accept AC09 on combined corpus, implementation and renderer evidence, with native observation limitations. |
+| D106-06 | Approve layered P02 verification through source audit, automated privacy checks, calibrated native trace and combined assessment. Comprehensive independent pre-network attempt observation is no longer mandatory. Preserve the zero-outbound guarantee. |
+| D106-07 | Permit explicit user-authorized navigation to the fixed synthetic controlled fixture, separately accounted for. Unauthorized extension requests, telemetry, uploads and external API calls remain prohibited. |
+| D106-08 | Approve P01 source-to-sink coverage assessment and targeted calibration. Unjustified gaps remain inconclusive. |
+| D106-09 | Authorize only the four specified qualification/test corrections, offline regression and evidence generation. |
+| D106-10 | Preserve privacy, capture-integrity, distribution and lifecycle holds. Require separate Session 107 authorization. |
+
+Formal acceptance is 4/10 for AC03, AC06, AC07 and AC09. Approval of the
+privacy method does not pass P02. See the
+106 handoff (local evidence only).
+
+## Session 108 continuation — owner decisions
+
+D108-B01 accepts AC01 with the repeated-Stop evidence limitation.
+D108-B02 accepts AC02 with split production/diagnostic run limitations.
+D108-B03 accepts AC04 with lifecycle evidence limitations.
+D108-B04 authorizes the four-file AC05 diagnostic derivative and one offline test file.
+D108-B05 authorizes the exact disposable P02 extension and loopback receiver package.
+D108-B06 authorizes offline verification, fingerprints and native runbooks.
+D108-B07 requires separate explicit native execution approval for each package.
+D108-B08 preserves production, privacy guarantees, historical evidence, Git and distribution holds.
+
+Formal acceptance is 7/10. AC05 remains inconclusive, AC08 has functional support with privacy pending, and AC10 is blocked. Selective deletion retains its bounded pass. No additional acceptance or lifecycle transition was approved. See the continuation review (local evidence only).
+
+## Session 108 continuation — native review authorization
+
+D108-C01 accepts the offline implementation checkpoint with verification limitations retained.
+D108-C02 authorizes the bounded AC05 native retest.
+D108-C03 authorizes targeted P01 and AC08 observations.
+D108-C04 retains P02 calibration execution approval pending source safety review.
+D108-C05 keeps production P02 observation separately gated.
+D108-C06 preserves production integrity, privacy guarantees and distribution holds.
+D108-C07 requires detailed instructions and evidence checkpoints before each batch.
+
+The native AC05 observations support a proposed PASS. Formal acceptance remains 7/10. P01 has bounded controller-file evidence and unresolved browser-managed boundaries. P02 source review identified an incomplete-POST accounting gap. No P02 execution or production observation was authorized or performed. See the native review (local evidence only).
+
+## Session 108 D — approved bounded remediation
+
+| Decision | Owner approval |
+|---|---|
+| D108-D01 | Accept AC05 on combined evidence, retaining unknown browser delivery after revocation. Formal acceptance is 8/10. |
+| D108-D02 | Authorize a separate P02 derivative changing only receiver.py and test_calibration.py. |
+| D108-D03 | Correct incomplete POST and OPTIONS accounting, verify ceilings and review bounded shutdown latency. |
+| D108-D04 | Authorize socket-free regression tests, fingerprinting and evidence packaging. |
+| D108-D05 | Preserve permissions, browser scripts, production and historical evidence. |
+| D108-D06 | Keep native P02 calibration and production observation separately gated. |
+| D108-D07 | Avoid repeat AC05 and P01 testing and retain unresolved privacy obligations. |
+
+AC08 and AC10 remain unaccepted. Selective deletion retains its bounded pass. No lifecycle transition, distribution or Git publication is authorized. See the P02 remediation handoff (local evidence only).
+
+
+## Session 108 G — bounded P02 continuation authorization
+
+D108-G01 records the participant's approval for one fresh P02 calibration run after Attempt 02 stopped on an HTTP 400. The run used unchanged authenticated R1 and is recorded as P02-R1-A03. It is complete and inconclusive because two receiver rejections remain unattributed. No further native attempt, production observation, source change, additional acceptance, release or lifecycle transition is authorized by this decision. Formal acceptance remains 8/10. See the Attempt 03 handoff (local evidence only).
+
+## Session 108 H — offline recovery assessment
+
+D108-H01 accepts Attempt 03 as inconclusive and preserves its positive controls. D108-H02 suspends further native calibration pending assessment. D108-H03 authorizes the bounded read only reconciliation. D108-H04 authorizes assessment of the layered method. D108-H05 permits a minimal count only proposal without implementation. D108-H06 preserves production and frozen privacy requirements. D108-H07 gates production observation, acceptance, distribution and lifecycle transitions separately.
+
+The offline recovery handoff (local evidence only) recommends review of a separate diagnostic derivative. Formal acceptance remains 8/10. No further native activity is authorized.
+
+
+## Session 108 I — bounded P02 diagnostic derivative
+
+D108-I01 accepts the offline recovery assessment while retaining Attempt 03 as inconclusive. D108-I02 authorizes a separate derivative changing only receiver.py and test_calibration.py. D108-I03 approves the four fixed aggregate maps subject to sufficiency review. D108-I04 requires exactly-once accounting and socket-free regression verification. D108-I05 preserves production, browser files, permissions, CSP, CORS, limits and history. D108-I06 requires an authenticated review package and a proposal only. D108-I07 separately gates native calibration, production observation, acceptance, distribution and lifecycle transitions.
+
+Formal acceptance remains 8/10. AC08 privacy is pending and AC10 blocked. The R2 review (local evidence only) records the offline result. No native execution is authorized by this entry.
+
+## Session 108 J - targeted R2 verification, 26 December 2026
+
+D108-J01 accepts the R2 offline checkpoint with limitations. D108-J02 permits conditional combined evidence. D108-J03 authorized one targeted window. D108-J04 authorizes the bounded fixture environment. D108-J05 requires attribution, reconciliation and stop on ambiguity. D108-J06 protects safety, evidence and cleanup. D108-J07 retains the separate gates and forbids automatic retries. After A01 was interrupted, the participant separately authorized A02. No further run is authorized.
+
+Formal acceptance remains 8/10. AC08 privacy is pending and AC10 blocked. Build and Test remain open. Production observation and distribution remain gated. See the native handoff (local evidence only).
+
+
+## Session 108 K/L | 2026-12-26
+
+### Previously approved D108-K decisions
+
+- D108-K01: Accept R2 native verification as inconclusive and preserve all genuine observations.
+- D108-K02: Accept the R2 rejection-classification engineering checkpoint without granting calibration qualification.
+- D108-K03: Suspend further receiver derivatives and native calibration attempts.
+- D108-K04: Authorize a final, time-boxed offline assessment of the privacy qualification methodology.
+- D108-K05: Prioritize existing source, automated tests and supported native evidence to identify the minimum remaining AC08 and AC10 obligations.
+- D108-K06: Preserve the original product, frozen privacy guarantees, historical evidence and production integrity.
+- D108-K07: Keep production observation, additional acceptance, distribution and lifecycle transitions separately gated.
+
+### Newly approved D108-L decisions
+
+- D108-L01: Accept the final methodology assessment while retaining formal acceptance at 8/10.
+- D108-L02: Approve Production-Focused Layered Privacy Qualification as the proposed replacement for the mandatory complete calibration prerequisite, subject to demonstrated evidence sufficiency.
+- D108-L03: Preserve the original AC08 and AC10 privacy guarantees without waivers or reduced acceptance standards.
+- D108-L04: Authorize one time-boxed, offline production source and existing evidence assessment, focused exclusively on remaining AC08 and AC10 obligations.
+- D108-L05: Prohibit further receiver derivatives, repeated calibration attempts and speculative production changes.
+- D108-L06: Require a minimum production-native verification proposal, with explicit observation coverage, limitations, stop conditions and cleanup.
+- D108-L07: Retain separate approval gates for native execution, formal acceptance, lifecycle transitions, Git publication and distribution.
+
+These decisions authorize assessment of the revised methodology.
+
+They do not establish that the revised methodology is sufficient.
+
+They do not authorize automatic privacy acceptance.
+
+Owner retains 8/10, AC08 privacy pending and AC10 blocked. Attempt 03 and R2 remain inconclusive. Further calibration is suspended. Offline assessment proposes one bounded unchanged-production observation for independent review. Execution requires separate approval. Build and Test remain open. All distribution and publication holds remain. See K/L record (local evidence only).
+
+
+## Session 108 M | Production-native privacy verification
+
+- D108-M01: Accept the offline production-focused assessment as a readiness checkpoint, retaining formal acceptance at 8/10.
+- D108-M02: Approve the proposed production-focused methodology for one bounded native verification, retaining all documented observer limitations.
+- D108-M03: Authorize exactly one production-native verification session across two disposable Chrome profiles using unchanged production P.
+- D108-M04: Authorize the existing synthetic fixture services, exact temporary hosts mappings and approved optional permissions.
+- D108-M05: Require controlled capture, standalone capture, cross-profile transfer, canonical byte comparison, invalid-file rejection and persistence verification as specified in the proposal.
+- D108-M06: Require production network attribution, observation continuity, visible error assessment, immediate stop on material uncertainty, complete cleanup and authenticated evidence.
+- D108-M07: Prohibit automatic retries, additional implementation, further calibration, automatic acceptance, Git publication, distribution and lifecycle transitions.
+
+See the owner decision record (local evidence only).
+
+
+## Session 108 N | Profile B verification
+
+- D108-N01: Preserve the successful Profile A A02 receipt, canonical export and supported controller import observations.
+- D108-N02: Authorize one independent Profile B production verification using the existing authenticated A.json.
+- D108-N03: Prepare all required fixture observation panels before starting capture. Do not open fixture DevTools during active capture.
+- D108-N04: Apply workflow-specific stop conditions. Shared privacy, safety or integrity failures stop the entire session.
+- D108-N05: Defer further controlled bridge observation until the remaining evidence gap has been reassessed.
+- D108-N06: Preserve formal acceptance at 8/10 pending independent review and owner approval.
+
+
+## Session 108 P | AC08 owner acceptance
+
+- D108-P01: Accept the final combined evidence assessment and preserve the existing archive and receipt evidence, with accurate verification provenance.
+- D108-P02: Formally accept AC08 based on the combined evidence, advancing formal MVP acceptance to 9/10 while retaining documented limitations.
+- D108-P03: Retain AC10 as open, preserve the bounded selective-deletion pass and all supported privacy evidence.
+- D108-P04: Authorize one narrowly scoped offline review of controlled attribution, observer interference and unresolved error-handling implications, limited to 55 minutes.
+- D108-P05: Prohibit repeating completed functional tests, further receiver development, disruptive DevTools procedures and speculative production changes.
+- D108-P06: Require separate approval for additional native observation, AC10 acceptance, Build and Test closure, Git publication and distribution.
+
+D108-P02 records formal owner acceptance of AC08 on authenticated production source, historical automated checks and the Profile A and B local transfer, canonical byte equality, rejection and persistence records. Formal MVP acceptance is 9/10. AC01 through AC09 are accepted. AC10 remains open. Bounded selective deletion remains supported. Build and Test remain open. AC08 acceptance retains documented observer and error-visibility limitations.
+Owner acceptance and evidence (local evidence only).
+
+
+## Session 108 Q | CDP feasibility
+
+- D108-Q01: Accept the final AC10 assessment as an engineering checkpoint, retaining formal acceptance at 9/10.
+- D108-Q02: Preserve AC08 acceptance and all previously supported functional and privacy evidence.
+- D108-Q03: Authorize one bounded offline feasibility assessment of browser-level CDP automatic target attachment, limited to 30 minutes.
+- D108-Q04: Prohibit production changes, additional calibration receivers and repetitions of the previous disruptive procedure.
+- D108-Q05: Require privacy-safe observation design, disposable profiles, minimal data collection and explicit consideration of observer interference.
+- D108-Q06: Require separate owner approval before enabling remote debugging, executing additional native tests, accepting AC10 or closing lifecycle stages.
+
+Formal acceptance remains 9/10. AC10 remains open. The offline assessment identified unpaused attachment ordering as the unresolved prerequisite. Separate approval applies to any observer implementation or execution. CDP feasibility handoff (local evidence only).
+
+
+## Session 108 T | NetLog preparation
+
+- D108-T01: Accept the frozen AC10 requirement and NetLog methodology assessment.
+- D108-T02: Suspend CDP development, custom receivers and further disruptive DevTools testing.
+- D108-T03: Approve NetLog-assisted layered privacy qualification as the proposed replacement observation methodology, without weakening AC10.
+- D108-T04: Authorize a bounded Codex preparation review covering NetLog event interpretation, disposable-browser isolation, temporary diagnostic handling and safe evidence extraction.
+- D108-T05: Prohibit automatic native execution until the preparation review establishes a defensible, privacy-safe procedure.
+- D108-T06: Retain formal acceptance at 9/10 and require separate approval for native execution, AC10 acceptance, lifecycle closure and distribution.
+
+Formal acceptance remains 9/10. AC10 remains open. The offline review identified an unresolved Chrome 159 default-mode NetLog attribution and completeness prerequisite. Native execution remains separately gated. NetLog preparation handoff (local evidence only).
+
+
+## Session 108 X — owner acceptance and Session 109 authorization
+
+| ID | Owner-approved decision |
+|---|---|
+| D108-X01 | Formally accept AC10 and establish 10/10 MVP acceptance. |
+| D108-X02 | Accept the bounded residual observation limitations under the approved layered methodology and preserve the frozen privacy requirements. |
+| D108-X03 | Accept the historical verifier and Git reconciliation findings. |
+| D108-X04 | Conclude the native privacy investigation. No additional browser tests for AC10. |
+| D108-X05 | Authorize Session 109 offline REL-001 evidence retrieval or paired application-package verification. |
+| D108-X06 | Keep Stage 03 and Stage 04 open until REL-001 is verified and unconditional closure is separately approved. |
+
+Session 109 verified REL-001 and recommends unconditional closure of both stages. The stages remain open pending independent review and the owner's separate approval. Owner decisions and authenticated baseline (local evidence only) · Closeout evidence (local evidence only)
+
+## Session 110 owner direction — 26 December 2026
+
+The participant supplied these approvals after the Session 109 closeout assessment (local evidence only). They resolve D108-X06.
+
+- D109-01 — Accept REL-001 verification results.
+- D109-02 — Accept application package inventory, repeatability and licensing verification.
+- D109-03 — Unconditionally close Stage 03 Build.
+- D109-04 — Unconditionally close Stage 04 Test.
+- D109-05 — Authorize transition to Stage 05 Review.
+- D109-06 — Authorize recording these decisions in authoritative project records. Git publication and release require separate approvals.
+
+Owner acceptance covers all ten frozen criteria on UI-FIX-01. D108-X02 observation limits stand. No fallback, new native campaign or Stage 06 authorization.

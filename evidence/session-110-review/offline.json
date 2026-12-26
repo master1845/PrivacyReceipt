@@ -1,0 +1,169 @@
+[
+  {
+    "command": [
+      "node",
+      "--test",
+      "tests/unit/qualification-fixture.test.mjs"
+    ],
+    "exit": 0,
+    "counts": {
+      "tests": "10",
+      "pass": "10",
+      "fail": "0",
+      "cancelled": "0",
+      "skipped": "0",
+      "todo": "0"
+    }
+  },
+  {
+    "command": [
+      "node",
+      "--test",
+      "tools/qualification/qualification-tools.test.mjs"
+    ],
+    "exit": 0,
+    "counts": {
+      "tests": "84",
+      "pass": "84",
+      "fail": "0",
+      "cancelled": "0",
+      "skipped": "0",
+      "todo": "0"
+    }
+  },
+  {
+    "command": [
+      "node",
+      "--test",
+      "tests/unit/capture-core.test.mjs",
+      "tests/unit/consent-fixture.test.mjs",
+      "tests/unit/controlled-bridge.test.mjs",
+      "tests/unit/controlled-controller.test.mjs",
+      "tests/unit/controlled-navigation.test.mjs",
+      "tests/unit/controlled-session.test.mjs",
+      "tests/unit/controlled-v2.test.mjs",
+      "tests/unit/domain-policy.test.mjs",
+      "tests/unit/qualification-corpus.test.mjs",
+      "tests/unit/qualification-fixture.test.mjs",
+      "tests/unit/receipt-aggregation.test.mjs",
+      "tests/unit/receipt-builder.test.mjs",
+      "tests/unit/receipt-conditions.test.mjs",
+      "tests/unit/receipt-parser.test.mjs",
+      "tests/unit/receipt-repository.test.mjs",
+      "tests/unit/receipt-runtime.test.mjs",
+      "tests/unit/receipt-v2-popup.test.mjs",
+      "tests/unit/receipt-wire.test.mjs",
+      "tests/unit/review-presentation.test.mjs",
+      "tests/unit/selected-listeners.test.mjs",
+      "tests/unit/selected-native-shape.test.mjs",
+      "tests/unit/selected-tab.test.mjs",
+      "tests/unit/session-102-controls.test.mjs",
+      "tests/unit/session-102-redirect.test.mjs",
+      "tests/unit/synthetic-comparison.test.mjs"
+    ],
+    "exit": 0,
+    "counts": {
+      "tests": "438",
+      "pass": "438",
+      "fail": "0",
+      "cancelled": "0",
+      "skipped": "0",
+      "todo": "0"
+    }
+  },
+  {
+    "command": [
+      "node",
+      "--test",
+      "tests/unit/receipt-parser.test.mjs",
+      "tests/unit/receipt-wire.test.mjs",
+      "tests/unit/receipt-runtime.test.mjs",
+      "tests/unit/receipt-repository.test.mjs",
+      "tests/unit/qualification-corpus.test.mjs",
+      "tests/unit/selected-tab.test.mjs",
+      "tests/unit/selected-listeners.test.mjs"
+    ],
+    "exit": 0,
+    "counts": {
+      "tests": "160",
+      "pass": "160",
+      "fail": "0",
+      "cancelled": "0",
+      "skipped": "0",
+      "todo": "0"
+    }
+  },
+  {
+    "command": [
+      "node",
+      "--test",
+      "tests/unit/popup-layout.test.mjs"
+    ],
+    "exit": 0,
+    "counts": {
+      "tests": "2",
+      "pass": "2",
+      "fail": "0",
+      "cancelled": "0",
+      "skipped": "0",
+      "todo": "0"
+    }
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "tools/qualification/fixture-service.mjs"
+    ],
+    "exit": 0,
+    "counts": {}
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "tests/unit/qualification-fixture.test.mjs"
+    ],
+    "exit": 0,
+    "counts": {}
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "tools/qualification/functional-evidence.mjs"
+    ],
+    "exit": 0,
+    "counts": {}
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "tools/qualification/qualification-tools.test.mjs"
+    ],
+    "exit": 0,
+    "counts": {}
+  },
+  {
+    "command": [
+      "git",
+      "--no-optional-locks",
+      "diff",
+      "--check"
+    ],
+    "exit": 0,
+    "counts": {}
+  },
+  {
+    "command": [
+      "git",
+      "--no-optional-locks",
+      "diff",
+      "--cached",
+      "--name-status"
+    ],
+    "exit": 0,
+    "counts": {}
+  }
+]
