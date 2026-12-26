@@ -10,40 +10,56 @@
   <header>
     <h1>PrivacyReceipt</h1>
     <p id="state" role="status">Connecting to the capture worker…</p>
+    <details id="diagnostic" hidden>
+      <summary>Handoff diagnostics</summary>
+      <p>Temporary event categories for this worker session.</p>
+      <p id="diagnostic-events"></p>
+    </details>
   </header>
   <main>
     <section aria-labelledby="capture-heading">
       <h2 id="capture-heading">Capture</h2>
-      <form id="prepare-form">
-        <label for="page">Page URL</label>
-        <input id="page" type="url" required maxlength="8192" autocomplete="off" spellcheck="false"
-          placeholder="https://example.com/page" aria-describedby="page-help">
-        <small id="page-help">HTTP or HTTPS, default port, with no credentials, query or fragment.</small>
+      <p id="website" role="status">Detecting the selected website…</p>
+      <button id="detect" type="button">Refresh selected website</button>
+      <p id="permission-status" role="status"></p>
+      <p id="scope-review"></p>
+      <button id="grant" type="button" hidden>Grant website permission</button>
+      <details id="advanced">
+        <summary>Advanced capture options</summary>
+        <label for="page">Expected website origin (optional)</label>
+        <input id="page" type="url" maxlength="264" autocomplete="off" spellcheck="false"
+          placeholder="https://example.com" aria-describedby="page-help">
+        <small id="page-help">Enter an origin to confirm the selected website. Capture always uses the selected tab.</small>
+        <button id="confirm-site" type="button">Confirm website origin</button>
         <label for="hosts">Additional origins</label>
         <textarea id="hosts" rows="2" maxlength="4300" spellcheck="false"
           placeholder="https://assets.example.com" aria-describedby="hosts-help"></textarea>
         <small id="hosts-help">One exact HTTP(S) origin per line. The page origin is included.</small>
-        <button id="prepare">Grant scope and prepare</button>
-      </form>
+      </details>
       <details id="grant-details">
         <summary>Retained browser permissions</summary>
-        <p>Each grant applies across Chrome for its origin. Capture uses only the dedicated tab.</p>
+        <p>Each grant applies across Chrome for its origin. Capture uses only the selected tab and approved scope.</p>
         <ul id="grants"></ul>
         <button id="read-grants" type="button">Refresh permissions</button>
       </details>
       <div class="actions">
-        <button id="renew" type="button" hidden>Renew worker</button>
-        <button id="start" type="button" hidden>Start in a new tab</button>
+        <button id="start" type="button" hidden>Start capture</button>
         <button id="stop" type="button" hidden>Stop</button>
         <button id="cancel" type="button" hidden>Cancel capture</button>
         <button id="discard" type="button" hidden>Discard</button>
         <button id="current" type="button" hidden>View current receipt</button>
       </div>
-      <p>Dedicated tabs stay open after Stop, cancellation or interruption.</p>
+      <p>The selected website stays open. Capture begins after Start and ends on Stop or interruption.</p>
+      <details>
+        <summary>Controlled comparison</summary>
+        <p>Use the separate controller for the fixed fixture and manual consent choices. Native qualification remains pending.</p>
+        <button id="controlled" type="button">Open comparison controller</button>
+      </details>
       <details>
         <summary>What capture can observe</summary>
-        <p>Initial navigation, some early requests, activity outside selected permissions, browser-invisible activity and late callbacks can be omitted. Zero observations does not establish zero network activity.</p>
+        <p>Initial navigation, some early requests, activity outside selected permissions, browser-invisible activity and late callbacks can be omitted. Zero observations does not establish zero network activity. A run expires after five minutes.</p>
         <p>Unsaved capture is volatile. Receipts are stored only after explicit Save.</p>
+        <p>A worker interruption ends capture. Start a fresh run if the worker has changed.</p>
       </details>
     </section>
     <section aria-labelledby="receipts-heading">

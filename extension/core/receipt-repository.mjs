@@ -122,7 +122,6 @@ export function createReceiptRepository(storage, { allocateId, byteLimit = LOCAL
       const inspected = inspectReceiptDomains(bytes);
       if (inspected.kind !== "domain-validated") return null;
       const receipt = inspected.candidate;
-      if (receipt.v === 2 && receipt.mode === "controlled" && value[1] !== 1) return null;
       const canonical = serializeReceipt(receipt);
       if (canonical.kind !== "serialized" || !equalBytes(bytes, canonical.bytes) || runs.has(receipt.run)) {
         return null;
@@ -152,7 +151,7 @@ export function createReceiptRepository(storage, { allocateId, byteLimit = LOCAL
     return preparedCommands.size + dispatchedMutations >= MAX_OUTSTANDING_MUTATIONS;
   }
 
-  function prepareSave(bytes, imported) {
+  function prepareSave(bytes, imported, generatedControlled = false) {
     if (blocked) return reject("REFRESH_REQUIRED");
     if (mutationCapacityReached()) return reject("BUSY");
     if (typeof imported !== "boolean") return reject("INVALID_ORIGIN");
@@ -160,7 +159,7 @@ export function createReceiptRepository(storage, { allocateId, byteLimit = LOCAL
     if (snapshot.kind === "rejected") return snapshot;
     const inspected = inspectReceiptDomains(snapshot);
     if (inspected.kind !== "domain-validated") return reject(inspected.code);
-    if (!imported && inspected.candidate.v === 2 && inspected.candidate.mode === "controlled") {
+    if (!imported && inspected.candidate.v === 2 && inspected.candidate.mode === "controlled" && !generatedControlled) {
       return reject("CONTROLLED_LOCAL_UNAVAILABLE");
     }
     const canonical = serializeReceipt(inspected.candidate);

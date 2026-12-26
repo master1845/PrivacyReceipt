@@ -1,15 +1,12 @@
-import { createHandoffPopup } from "./core/popup-handoff.mjs";
-import { canonicalReceipt, captureSelection, discardNeedsConfirmation, readLocalReceipt,
+import { createSelectedPopup } from "./core/selected-popup.mjs";
+import { diagnosticText } from "./core/handoff-diagnostics.mjs";
+import { canonicalReceipt, discardNeedsConfirmation, readLocalReceipt,
   renderReceipt } from "./core/popup-receipt.mjs";
 
 const byId = (id) => document.getElementById(id);
-const opening = ["accepted-start", "inert-tab-created", "inert-document", "navigation-authorized", "document-qualification"];
 const labels = {
-  idle: "Choose a page and prepare permissions.", "permission-preparation": "Checking exact permissions…",
-  "renewal-required": "Worker renewal required. Reopen and prepare again after renewal.",
-  ready: "Ready to start in a dedicated tab.", "accepted-start": "Starting…", "inert-tab-created": "Starting…",
-  "inert-document": "Starting…", "navigation-authorized": "Opening the selected page…",
-  "document-qualification": "Qualifying the new document…", active: "Capture active.",
+  idle: "Select the website and review its permission scope.", "permission-preparation": "Checking exact permissions…",
+  ready: "Ready to start.", active: "Capture active on the selected tab.",
   sealing: "Stopping and checking continuity…", finalized: "Capture finalized.",
   unavailable: "Observation unavailable or interrupted. Discard to prepare a new capture.",
 };
@@ -37,9 +34,7 @@ let review;
 let busy = false;
 let polling = false;
 let actionRevision = 0;
-let handoff;
-let preparing = false;
-let preparationRevision = 0;
+const selection = createSelectedPopup(chrome);
 
 const say = (text) => { byId("feedback").textContent = text; };
 const display = (id, visible) => { byId(id).hidden = !visible; };
@@ -51,27 +46,28 @@ const replyMessage = (response, fallback) => {
 function updateStatus(status) {
   if (!status || typeof status.state !== "string") return;
   if (worker && worker.epoch !== status.epoch) {
-    handoff?.close();
     review = undefined;
     if (view?.source === "current") setView(undefined);
     say(reasons["stale-command"]);
   }
   worker = status;
-  if (["unavailable", "finalized", "renewal-required"].includes(status.state)) handoff?.close();
   const scope = status.scope?.length ? " Selected scope: " + status.scope.map((value) => value.slice(0, -2)).join(", ") + "." : "";
-  byId("state").textContent = (labels[status.state] ?? "Capture worker unavailable.") + scope;
+  const failure = status.state === "unavailable" ? " Start a fresh capture after reviewing the website." : "";
+  byId("state").textContent = (labels[status.state] ?? "Capture worker unavailable.") + scope + failure;
+  const diagnostic = diagnosticText(status.diagnostic);
+  byId("diagnostic").hidden = !diagnostic;
+  byId("diagnostic-events").textContent = diagnostic;
   renderControls();
 }
 
 function renderControls() {
   const state = worker?.state;
-  byId("prepare").disabled = !worker || busy || preparing ||
-    (state !== "idle" && !(state === "renewal-required" && !worker.session));
-  display("renew", state === "renewal-required" && Boolean(worker.session));
-  display("start", state === "ready");
-  display("stop", state === "active" || state === "sealing" || opening.includes(state));
-  display("cancel", preparing || state === "ready" || state === "permission-preparation" || opening.includes(state) ||
-    state === "active" || state === "sealing");
+  const chosen = selection.snapshot();
+  const idle = state === "idle";
+  display("start", idle && Boolean(chosen.patterns && chosen.granted && chosen.listenerReady && chosen.qualification === "qualified"));
+  display("grant", idle && Boolean(chosen.patterns && !chosen.granted && !chosen.permissionUnavailable));
+  display("stop", state === "active" || state === "sealing");
+  display("cancel", state === "active");
   display("discard", state === "finalized" || state === "unavailable");
   display("current", state === "finalized");
   display("save", view?.source === "current" || view?.source === "import");
@@ -79,10 +75,29 @@ function renderControls() {
   display("export-warning", Boolean(view));
   display("review-delete", view?.source === "saved" && !review);
   display("delete-review", Boolean(review));
-  for (const id of ["renew", "start", "stop", "cancel", "discard", "current", "save", "export",
+  for (const id of ["start", "grant", "detect", "stop", "cancel", "discard", "current", "save", "export",
     "review-delete", "delete", "cancel-delete", "list", "file", "saved", "read-grants"]) {
     byId(id).disabled = busy || (id === "stop" && state === "sealing");
   }
+  byId("website").textContent = !idle && worker?.scope?.length ?
+    "Capture scope · " + worker.scope.map(p => p.slice(0, -2)).join(", ") :
+    chosen.origin ? "Selected website · " + chosen.origin :
+    chosen.detection === "mismatch" ? "The entered origin differs from the selected website." :
+    chosen.detection === "invalid" ? "Enter an exact HTTP or HTTPS origin." :
+    chosen.detection === "tab-access" ? "Selected tab access is unavailable. Invoke PrivacyReceipt on the website again." :
+    chosen.detection === "unsupported" ? "Unsupported or inaccessible page. Open an HTTP or HTTPS website and invoke PrivacyReceipt there." :
+      "Detecting the selected website…";
+  byId("scope-review").textContent = idle && chosen.patterns ?
+    "Requested scope · " + chosen.patterns.map(p => p.slice(0, -2)).join(", ") : "";
+  byId("permission-status").textContent = !idle ? "" : !chosen.patterns ? "Review the website and advanced options." :
+    chosen.permissionUnavailable ? "Permission readiness unavailable. Refresh the selected website and try again." :
+    chosen.denied && !chosen.granted ? "Permission denied. Grant the listed origins to continue." :
+    !chosen.granted ? "Permission required for the listed origins." :
+      chosen.qualification !== "qualified" ? "Document qualification failed. Refresh the selected website and try again." :
+      chosen.listenerReady ? "Ready. Start when you want to observe new requests." :
+        "Permission readiness unavailable. Refresh the selected website and try again.";
+  display("advanced", idle);
+  display("detect", idle);
 }
 
 function send(type, fields = {}) {
@@ -167,63 +182,54 @@ function action(operation, uncertain = false) {
   };
 }
 
-byId("prepare-form").addEventListener("submit", action(() => {
-  if (preparing) return;
-  const page = byId("page").value.trim();
-  const hosts = byId("hosts").value;
-  if (!captureSelection(page, hosts)) return say("Enter a supported page and up to 16 exact origins.");
-  handoff?.close();
-  handoff = createHandoffPopup(chrome, { clearInput: () => { byId("page").value = ""; } });
-  const revision = ++preparationRevision;
-  preparing = true;
-  // Request permission in the submit gesture. Cancellation remains available.
-  void handoff.prepare(page, hosts).then(async result => {
-    if (revision !== preparationRevision) return;
-    preparing = false;
-    await readGrants();
-    const status = await send("status");
-    if (revision !== preparationRevision) return;
-    updateStatus(status);
-    if (worker?.state === "renewal-required") say("Renew the worker, reopen the popup and prepare again.");
-    else if (!result.ok) say("Permission or preparation could not be confirmed. Review retained permissions.");
-    else say("Exact scope verified. Start when ready.");
-  }).catch(() => {
-    if (revision === preparationRevision) {
-      preparing = false;
-      say("Preparation could not be confirmed.");
-      renderControls();
-    }
-  });
+async function detectWebsite() {
+  byId("page").value = "";
+  byId("hosts").value = "";
+  await selection.detect();
+  renderControls();
+}
+
+function configureScope() {
+  selection.configure(byId("hosts").value, byId("page").value);
+  renderControls();
+  void selection.check().then(renderControls).catch(() => say("Permission status is unavailable."));
+}
+
+byId("page").addEventListener("input", configureScope);
+byId("hosts").addEventListener("input", configureScope);
+byId("detect").addEventListener("click", action(detectWebsite));
+byId("confirm-site").addEventListener("click", action(async () => {
+  await selection.detect(byId("page").value.trim());
+  selection.configure(byId("hosts").value, byId("page").value);
+  await selection.check();
+  renderControls();
 }));
-byId("read-grants").addEventListener("click", action(readGrants));
-byId("start").addEventListener("click", action(() => {
-  if (!handoff) return say("Reopen and prepare the selected page again.");
-  // Keep Stop and Cancel available while the browser handoff is pending.
-  void handoff.start().then(async result => {
+byId("controlled").addEventListener("click", action(() =>
+  chrome.tabs.create({ url: chrome.runtime.getURL("controlled.html") })));
+byId("grant").addEventListener("click", action(async () => {
+  const allowed = await selection.grant();
+  say(allowed ? "Permission granted. Select Start when ready." :
+    "Permission was not confirmed. Reopen PrivacyReceipt to review the scope.");
+  updateStatus(await send("status"));
+  await readGrants();
+}));
+byId("start").addEventListener("click", action(async () => {
+  const result = await selection.start();
+  if (!result || result.state !== "active") {
+    say("Start could not be confirmed. Review the selected website again.");
     updateStatus(await send("status"));
-    if (!result.ok) say("Navigation could not be qualified. Capture is unavailable.");
-  }).catch(() => say("Navigation could not be qualified."));
+    if (worker?.state === "idle") await detectWebsite();
+    return;
+  }
+  updateStatus(result);
+  say("Capture started. Requests before Start are outside this observation.");
 }));
-for (const id of ["renew", "stop", "cancel"]) {
+for (const id of ["stop", "cancel"]) {
   byId(id).addEventListener("click", action(async () => {
-    if (id === "cancel" && preparing) {
-      preparationRevision++;
-      preparing = false;
-      handoff?.close();
-      const status = await send("status");
-      const result = status.session
-        ? await chrome.runtime.sendMessage({type:"cancel",epoch:status.epoch,session:status.session})
-        : status;
-      updateStatus(result);
-      await readGrants();
-      return;
-    }
     const result = await send(id);
-    if (id === "cancel" || id === "stop" || id === "renew") handoff?.close();
     updateStatus(result);
-    if (result?.reason) replyMessage(result, "Capture ended without a receipt (" + result.reason + ").");
     if (result?.state === "finalized") await viewCurrent();
-    if (id === "renew" && !result?.reason) say("Reopen the popup and prepare the selected scope again.");
+    else if (result?.state === "unavailable") say("Capture was interrupted. No complete receipt was created.");
   }));
 }
 
@@ -237,6 +243,7 @@ byId("discard").addEventListener("click", action(async () => {
   const result = await send("discard");
   if (view?.source === "current" && (result?.state === "idle" || result?.state === "renewal-required")) setView(undefined);
   updateStatus(result);
+  if (worker?.state === "idle") await detectWebsite();
 }));
 byId("current").addEventListener("click", action(viewCurrent));
 
@@ -355,7 +362,17 @@ async function poll() {
   const revision = actionRevision;
   try {
     const result = await send("status");
-    if (!busy && revision === actionRevision) updateStatus(result);
+    if (!busy && revision === actionRevision) {
+      const previous = worker;
+      updateStatus(result);
+      if (previous && previous.epoch !== result.epoch && result.state === "idle") {
+        say("The worker changed. Any unsaved capture was interrupted.");
+        await detectWebsite();
+      } else if (result.state === "idle") {
+        await selection.check();
+        renderControls();
+      }
+    }
   } catch {
     if (!busy && revision === actionRevision) byId("state").textContent = "Capture worker unavailable. Reopen the popup to reconnect.";
   } finally {
@@ -369,7 +386,8 @@ void action(async () => {
   await clearSelection();
   await readGrants();
   if (worker?.state === "finalized") await viewCurrent();
+  if (worker?.state === "idle") await detectWebsite();
 })();
 setInterval(poll, 700);
 
-globalThis.addEventListener?.("pagehide", () => handoff?.close());
+globalThis.addEventListener?.("pagehide", () => selection.close());

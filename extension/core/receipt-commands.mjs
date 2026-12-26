@@ -21,7 +21,7 @@ export function createReceiptCommands(repository) {
     if (!current || current.session !== run) {
       const value = finalizeObservation(observation, run);
       current = value.kind === "serialized"
-        ? { session: run, bytes: value.bytes, json: decode(value.bytes) }
+        ? { session: run, bytes: value.bytes, json: decode(value.bytes), controlled: observation.mode === "controlled" }
         : { session: run, code: value.code };
     }
     return current.code ? reject(current.code) : { kind: "receipt-ready", comparisonEligible: false };
@@ -48,7 +48,7 @@ export function createReceiptCommands(repository) {
             message.operation !== current.ticket) return reject("STALE_COMMAND");
         const selected = current;
         selected.ticket = undefined;
-        const prepared = repository.prepareSave(selected.bytes, false);
+        const prepared = repository.prepareSave(selected.bytes, false, selected.controlled === true);
         return prepared.kind === "prepared" ? repository.save(prepared.command).then((result) => {
           if (result.kind === "saved" || result.kind === "duplicate") selected.saved = true;
           return result;

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrivacyReceipt controlled comparison</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="controlled-page">
+<header><h1>Controlled comparison</h1><p>Fixed synthetic fixture · manual consent choices</p></header>
+<main>
+  <section>
+    <h2>Prepare a run</h2>
+    <p>Use a fresh unsigned-in normal Chrome profile. Match device, locale, cookie and cache settings,
+      enabled extensions, network and starting page across both profiles. Run a second pair in reverse order.</p>
+    <p>The local fixture must be running. Exact scope is http://fixture.test, http://neutral.test and
+      http://tracker.test. The optional scripting grant permits the packaged bridge on these hosts.</p>
+    <button id="grant">Grant fixture permissions</button>
+    <button id="remove">Remove fixture permissions</button>
+    <p>Confirm each condition only when you have checked it for this run and its paired profile.</p>
+    <label class="check"><input type="checkbox" data-confirm="freshNormalUnusedSignedOut"> Fresh, unused, signed-out normal profile</label>
+    <label class="check"><input type="checkbox" data-confirm="sameDeviceLocale"> Same device and locale</label>
+    <label class="check"><input type="checkbox" data-confirm="sameCookieCacheSettings"> Same cookie and cache settings</label>
+    <label class="check"><input type="checkbox" data-confirm="sameEnabledExtensions"> Same enabled extensions</label>
+    <label class="check"><input type="checkbox" data-confirm="sameNetwork"> Same network conditions</label>
+    <label class="check"><input type="checkbox" data-confirm="sameStartingPage"> Same starting page</label>
+    <label class="check"><input type="checkbox" id="interaction"> Default interaction only</label>
+    <div class="actions">
+      <button id="start">Start controlled run</button>
+      <button id="stop">Stop and finalize</button>
+      <button id="cancel">Cancel run</button>
+      <button id="discard">Discard run and close owned tab</button>
+    </div>
+    <p id="state" role="status">Connecting to worker.</p>
+    <p>After the readiness cue, wait 10 seconds and manually choose Accept or Reject on the fixture.
+      Return here and stop after the full 10-second post-choice window. Keep the fixture tab open.</p>
+  </section>
+  <section>
+    <h2>Receipt</h2>
+    <div id="receipt"></div>
+    <p>Exports contain the declared hosts and observed domains. Review before sharing.</p>
+    <div class="actions">
+      <button id="save">Save locally</button>
+      <button id="export">Export JSON</button>
+    </div>
+  </section>
+  <section>
+    <h2>Compare receipts</h2>
+    <p>Select the two receipts from the matched profiles. The current run can fill one slot.
+      Imported conditions are reported claims.</p>
+    <label>First receipt <input id="file-0" type="file" accept=".json,application/json"></label>
+    <button id="current-0">Use current run in first slot</button>
+    <p id="slot-0">No receipt selected.</p>
+    <div id="individual-0"></div>
+    <label>Second receipt <input id="file-1" type="file" accept=".json,application/json"></label>
+    <button id="current-1">Use current run in second slot</button>
+    <p id="slot-1">No receipt selected.</p>
+    <div id="individual-1"></div>
+    <label class="check"><input id="pair-confirm" type="checkbox"> I confirm both observations followed the reviewed independent-profile fixture protocol.</label>
+    <button id="compare">Compare selected receipts</button>
+    <div id="comparison" aria-live="polite"></div>
+  </section>
+  <p id="feedback" role="status" aria-live="polite"></p>
+</main>
+<script type="module" src="controlled.mjs"></script>
+</body></html>

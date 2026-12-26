@@ -16,8 +16,10 @@ const liveStates = new Set([
 ]);
 const validStamp = (stamp) => Number.isFinite(stamp) && stamp >= 0;
 const tabId = (id) => Number.isSafeInteger(id) && id >= 0;
-const documentId = (id) => typeof id === "string" &&
-  /^[a-f\d]{8}(?:-[a-f\d]{4}){3}-[a-f\d]{12}$/i.test(id);
+// Chrome exposes extension document IDs as opaque 128-bit hexadecimal tokens.
+export const isDocumentId = (id) => typeof id === "string" &&
+  /^[a-f\d]{32}$/i.test(id) && !/^0{32}$/u.test(id);
+const documentId = isDocumentId;
 const requestId = (id) => typeof id === "string" && /^\d{1,20}$/.test(id);
 const originOf = ({ scheme, host }) => scheme + "://" + host;
 const resourceUrl = (resource) => originOf(resource) + resource.route;
@@ -72,7 +74,7 @@ function opaqueHandle() {
  * Handles and returned navigation effects are worker-local capabilities, never extension messages.
  * Permission and frame samples carry exact observed facts from the guarded adapter, not UI assertions.
  */
-export function createCaptureCore() {
+export function createCaptureCore({ selectedTab = false } = {}) {
   let state = "idle";
   let bootScope = null;
   let renewalRequired = false;
@@ -110,7 +112,8 @@ export function createCaptureCore() {
     }
     const handle = opaqueHandle();
     run = {
-      handle, origins, origin, mode: event.mode, tab: null, inert: null, opening: null,
+      handle, origins, origin, mode: event.mode, selected: selectedTab && event.mode === "standalone",
+      tab: null, inert: null, opening: null,
       root: null, descendants: new Map(), admitted: new Map(), attempts: [],
       slots: new Set(), phase: event.mode === "controlled" ? "baseline" : "observation",
     };
@@ -121,7 +124,7 @@ export function createCaptureCore() {
   function notice(change) {
     if (change === "unrelated") return status();
     // Unknown changes cannot exclude an addition. A snapshot in this epoch cannot clear this latch.
-    if (change !== "removed") renewalRequired = true;
+    if (!selectedTab && change !== "removed") renewalRequired = true;
     if (state === "permission-preparation" || state === "ready" || liveStates.has(state)) {
       return fail("permission-changed");
     }
@@ -160,7 +163,7 @@ export function createCaptureCore() {
       case "verify-permissions": {
         if (state !== "permission-preparation") break;
         if (!exactScope(run.origins, readScope(event.hosts))) return fail("permission-unavailable");
-        if ([...run.origins].some((origin) => !bootScope.has(origin))) {
+        if (!run.selected && [...run.origins].some((origin) => !bootScope.has(origin))) {
           run = null;
           renewalRequired = true;
           state = "renewal-required";
@@ -170,7 +173,15 @@ export function createCaptureCore() {
         break;
       }
       case "start":
-        if (state === "ready") state = "accepted-start";
+        if (state === "ready" && !run.selected) state = "accepted-start";
+        break;
+      case "selected-start":
+        if (state !== "ready" || !run.selected) break;
+        if (!tabId(event.tab) || !documentId(event.document) || event.lifecycle !== "active" ||
+            event.origin !== run.origin) return fail("root-unqualified");
+        run.tab = event.tab;
+        run.root = event.document;
+        state = "active";
         break;
       case "tab-created":
         if (state !== "accepted-start") break;
@@ -195,7 +206,8 @@ export function createCaptureCore() {
           : run.origin;
         run.opening = { url, began: false, initial: null, commit: null, verified: false };
         state = "navigation-authorized";
-        // Standalone navigation belongs to the popup. The worker receives no target effect.
+        // This legacy contract remains for offline comparisons. Selected-tab
+        // standalone runs enter through selected-start and cannot navigate.
         return Object.freeze(run.mode === "controlled"
           ? { state, tab: run.tab, navigateTo: url } : { state, tab: run.tab });
       }
