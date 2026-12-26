@@ -1,5 +1,9 @@
 # PrivacyReceipt
 
+**26 December 2026.** [Stage 05 Review](docs/05-review/113-git-reconciliation.md) remains open. Build and Test are closed at 10/10. Publication is pending. The planning status and verification statements below are historical.
+
+## Historical planning context
+
 PrivacyReceipt explores how a Chrome extension could summarize observable request attempts in local receipts and support controlled consent comparisons. The [owner-approved MVP](docs/01-understand/mvp-requirements.md) defines the scope and acceptance checks. Demand and runtime behavior remain unverified.
 
 ## Development status

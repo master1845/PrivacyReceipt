@@ -1,0 +1,234 @@
+{
+  "inputs": [
+    "LICENSE",
+    "docs/02-plan/receipt-schema.md",
+    "evidence/session-100-review/artifacts/A-accept.json",
+    "evidence/session-100-review/artifacts/B-reject.json",
+    "evidence/session-104-b-review/p01-calibration/privacy-observer.js",
+    "tests/fixtures/controlled-v2/accept.json",
+    "tests/fixtures/controlled-v2/reject.json",
+    "tests/unit/capture-core.test.mjs",
+    "tests/unit/consent-fixture.test.mjs",
+    "tests/unit/controlled-bridge.test.mjs",
+    "tests/unit/controlled-controller.test.mjs",
+    "tests/unit/controlled-navigation.test.mjs",
+    "tests/unit/controlled-session.test.mjs",
+    "tests/unit/controlled-v2.test.mjs",
+    "tests/unit/controller-current.test.mjs",
+    "tests/unit/domain-policy.test.mjs",
+    "tests/unit/fixture-service.test.mjs",
+    "tests/unit/popup-layout.test.mjs",
+    "tests/unit/qualification-corpus.test.mjs",
+    "tests/unit/qualification-fixture.test.mjs",
+    "tests/unit/receipt-aggregation.test.mjs",
+    "tests/unit/receipt-builder.test.mjs",
+    "tests/unit/receipt-conditions.test.mjs",
+    "tests/unit/receipt-parser.test.mjs",
+    "tests/unit/receipt-repository.test.mjs",
+    "tests/unit/receipt-runtime.test.mjs",
+    "tests/unit/receipt-v2-popup.test.mjs",
+    "tests/unit/receipt-wire.test.mjs",
+    "tests/unit/review-presentation.test.mjs",
+    "tests/unit/selected-browser.mjs",
+    "tests/unit/selected-listeners.test.mjs",
+    "tests/unit/selected-native-shape.test.mjs",
+    "tests/unit/selected-tab.test.mjs",
+    "tests/unit/session-102-controls.test.mjs",
+    "tests/unit/session-102-redirect.test.mjs",
+    "tests/unit/synthetic-comparison.test.mjs",
+    "tools/comparison/build-review-page.mjs",
+    "tools/comparison/reported-fixture-comparison.mjs",
+    "tools/comparison/review-page.mjs",
+    "tools/comparison/review-selection.mjs",
+    "tools/comparison/review-template.html",
+    "tools/comparison/review.css",
+    "tools/comparison/synthetic-comparison.mjs",
+    "tools/fixture/README.md",
+    "tools/fixture/consent-fixture.mjs",
+    "tools/fixture/controlled-page.mjs",
+    "tools/fixture/fixture-responses.mjs",
+    "tools/fixture/fixture-service.mjs",
+    "tools/fixture/run-controlled.mjs",
+    "tools/qualification/build-candidates.mjs",
+    "tools/qualification/fixture-model.mjs",
+    "tools/qualification/fixture-page.mjs",
+    "tools/qualification/fixture-service.mjs",
+    "tools/qualification/functional-evidence.mjs",
+    "tools/qualification/make-negative-corpus.mjs",
+    "tools/qualification/negative-corpus.mjs",
+    "tools/qualification/p01-test-loader.mjs",
+    "tools/qualification/prepare-privacy-ui-104c.mjs",
+    "tools/qualification/prepare-ui-fix-104c.mjs",
+    "tools/qualification/prepare-worker-ui-104c.mjs",
+    "tools/qualification/privacy-observer.js",
+    "tools/qualification/qualification-tools.test.mjs",
+    "tools/qualification/run.mjs",
+    "tools/qualification/storage-probe.mjs",
+    "tools/qualification/validate-evidence.mjs",
+    "tools/qualification/verify-candidates.mjs",
+    "tools/qualification/worker-evidence.mjs",
+    "tools/qualification/worker-test-loader.mjs"
+  ],
+  "source": "production-snapshot",
+  "checks": [
+    {
+      "command": [
+        "node",
+        "--test",
+        "tests/unit/controller-current.test.mjs"
+      ],
+      "exit": 0,
+      "summary": [
+        "# tests 17",
+        "# suites 0",
+        "# pass 17",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0",
+        "# duration_ms 300.8307"
+      ]
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "tests/unit/controlled-controller.test.mjs",
+        "tests/unit/receipt-v2-popup.test.mjs",
+        "tests/unit/review-presentation.test.mjs",
+        "tests/unit/synthetic-comparison.test.mjs"
+      ],
+      "exit": 0,
+      "summary": [
+        "# tests 46",
+        "# suites 0",
+        "# pass 46",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0",
+        "# duration_ms 1283.253"
+      ]
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "tests/unit/qualification-fixture.test.mjs"
+      ],
+      "exit": 0,
+      "summary": [
+        "# tests 10",
+        "# suites 0",
+        "# pass 10",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0",
+        "# duration_ms 391.9428"
+      ]
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "tools/qualification/qualification-tools.test.mjs"
+      ],
+      "exit": 0,
+      "summary": [
+        "# tests 84",
+        "# suites 0",
+        "# pass 84",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0",
+        "# duration_ms 486.3279"
+      ]
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "tests/unit/capture-core.test.mjs",
+        "tests/unit/consent-fixture.test.mjs",
+        "tests/unit/controlled-bridge.test.mjs",
+        "tests/unit/controlled-controller.test.mjs",
+        "tests/unit/controlled-navigation.test.mjs",
+        "tests/unit/controlled-session.test.mjs",
+        "tests/unit/controlled-v2.test.mjs",
+        "tests/unit/domain-policy.test.mjs",
+        "tests/unit/qualification-corpus.test.mjs",
+        "tests/unit/qualification-fixture.test.mjs",
+        "tests/unit/receipt-aggregation.test.mjs",
+        "tests/unit/receipt-builder.test.mjs",
+        "tests/unit/receipt-conditions.test.mjs",
+        "tests/unit/receipt-parser.test.mjs",
+        "tests/unit/receipt-repository.test.mjs",
+        "tests/unit/receipt-runtime.test.mjs",
+        "tests/unit/receipt-v2-popup.test.mjs",
+        "tests/unit/receipt-wire.test.mjs",
+        "tests/unit/review-presentation.test.mjs",
+        "tests/unit/selected-listeners.test.mjs",
+        "tests/unit/selected-native-shape.test.mjs",
+        "tests/unit/selected-tab.test.mjs",
+        "tests/unit/session-102-controls.test.mjs",
+        "tests/unit/session-102-redirect.test.mjs",
+        "tests/unit/synthetic-comparison.test.mjs"
+      ],
+      "exit": 0,
+      "summary": [
+        "# tests 439",
+        "# suites 0",
+        "# pass 439",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0",
+        "# duration_ms 2455.8148"
+      ]
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "tests/unit/receipt-parser.test.mjs",
+        "tests/unit/receipt-wire.test.mjs",
+        "tests/unit/receipt-runtime.test.mjs",
+        "tests/unit/receipt-repository.test.mjs",
+        "tests/unit/qualification-corpus.test.mjs",
+        "tests/unit/selected-tab.test.mjs",
+        "tests/unit/selected-listeners.test.mjs"
+      ],
+      "exit": 0,
+      "summary": [
+        "# tests 160",
+        "# suites 0",
+        "# pass 160",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0",
+        "# duration_ms 594.7994"
+      ]
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "tests/unit/popup-layout.test.mjs"
+      ],
+      "exit": 0,
+      "summary": [
+        "# tests 2",
+        "# suites 0",
+        "# pass 2",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0",
+        "# duration_ms 98.6737"
+      ]
+    }
+  ]
+}

@@ -691,3 +691,34 @@ The participant supplied these approvals after the Session 109 closeout assessme
 - D109-06 — Authorize recording these decisions in authoritative project records. Git publication and release require separate approvals.
 
 Owner acceptance covers all ten frozen criteria on UI-FIX-01. D108-X02 observation limits stand. No fallback, new native campaign or Stage 06 authorization.
+
+## 26 December 2026 — Session 111 owner approvals
+
+- D110-01 — Accept Session 110 independent review, archive authentication findings, controller reproduction and stated verification limits.
+- D110-02 — Authorize bounded 110-F01 remediation for receipt identity, stale asynchronous replies and current actions within the approved architecture.
+- D110-03 — Authorize correction of confirmed misleading 110-F02 guidance.
+- D110-04 — Prepare explicit Git line-ending rules. Authenticate exact bytes in a fresh checkout before publication. No commits authorized.
+- D110-05 — Approve proposed meaningful commit scopes and selective evidence exclusions. Keep originals local, omit unnecessary generated or sensitive artifacts by default and hold all 11 historical feasibility paths.
+- D110-06 — Authorize Session 111 bounded production corrections, focused regression, renewed authentication and independent-review preparation only. No publication, release or stage change.
+
+## 26 December 2026 — Session 112 owner direction
+
+- D111-01 — Owner accepts Session 111 independent ChatGPT review, candidate and archive authentication, reported independent regression execution and stated verification limits. No independent logs reconstructed.
+- D111-02 — Accept 110-F01 offline remediation pending native interaction. A worker-authorized receipt snapshot may be used after subsequent peer discard. No retroactive revocation. Observing a newer identity invalidates pending use. Previously admitted Save may finish for its original run.
+- D111-03 — Close 110-F02 and accept corrected qualification and comparison wording.
+- D111-04 — Designate the corrected production and application package identities recorded in Session 111 for Review subject to native smoke and publication verification.
+- D111-05 — Approve proposed root .gitattributes. Require actual fresh-checkout byte authentication after local Git persistence and before publication.
+- D111-06 — Authorize only the bounded participant-managed two-controller synthetic smoke and readiness work. No full campaign, production edits, staging, commits or publication.
+
+## Session 112 continuation — 26 December 2026
+
+The owner authorizes one participant-managed reuse of the exact existing 108-C temporary hosts setup and paired guarded restoration for Session 112 only. No new mappings or settings. Proceed one checkpoint at a time under D111-06. This approval does not establish execution.
+
+## 26 December 2026 — Session 113 owner direction
+
+- D112-01 — Accept independent Session 112 artifact review including completed v2 SHA-256 e187b59dee201cd53acaffa358860792e85148be576e48a6d9197d8551789642, CRC, 19/19 payload authentication and stated limitations.
+- D112-02 — Accept participant-reported focused native two-controller smoke and guarded cleanup plus Codex-reported post-smoke candidate authentication and 17/17 controller regression. No screenshots or raw receipt identifiers retained. Same-profile smoke intentionally could not establish controlled comparison. Unexecuted pair confirmation and comparison leave earlier comparison acceptance intact.
+- D112-03 — Close 110-F01. Accept corrected behavior, worker-snapshot authorization and bounded concurrency under D111-02. No more native controller testing absent specific regression evidence. 110-F02 remains closed.
+- D112-04 — Accept Session 111 corrected production inventory 8c671bdb85db250157f24325ef3468a9475ef792e1644d74681e46fbb200f646 and application ZIP d3a86babe1b3618bc29d2598afdec20a2ea50505b7bd8f9a1016f525d395273d as designated candidate. Native smoke satisfied. Actual committed fresh-checkout and publication verification mandatory.
+- D112-05 — Authorize bounded 112-F01 recovery, historical progress authentication and exact publication inventory regeneration. Preserve originals and expected hashes.
+- D112-06 — Authorize Session 113 administrative persistence, historical byte recovery, inventory regeneration and preparation of local Git persistence only. No production changes, browser tests, staging, commits, pushes, merges, releases or stage transition.

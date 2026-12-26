@@ -1,0 +1,1025 @@
+{
+  "version": "0.1.0",
+  "historical": {
+    "files": [
+      {
+        "path": "capture-worker.mjs",
+        "sha256": "6a99570fdd9701c901468dad0bcbb8a2a9b5402f819dc94e9e2ef621dba9b654"
+      },
+      {
+        "path": "controlled.html",
+        "sha256": "7ea24dd355e487d43826050a52d2f2222c3caf852dc58dac703d459492df040c"
+      },
+      {
+        "path": "controlled.mjs",
+        "sha256": "a89be411a8ce42668c540c06e2f1e414ffcbccf40ec851d544134bfc3ffb7f5c"
+      },
+      {
+        "path": "core/bounded-receipt-json.mjs",
+        "sha256": "071ca5bd7e924fa2b57d7f9a7d62aef75153aa4114367b5040bc8ddd04cf593c"
+      },
+      {
+        "path": "core/capture-core.mjs",
+        "sha256": "50e9617dc795c29850e85155d44a2f4f2e5feae92377caba7c485d72b621ab73"
+      },
+      {
+        "path": "core/chrome-capture-adapter.mjs",
+        "sha256": "4dac4b9c402ba5df4bc42a3b44ff74a70754fff740d3ef7ff4bce6ee34fd758f"
+      },
+      {
+        "path": "core/comparison-summary.mjs",
+        "sha256": "6eb12d0fa6882c081b25b1be24c1af36bddb111048fea80d98b5d7182251f872"
+      },
+      {
+        "path": "core/comparison-view.mjs",
+        "sha256": "4a20300092113b5510d67f0388215672b838c0ba255a3bc544170f29e0aba917"
+      },
+      {
+        "path": "core/controlled-bridge.js",
+        "sha256": "e7798d7d7cc203a81bca4ff440db6cfc0dc34386143e7f979684b95def47de07"
+      },
+      {
+        "path": "core/controlled-controller.mjs",
+        "sha256": "9aa8bbf3dc0b37a1e5ea1de224a9b4e1547c9f3efb4d8e9e21ff868aededcbe5"
+      },
+      {
+        "path": "core/controlled-session.mjs",
+        "sha256": "1cb16ee042aaab07acf90c569fe875820890750b41bd7d5d8b26e250c143d9e0"
+      },
+      {
+        "path": "core/domain-policy.mjs",
+        "sha256": "b1b58475562f1dc0f5e7a431cc0ec764e3b9db73a71c4cb04e85e30443ad7c69"
+      },
+      {
+        "path": "core/finalize-observation.mjs",
+        "sha256": "f316a1791893efcb7a2678ea806ad61c8b563068bcec8a7f248755f854498699"
+      },
+      {
+        "path": "core/fixture-resources.mjs",
+        "sha256": "130b5e067fa3c8b717620f3d48cd69fe32aa27ad1479dd10be1b2b0cc749c565"
+      },
+      {
+        "path": "core/handoff-diagnostics.mjs",
+        "sha256": "87be4875e914ce0d18ccc714d6a402a64f3cf9ccf5d36a513605adf670145af9"
+      },
+      {
+        "path": "core/popup-receipt.mjs",
+        "sha256": "f282f8e6cf951ea9b863e2a787b8dc0d8ed9497a19c2596a0b98dbb48fe5354a"
+      },
+      {
+        "path": "core/psl-domain-policy.mjs",
+        "sha256": "bc13cae30b839318f6855c0c9ce30f05e02f5511d160698add14223b934ef75f"
+      },
+      {
+        "path": "core/receipt-aggregation.mjs",
+        "sha256": "3c296a964e9ba223dfecfd8184c2cfdc5b4bcaaeacb11d38ddebe1c3a13d9ebe"
+      },
+      {
+        "path": "core/receipt-builder.mjs",
+        "sha256": "0029373cf03b080f8aeab21df44f0ddd4a12bdd165945fa11ba63d73e9b8ecf8"
+      },
+      {
+        "path": "core/receipt-commands.mjs",
+        "sha256": "cdc4063ba4822c32752e6a64815063e236da78ebca7e78256a950af65d93bb2d"
+      },
+      {
+        "path": "core/receipt-conditions.mjs",
+        "sha256": "1015d19ebf148bc39f5f5cb6873f54d8187c10da63e344822b3c3b7a90a1d96e"
+      },
+      {
+        "path": "core/receipt-domain-validator.mjs",
+        "sha256": "425e71d7022f3fdd31c903ca814caeda9736fb82ab431b0630c9d5c3fe0fb83c"
+      },
+      {
+        "path": "core/receipt-indexeddb.mjs",
+        "sha256": "e1c5dc6243e3a1dc80e2fbbad575bc1af0061833acd8bf4079723b26e52c9f48"
+      },
+      {
+        "path": "core/receipt-parser.mjs",
+        "sha256": "dc657c1909a6882770b415155402091d246285881008a521896c19b8461f6df1"
+      },
+      {
+        "path": "core/receipt-repository.mjs",
+        "sha256": "a0607c709e30412afa996fc11d03288976af0212cf055b4f185d3a9dbaaa24df"
+      },
+      {
+        "path": "core/receipt-wire.mjs",
+        "sha256": "b616c97c45be9a6c4ad532ddad4341ff67d5751d1b70cf2651c5d799368bd650"
+      },
+      {
+        "path": "core/selected-popup.mjs",
+        "sha256": "ddc69a50d665ceb05fd40eeb0ce408382071ff600be0a600d350b39ae70b4305"
+      },
+      {
+        "path": "core/vendor/.gitattributes",
+        "sha256": "37674c5208a655770cb681061d9bb472c986d8a01ff8045d2f4212ac73991137"
+      },
+      {
+        "path": "core/vendor/LICENSE.psl",
+        "sha256": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172"
+      },
+      {
+        "path": "core/vendor/LICENSE.tldts",
+        "sha256": "c64182d48160db948b6aa97a984f1a32974ce4d2053900361264cd33853796cb"
+      },
+      {
+        "path": "core/vendor/NOTICE.md",
+        "sha256": "55b24589d4a429e649a6b3c1bc6a6e5821ef3098ebf47da933022bb725dbf159"
+      },
+      {
+        "path": "core/vendor/tldts-7.6.9.mjs",
+        "sha256": "ee647f675c09111686987c0b318c95c1ae2978ec5dafce7a0b026f95672f28e3"
+      },
+      {
+        "path": "manifest.json",
+        "sha256": "d1b62f44c674cfabd1f2ad8f92d9468947242a38ced83fbc48f0efccf7907e90"
+      },
+      {
+        "path": "popup.css",
+        "sha256": "cf37b32427ad9f040c89027ded7b9ce3a3c1e45bfd5a29c19aea6985a921f831"
+      },
+      {
+        "path": "popup.html",
+        "sha256": "b28fbe8c59041f15c5f87cab4d535a1135d91ee72c072b7d947141a807a1d291"
+      },
+      {
+        "path": "popup.mjs",
+        "sha256": "d5e33c374ea863697d021f8866a27ce7eb27d47f49e7c4584e32c6b97cadf840"
+      }
+    ],
+    "digest": "10c5a51dfa307dd6ad3d693bada815e379146284c56de5d00571dfb98c9023c5",
+    "endings": {
+      "capture-worker.mjs": "LF",
+      "controlled.html": "LF",
+      "controlled.mjs": "CRLF",
+      "manifest.json": "LF",
+      "popup.css": "CRLF",
+      "popup.html": "CRLF",
+      "popup.mjs": "LF",
+      "core/bounded-receipt-json.mjs": "LF",
+      "core/capture-core.mjs": "LF",
+      "core/chrome-capture-adapter.mjs": "CRLF",
+      "core/comparison-summary.mjs": "CRLF",
+      "core/comparison-view.mjs": "CRLF",
+      "core/controlled-bridge.js": "CRLF",
+      "core/controlled-controller.mjs": "CRLF",
+      "core/controlled-session.mjs": "CRLF",
+      "core/domain-policy.mjs": "LF",
+      "core/finalize-observation.mjs": "CRLF",
+      "core/fixture-resources.mjs": "LF",
+      "core/handoff-diagnostics.mjs": "LF",
+      "core/popup-receipt.mjs": "CRLF",
+      "core/psl-domain-policy.mjs": "LF",
+      "core/receipt-aggregation.mjs": "LF",
+      "core/receipt-builder.mjs": "LF",
+      "core/receipt-commands.mjs": "CRLF",
+      "core/receipt-conditions.mjs": "LF",
+      "core/receipt-domain-validator.mjs": "LF",
+      "core/receipt-indexeddb.mjs": "LF",
+      "core/receipt-parser.mjs": "LF",
+      "core/receipt-repository.mjs": "CRLF",
+      "core/receipt-wire.mjs": "LF",
+      "core/selected-popup.mjs": "LF",
+      "core/vendor/.gitattributes": "LF",
+      "core/vendor/LICENSE.psl": "LF",
+      "core/vendor/LICENSE.tldts": "LF",
+      "core/vendor/NOTICE.md": "LF",
+      "core/vendor/tldts-7.6.9.mjs": "LF"
+    }
+  },
+  "candidate": {
+    "files": [
+      {
+        "path": "capture-worker.mjs",
+        "sha256": "6a99570fdd9701c901468dad0bcbb8a2a9b5402f819dc94e9e2ef621dba9b654"
+      },
+      {
+        "path": "controlled.html",
+        "sha256": "7ea24dd355e487d43826050a52d2f2222c3caf852dc58dac703d459492df040c"
+      },
+      {
+        "path": "controlled.mjs",
+        "sha256": "0062e45ed26002d0f56fe47dcb075e6dccb1f0e08cd24c2e8f00911b1f8c0536"
+      },
+      {
+        "path": "core/bounded-receipt-json.mjs",
+        "sha256": "071ca5bd7e924fa2b57d7f9a7d62aef75153aa4114367b5040bc8ddd04cf593c"
+      },
+      {
+        "path": "core/capture-core.mjs",
+        "sha256": "50e9617dc795c29850e85155d44a2f4f2e5feae92377caba7c485d72b621ab73"
+      },
+      {
+        "path": "core/chrome-capture-adapter.mjs",
+        "sha256": "4dac4b9c402ba5df4bc42a3b44ff74a70754fff740d3ef7ff4bce6ee34fd758f"
+      },
+      {
+        "path": "core/comparison-summary.mjs",
+        "sha256": "6eb12d0fa6882c081b25b1be24c1af36bddb111048fea80d98b5d7182251f872"
+      },
+      {
+        "path": "core/comparison-view.mjs",
+        "sha256": "4a20300092113b5510d67f0388215672b838c0ba255a3bc544170f29e0aba917"
+      },
+      {
+        "path": "core/controlled-bridge.js",
+        "sha256": "e7798d7d7cc203a81bca4ff440db6cfc0dc34386143e7f979684b95def47de07"
+      },
+      {
+        "path": "core/controlled-controller.mjs",
+        "sha256": "9aa8bbf3dc0b37a1e5ea1de224a9b4e1547c9f3efb4d8e9e21ff868aededcbe5"
+      },
+      {
+        "path": "core/controlled-session.mjs",
+        "sha256": "1cb16ee042aaab07acf90c569fe875820890750b41bd7d5d8b26e250c143d9e0"
+      },
+      {
+        "path": "core/domain-policy.mjs",
+        "sha256": "b1b58475562f1dc0f5e7a431cc0ec764e3b9db73a71c4cb04e85e30443ad7c69"
+      },
+      {
+        "path": "core/finalize-observation.mjs",
+        "sha256": "f316a1791893efcb7a2678ea806ad61c8b563068bcec8a7f248755f854498699"
+      },
+      {
+        "path": "core/fixture-resources.mjs",
+        "sha256": "130b5e067fa3c8b717620f3d48cd69fe32aa27ad1479dd10be1b2b0cc749c565"
+      },
+      {
+        "path": "core/handoff-diagnostics.mjs",
+        "sha256": "87be4875e914ce0d18ccc714d6a402a64f3cf9ccf5d36a513605adf670145af9"
+      },
+      {
+        "path": "core/popup-receipt.mjs",
+        "sha256": "e5a5f7d0223f52f7f1e34a730debb9008d490488b8e741bcccd55f35e76acf9e"
+      },
+      {
+        "path": "core/psl-domain-policy.mjs",
+        "sha256": "bc13cae30b839318f6855c0c9ce30f05e02f5511d160698add14223b934ef75f"
+      },
+      {
+        "path": "core/receipt-aggregation.mjs",
+        "sha256": "3c296a964e9ba223dfecfd8184c2cfdc5b4bcaaeacb11d38ddebe1c3a13d9ebe"
+      },
+      {
+        "path": "core/receipt-builder.mjs",
+        "sha256": "0029373cf03b080f8aeab21df44f0ddd4a12bdd165945fa11ba63d73e9b8ecf8"
+      },
+      {
+        "path": "core/receipt-commands.mjs",
+        "sha256": "cdc4063ba4822c32752e6a64815063e236da78ebca7e78256a950af65d93bb2d"
+      },
+      {
+        "path": "core/receipt-conditions.mjs",
+        "sha256": "1015d19ebf148bc39f5f5cb6873f54d8187c10da63e344822b3c3b7a90a1d96e"
+      },
+      {
+        "path": "core/receipt-domain-validator.mjs",
+        "sha256": "425e71d7022f3fdd31c903ca814caeda9736fb82ab431b0630c9d5c3fe0fb83c"
+      },
+      {
+        "path": "core/receipt-indexeddb.mjs",
+        "sha256": "e1c5dc6243e3a1dc80e2fbbad575bc1af0061833acd8bf4079723b26e52c9f48"
+      },
+      {
+        "path": "core/receipt-parser.mjs",
+        "sha256": "dc657c1909a6882770b415155402091d246285881008a521896c19b8461f6df1"
+      },
+      {
+        "path": "core/receipt-repository.mjs",
+        "sha256": "a0607c709e30412afa996fc11d03288976af0212cf055b4f185d3a9dbaaa24df"
+      },
+      {
+        "path": "core/receipt-wire.mjs",
+        "sha256": "b616c97c45be9a6c4ad532ddad4341ff67d5751d1b70cf2651c5d799368bd650"
+      },
+      {
+        "path": "core/selected-popup.mjs",
+        "sha256": "ddc69a50d665ceb05fd40eeb0ce408382071ff600be0a600d350b39ae70b4305"
+      },
+      {
+        "path": "core/vendor/.gitattributes",
+        "sha256": "37674c5208a655770cb681061d9bb472c986d8a01ff8045d2f4212ac73991137"
+      },
+      {
+        "path": "core/vendor/LICENSE.psl",
+        "sha256": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172"
+      },
+      {
+        "path": "core/vendor/LICENSE.tldts",
+        "sha256": "c64182d48160db948b6aa97a984f1a32974ce4d2053900361264cd33853796cb"
+      },
+      {
+        "path": "core/vendor/NOTICE.md",
+        "sha256": "55b24589d4a429e649a6b3c1bc6a6e5821ef3098ebf47da933022bb725dbf159"
+      },
+      {
+        "path": "core/vendor/tldts-7.6.9.mjs",
+        "sha256": "ee647f675c09111686987c0b318c95c1ae2978ec5dafce7a0b026f95672f28e3"
+      },
+      {
+        "path": "manifest.json",
+        "sha256": "d1b62f44c674cfabd1f2ad8f92d9468947242a38ced83fbc48f0efccf7907e90"
+      },
+      {
+        "path": "popup.css",
+        "sha256": "cf37b32427ad9f040c89027ded7b9ce3a3c1e45bfd5a29c19aea6985a921f831"
+      },
+      {
+        "path": "popup.html",
+        "sha256": "90c142d07300db9cdd0270d6f9831298874c925b8d80c4199122cb8eb972f604"
+      },
+      {
+        "path": "popup.mjs",
+        "sha256": "d5e33c374ea863697d021f8866a27ce7eb27d47f49e7c4584e32c6b97cadf840"
+      }
+    ],
+    "digest": "8c671bdb85db250157f24325ef3468a9475ef792e1644d74681e46fbb200f646",
+    "endings": {
+      "capture-worker.mjs": "LF",
+      "controlled.html": "LF",
+      "controlled.mjs": "CRLF",
+      "manifest.json": "LF",
+      "popup.css": "CRLF",
+      "popup.html": "CRLF",
+      "popup.mjs": "LF",
+      "core/bounded-receipt-json.mjs": "LF",
+      "core/capture-core.mjs": "LF",
+      "core/chrome-capture-adapter.mjs": "CRLF",
+      "core/comparison-summary.mjs": "CRLF",
+      "core/comparison-view.mjs": "CRLF",
+      "core/controlled-bridge.js": "CRLF",
+      "core/controlled-controller.mjs": "CRLF",
+      "core/controlled-session.mjs": "CRLF",
+      "core/domain-policy.mjs": "LF",
+      "core/finalize-observation.mjs": "CRLF",
+      "core/fixture-resources.mjs": "LF",
+      "core/handoff-diagnostics.mjs": "LF",
+      "core/popup-receipt.mjs": "CRLF",
+      "core/psl-domain-policy.mjs": "LF",
+      "core/receipt-aggregation.mjs": "LF",
+      "core/receipt-builder.mjs": "LF",
+      "core/receipt-commands.mjs": "CRLF",
+      "core/receipt-conditions.mjs": "LF",
+      "core/receipt-domain-validator.mjs": "LF",
+      "core/receipt-indexeddb.mjs": "LF",
+      "core/receipt-parser.mjs": "LF",
+      "core/receipt-repository.mjs": "CRLF",
+      "core/receipt-wire.mjs": "LF",
+      "core/selected-popup.mjs": "LF",
+      "core/vendor/.gitattributes": "LF",
+      "core/vendor/LICENSE.psl": "LF",
+      "core/vendor/LICENSE.tldts": "LF",
+      "core/vendor/NOTICE.md": "LF",
+      "core/vendor/tldts-7.6.9.mjs": "LF"
+    }
+  },
+  "added": [],
+  "modified": [
+    "controlled.mjs",
+    "core/popup-receipt.mjs",
+    "popup.html"
+  ],
+  "deleted": [],
+  "application": {
+    "LICENSE": "cd0674f89935582a397ab6e0567dea3546b0ad1fb2032bc0769695585693ee57",
+    "capture-worker.mjs": "6a99570fdd9701c901468dad0bcbb8a2a9b5402f819dc94e9e2ef621dba9b654",
+    "controlled.html": "7ea24dd355e487d43826050a52d2f2222c3caf852dc58dac703d459492df040c",
+    "controlled.mjs": "0062e45ed26002d0f56fe47dcb075e6dccb1f0e08cd24c2e8f00911b1f8c0536",
+    "core/bounded-receipt-json.mjs": "071ca5bd7e924fa2b57d7f9a7d62aef75153aa4114367b5040bc8ddd04cf593c",
+    "core/capture-core.mjs": "50e9617dc795c29850e85155d44a2f4f2e5feae92377caba7c485d72b621ab73",
+    "core/chrome-capture-adapter.mjs": "4dac4b9c402ba5df4bc42a3b44ff74a70754fff740d3ef7ff4bce6ee34fd758f",
+    "core/comparison-summary.mjs": "6eb12d0fa6882c081b25b1be24c1af36bddb111048fea80d98b5d7182251f872",
+    "core/comparison-view.mjs": "4a20300092113b5510d67f0388215672b838c0ba255a3bc544170f29e0aba917",
+    "core/controlled-bridge.js": "e7798d7d7cc203a81bca4ff440db6cfc0dc34386143e7f979684b95def47de07",
+    "core/controlled-controller.mjs": "9aa8bbf3dc0b37a1e5ea1de224a9b4e1547c9f3efb4d8e9e21ff868aededcbe5",
+    "core/controlled-session.mjs": "1cb16ee042aaab07acf90c569fe875820890750b41bd7d5d8b26e250c143d9e0",
+    "core/domain-policy.mjs": "b1b58475562f1dc0f5e7a431cc0ec764e3b9db73a71c4cb04e85e30443ad7c69",
+    "core/finalize-observation.mjs": "f316a1791893efcb7a2678ea806ad61c8b563068bcec8a7f248755f854498699",
+    "core/fixture-resources.mjs": "130b5e067fa3c8b717620f3d48cd69fe32aa27ad1479dd10be1b2b0cc749c565",
+    "core/handoff-diagnostics.mjs": "87be4875e914ce0d18ccc714d6a402a64f3cf9ccf5d36a513605adf670145af9",
+    "core/popup-receipt.mjs": "e5a5f7d0223f52f7f1e34a730debb9008d490488b8e741bcccd55f35e76acf9e",
+    "core/psl-domain-policy.mjs": "bc13cae30b839318f6855c0c9ce30f05e02f5511d160698add14223b934ef75f",
+    "core/receipt-aggregation.mjs": "3c296a964e9ba223dfecfd8184c2cfdc5b4bcaaeacb11d38ddebe1c3a13d9ebe",
+    "core/receipt-builder.mjs": "0029373cf03b080f8aeab21df44f0ddd4a12bdd165945fa11ba63d73e9b8ecf8",
+    "core/receipt-commands.mjs": "cdc4063ba4822c32752e6a64815063e236da78ebca7e78256a950af65d93bb2d",
+    "core/receipt-conditions.mjs": "1015d19ebf148bc39f5f5cb6873f54d8187c10da63e344822b3c3b7a90a1d96e",
+    "core/receipt-domain-validator.mjs": "425e71d7022f3fdd31c903ca814caeda9736fb82ab431b0630c9d5c3fe0fb83c",
+    "core/receipt-indexeddb.mjs": "e1c5dc6243e3a1dc80e2fbbad575bc1af0061833acd8bf4079723b26e52c9f48",
+    "core/receipt-parser.mjs": "dc657c1909a6882770b415155402091d246285881008a521896c19b8461f6df1",
+    "core/receipt-repository.mjs": "a0607c709e30412afa996fc11d03288976af0212cf055b4f185d3a9dbaaa24df",
+    "core/receipt-wire.mjs": "b616c97c45be9a6c4ad532ddad4341ff67d5751d1b70cf2651c5d799368bd650",
+    "core/selected-popup.mjs": "ddc69a50d665ceb05fd40eeb0ce408382071ff600be0a600d350b39ae70b4305",
+    "core/vendor/LICENSE.psl": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172",
+    "core/vendor/LICENSE.tldts": "c64182d48160db948b6aa97a984f1a32974ce4d2053900361264cd33853796cb",
+    "core/vendor/NOTICE.md": "55b24589d4a429e649a6b3c1bc6a6e5821ef3098ebf47da933022bb725dbf159",
+    "core/vendor/tldts-7.6.9.mjs": "ee647f675c09111686987c0b318c95c1ae2978ec5dafce7a0b026f95672f28e3",
+    "manifest.json": "d1b62f44c674cfabd1f2ad8f92d9468947242a38ced83fbc48f0efccf7907e90",
+    "popup.css": "cf37b32427ad9f040c89027ded7b9ce3a3c1e45bfd5a29c19aea6985a921f831",
+    "popup.html": "90c142d07300db9cdd0270d6f9831298874c925b8d80c4199122cb8eb972f604",
+    "popup.mjs": "d5e33c374ea863697d021f8866a27ce7eb27d47f49e7c4584e32c6b97cadf840"
+  },
+  "excluded": [
+    "core/vendor/.gitattributes"
+  ],
+  "packages": [
+    {
+      "path": "packages/A/PrivacyReceipt-0.1.0-application.zip",
+      "sha256": "d3a86babe1b3618bc29d2598afdec20a2ea50505b7bd8f9a1016f525d395273d",
+      "crc": "pass",
+      "entries": 36,
+      "payload": "match",
+      "times": {
+        "LICENSE": [
+          2026,
+          12,
+          15,
+          8,
+          33,
+          26
+        ],
+        "capture-worker.mjs": [
+          2026,
+          12,
+          21,
+          11,
+          6,
+          14
+        ],
+        "controlled.html": [
+          2026,
+          12,
+          23,
+          14,
+          14,
+          36
+        ],
+        "controlled.mjs": [
+          2026,
+          12,
+          26,
+          18,
+          43,
+          0
+        ],
+        "core/bounded-receipt-json.mjs": [
+          2026,
+          12,
+          17,
+          19,
+          36,
+          58
+        ],
+        "core/capture-core.mjs": [
+          2026,
+          12,
+          23,
+          13,
+          28,
+          46
+        ],
+        "core/chrome-capture-adapter.mjs": [
+          2026,
+          12,
+          23,
+          14,
+          12,
+          20
+        ],
+        "core/comparison-summary.mjs": [
+          2026,
+          12,
+          23,
+          14,
+          13,
+          0
+        ],
+        "core/comparison-view.mjs": [
+          2026,
+          12,
+          23,
+          14,
+          27,
+          52
+        ],
+        "core/controlled-bridge.js": [
+          2026,
+          12,
+          23,
+          14,
+          26,
+          10
+        ],
+        "core/controlled-controller.mjs": [
+          2026,
+          12,
+          23,
+          20,
+          32,
+          20
+        ],
+        "core/controlled-session.mjs": [
+          2026,
+          12,
+          23,
+          14,
+          27,
+          2
+        ],
+        "core/domain-policy.mjs": [
+          2026,
+          12,
+          17,
+          20,
+          24,
+          26
+        ],
+        "core/finalize-observation.mjs": [
+          2026,
+          12,
+          23,
+          14,
+          12,
+          20
+        ],
+        "core/fixture-resources.mjs": [
+          2026,
+          12,
+          21,
+          11,
+          6,
+          14
+        ],
+        "core/handoff-diagnostics.mjs": [
+          2026,
+          12,
+          23,
+          11,
+          54,
+          32
+        ],
+        "core/popup-receipt.mjs": [
+          2026,
+          12,
+          26,
+          18,
+          40,
+          18
+        ],
+        "core/psl-domain-policy.mjs": [
+          2026,
+          12,
+          17,
+          20,
+          6,
+          20
+        ],
+        "core/receipt-aggregation.mjs": [
+          2026,
+          12,
+          18,
+          12,
+          22,
+          14
+        ],
+        "core/receipt-builder.mjs": [
+          2026,
+          12,
+          21,
+          11,
+          6,
+          14
+        ],
+        "core/receipt-commands.mjs": [
+          2026,
+          12,
+          23,
+          14,
+          12,
+          20
+        ],
+        "core/receipt-conditions.mjs": [
+          2026,
+          12,
+          21,
+          11,
+          6,
+          14
+        ],
+        "core/receipt-domain-validator.mjs": [
+          2026,
+          12,
+          21,
+          11,
+          6,
+          14
+        ],
+        "core/receipt-indexeddb.mjs": [
+          2026,
+          12,
+          21,
+          11,
+          6,
+          14
+        ],
+        "core/receipt-parser.mjs": [
+          2026,
+          12,
+          21,
+          11,
+          6,
+          14
+        ],
+        "core/receipt-repository.mjs": [
+          2026,
+          12,
+          23,
+          14,
+          12,
+          20
+        ],
+        "core/receipt-wire.mjs": [
+          2026,
+          12,
+          21,
+          11,
+          6,
+          14
+        ],
+        "core/selected-popup.mjs": [
+          2026,
+          12,
+          23,
+          13,
+          38,
+          20
+        ],
+        "core/vendor/LICENSE.psl": [
+          2026,
+          12,
+          17,
+          20,
+          3,
+          42
+        ],
+        "core/vendor/LICENSE.tldts": [
+          1985,
+          10,
+          26,
+          13,
+          45,
+          0
+        ],
+        "core/vendor/NOTICE.md": [
+          2026,
+          12,
+          17,
+          20,
+          6,
+          30
+        ],
+        "core/vendor/tldts-7.6.9.mjs": [
+          1985,
+          10,
+          26,
+          13,
+          45,
+          0
+        ],
+        "manifest.json": [
+          2026,
+          12,
+          23,
+          12,
+          11,
+          8
+        ],
+        "popup.css": [
+          2026,
+          12,
+          24,
+          11,
+          19,
+          20
+        ],
+        "popup.html": [
+          2026,
+          12,
+          26,
+          18,
+          40,
+          18
+        ],
+        "popup.mjs": [
+          2026,
+          12,
+          23,
+          13,
+          37,
+          48
+        ]
+      }
+    },
+    {
+      "path": "packages/B/PrivacyReceipt-0.1.0-application.zip",
+      "sha256": "d3a86babe1b3618bc29d2598afdec20a2ea50505b7bd8f9a1016f525d395273d",
+      "crc": "pass",
+      "entries": 36,
+      "payload": "match",
+      "times": {
+        "LICENSE": [
+          2026,
+          12,
+          15,
+          8,
+          33,
+          26
+        ],
+        "capture-worker.mjs": [
+          2026,
+          12,
+          21,
+          11,
+          6,
+          14
+        ],
+        "controlled.html": [
+          2026,
+          12,
+          23,
+          14,
+          14,
+          36
+        ],
+        "controlled.mjs": [
+          2026,
+          12,
+          26,
+          18,
+          43,
+          0
+        ],
+        "core/bounded-receipt-json.mjs": [
+          2026,
+          12,
+          17,
+          19,
+          36,
+          58
+        ],
+        "core/capture-core.mjs": [
+          2026,
+          12,
+          23,
+          13,
+          28,
+          46
+        ],
+        "core/chrome-capture-adapter.mjs": [
+          2026,
+          12,
+          23,
+          14,
+          12,
+          20
+        ],
+        "core/comparison-summary.mjs": [
+          2026,
+          12,
+          23,
+          14,
+          13,
+          0
+        ],
+        "core/comparison-view.mjs": [
+          2026,
+          12,
+          23,
+          14,
+          27,
+          52
+        ],
+        "core/controlled-bridge.js": [
+          2026,
+          12,
+          23,
+          14,
+          26,
+          10
+        ],
+        "core/controlled-controller.mjs": [
+          2026,
+          12,
+          23,
+          20,
+          32,
+          20
+        ],
+        "core/controlled-session.mjs": [
+          2026,
+          12,
+          23,
+          14,
+          27,
+          2
+        ],
+        "core/domain-policy.mjs": [
+          2026,
+          12,
+          17,
+          20,
+          24,
+          26
+        ],
+        "core/finalize-observation.mjs": [
+          2026,
+          12,
+          23,
+          14,
+          12,
+          20
+        ],
+        "core/fixture-resources.mjs": [
+          2026,
+          12,
+          21,
+          11,
+          6,
+          14
+        ],
+        "core/handoff-diagnostics.mjs": [
+          2026,
+          12,
+          23,
+          11,
+          54,
+          32
+        ],
+        "core/popup-receipt.mjs": [
+          2026,
+          12,
+          26,
+          18,
+          40,
+          18
+        ],
+        "core/psl-domain-policy.mjs": [
+          2026,
+          12,
+          17,
+          20,
+          6,
+          20
+        ],
+        "core/receipt-aggregation.mjs": [
+          2026,
+          12,
+          18,
+          12,
+          22,
+          14
+        ],
+        "core/receipt-builder.mjs": [
+          2026,
+          12,
+          21,
+          11,
+          6,
+          14
+        ],
+        "core/receipt-commands.mjs": [
+          2026,
+          12,
+          23,
+          14,
+          12,
+          20
+        ],
+        "core/receipt-conditions.mjs": [
+          2026,
+          12,
+          21,
+          11,
+          6,
+          14
+        ],
+        "core/receipt-domain-validator.mjs": [
+          2026,
+          12,
+          21,
+          11,
+          6,
+          14
+        ],
+        "core/receipt-indexeddb.mjs": [
+          2026,
+          12,
+          21,
+          11,
+          6,
+          14
+        ],
+        "core/receipt-parser.mjs": [
+          2026,
+          12,
+          21,
+          11,
+          6,
+          14
+        ],
+        "core/receipt-repository.mjs": [
+          2026,
+          12,
+          23,
+          14,
+          12,
+          20
+        ],
+        "core/receipt-wire.mjs": [
+          2026,
+          12,
+          21,
+          11,
+          6,
+          14
+        ],
+        "core/selected-popup.mjs": [
+          2026,
+          12,
+          23,
+          13,
+          38,
+          20
+        ],
+        "core/vendor/LICENSE.psl": [
+          2026,
+          12,
+          17,
+          20,
+          3,
+          42
+        ],
+        "core/vendor/LICENSE.tldts": [
+          1985,
+          10,
+          26,
+          13,
+          45,
+          0
+        ],
+        "core/vendor/NOTICE.md": [
+          2026,
+          12,
+          17,
+          20,
+          6,
+          30
+        ],
+        "core/vendor/tldts-7.6.9.mjs": [
+          1985,
+          10,
+          26,
+          13,
+          45,
+          0
+        ],
+        "manifest.json": [
+          2026,
+          12,
+          23,
+          12,
+          11,
+          8
+        ],
+        "popup.css": [
+          2026,
+          12,
+          24,
+          11,
+          19,
+          20
+        ],
+        "popup.html": [
+          2026,
+          12,
+          26,
+          18,
+          40,
+          18
+        ],
+        "popup.mjs": [
+          2026,
+          12,
+          23,
+          13,
+          37,
+          48
+        ]
+      }
+    }
+  ],
+  "byteEqual": true,
+  "python": "3.12.6",
+  "zlib": "1.3.1",
+  "regressionSHA256": "fda03bcd2b99f6b2cb568770f986fee1937ec0f9fd04eecb5f31c4d9355128b5"
+}

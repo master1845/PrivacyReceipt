@@ -140,3 +140,13 @@ Owner acceptance and evidence (local evidence only).
 D108-X01–X06 establish formal MVP acceptance at 10/10, accept the bounded layered-method observations and historical verifier and Git reconciliation, conclude the native privacy investigation, and authorize this offline check under a separate closure gate. Session 109 (local evidence only) records the authenticated Session 108 handoff, approved 36-file production identity, two matching application ZIPs, licensing and notice verification, and the unconditional Build and Test closure recommendation. The review ZIP and adjacent hash and verification records are available locally for independent review. Both stages remain open pending separate owner approval.
 
 The owner-reported independent ChatGPT inspection of the Session 108 reconciliation covers its archive SHA-256, CRC, 13 entries and inspection of the final AC10 matrix and closure recommendation. The Session 109 per-payload and loose-copy checks are attributable to Codex. Production validator execution and historical test results retain their original provenance.
+
+## Session 111 — 26 December 2026
+
+[Bounded controller review](sessions/111-controller-remediation.md) records D110-01 through D110-06, separate reproduction and renewed candidate checks pending independent review.
+
+[Session 112](sessions/112-native-smoke-readiness.md) records owner acceptance of independent Session 111 review, bounded F01 offline acceptance and F02 closure. Native evidence requires participant observations.
+
+## Session 113 — 26 December 2026
+
+[Git reconciliation and recovery](sessions/113-git-reconciliation.md) records D112 approvals and remaining gates.

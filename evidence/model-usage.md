@@ -90,3 +90,15 @@ Codex used a GPT-6-based runtime as identified by the environment. Exact served 
 ## Session 110 — 26 December 2026 · Review
 
 Exact model — Unrecorded — verify. Effective reasoning effort — Unrecorded — verify. The runtime identifies a GPT-6-based Codex environment. High was recommended for source, privacy and history review. [Execution record](sessions/110-final-review.md) covers manual repository-aware review, PowerShell, Python, Node, read-only Git and GitHub metadata. No dedicated review action or independent ChatGPT verdict claimed.
+
+## Session 111 - Stage 05 Review, 26 December 2026
+
+Exact model and effective reasoning effort each Unrecorded — verify. GPT-6-based Codex environment. High recommended for concurrency and provenance review. Local source analysis and edits, PowerShell, Node, Python and read-only project Git inspection, public branch-tip query and temporary Git filter simulation. [Execution and limits](sessions/111-controller-remediation.md). No browser or independent reviewer execution attributed to this session.
+
+## Session 112 — 26 December 2026
+
+Exact model and effective effort each Unrecorded — verify. Codex local file analysis, PowerShell, Python, Git inspection and review documentation. [Session record](sessions/112-native-smoke-readiness.md).
+
+## Session 113 — 26 December 2026
+
+Model and effective reasoning effort each Unrecorded — verify. Local PowerShell, Python, Git inspection and live remote tip query. [Record](sessions/113-git-reconciliation.md).

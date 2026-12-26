@@ -82,8 +82,18 @@ test("complete legacy popup has no partial warning", () => {
 test("supported v2 popup retains finalized presentation without partial labels", () => {
   const output = renderChecked(controlled());
   for (const text of ["Finalized observation", "Imported · conditions reported", "Admitted observations: 5",
-    "Coverage: fixture", "comparison unavailable"]) ok(output.includes(text), text);
+    "Coverage: fixture", "Requires pair validation."]) ok(output.includes(text), text);
   equal(/partial/i.test(output), false);
+});
+
+test("pair validation guidance retains explicit fixture rejection", () => {
+  const value = controlled();
+  value.phases.post.rows[1].count++;
+  value.phases.post.total++;
+  value.total++;
+  const output = renderChecked(value);
+  ok(output.includes("Requires pair validation."));
+  ok(output.includes("This receipt is ineligible for comparison."));
 });
 
 test("fresh healthy empty receipt uses exact standalone v2 fields and scope", () => {

@@ -1,0 +1,312 @@
+[
+  {
+    "target": "approved source + focused tests",
+    "command": [
+      "node",
+      "--test",
+      "tests/unit/controller-current.test.mjs"
+    ],
+    "exit": 1,
+    "counts": {
+      "tests": "17",
+      "pass": "2",
+      "fail": "15",
+      "cancelled": "0",
+      "skipped": "0",
+      "todo": "0"
+    },
+    "failures": [
+      "not ok 1 - peer discard then replacement in the same epoch",
+      "not ok 2 - late receipt cannot displace replacement in epoch one",
+      "not ok 3 - late receipt cannot displace replacement in epoch two",
+      "not ok 4 - peer discard during initial load, without a second poll",
+      "not ok 5 - local discard retires old status even after another run arrives",
+      "not ok 6 - save fails closed after unseen peer discard",
+      "not ok 7 - export fails closed after unseen peer discard",
+      "not ok 8 - current-0 fails closed after unseen peer discard",
+      "not ok 9 - current-1 fails closed after unseen peer discard",
+      "not ok 10 - delayed export snapshot loses to a newer poll",
+      "not ok 11 - late Save cannot mark replacement saved",
+      "not ok 13 - invalid worker response disables actions and a later poll recovers",
+      "not ok 14 - popup states prerequisites without pending qualification",
+      "not ok 15 - replacement between receipt ticket and Save rejects old operation",
+      "not ok 16 - wrong receipt run is rejected even when worker status is unchanged"
+    ]
+  },
+  {
+    "target": "working",
+    "command": [
+      "node",
+      "--test",
+      "tests/unit/controller-current.test.mjs"
+    ],
+    "exit": 0,
+    "counts": {
+      "tests": "17",
+      "pass": "17",
+      "fail": "0",
+      "cancelled": "0",
+      "skipped": "0",
+      "todo": "0"
+    },
+    "failures": []
+  },
+  {
+    "target": "working",
+    "command": [
+      "node",
+      "--test",
+      "tests/unit/controlled-controller.test.mjs",
+      "tests/unit/receipt-v2-popup.test.mjs",
+      "tests/unit/review-presentation.test.mjs",
+      "tests/unit/synthetic-comparison.test.mjs"
+    ],
+    "exit": 0,
+    "counts": {
+      "tests": "46",
+      "pass": "46",
+      "fail": "0",
+      "cancelled": "0",
+      "skipped": "0",
+      "todo": "0"
+    },
+    "failures": []
+  },
+  {
+    "target": "working",
+    "command": [
+      "node",
+      "--test",
+      "tests/unit/qualification-fixture.test.mjs"
+    ],
+    "exit": 0,
+    "counts": {
+      "tests": "10",
+      "pass": "10",
+      "fail": "0",
+      "cancelled": "0",
+      "skipped": "0",
+      "todo": "0"
+    },
+    "failures": []
+  },
+  {
+    "target": "working",
+    "command": [
+      "node",
+      "--test",
+      "tools/qualification/qualification-tools.test.mjs"
+    ],
+    "exit": 0,
+    "counts": {
+      "tests": "84",
+      "pass": "84",
+      "fail": "0",
+      "cancelled": "0",
+      "skipped": "0",
+      "todo": "0"
+    },
+    "failures": []
+  },
+  {
+    "target": "working",
+    "command": [
+      "node",
+      "--test",
+      "tests/unit/capture-core.test.mjs",
+      "tests/unit/consent-fixture.test.mjs",
+      "tests/unit/controlled-bridge.test.mjs",
+      "tests/unit/controlled-controller.test.mjs",
+      "tests/unit/controlled-navigation.test.mjs",
+      "tests/unit/controlled-session.test.mjs",
+      "tests/unit/controlled-v2.test.mjs",
+      "tests/unit/domain-policy.test.mjs",
+      "tests/unit/qualification-corpus.test.mjs",
+      "tests/unit/qualification-fixture.test.mjs",
+      "tests/unit/receipt-aggregation.test.mjs",
+      "tests/unit/receipt-builder.test.mjs",
+      "tests/unit/receipt-conditions.test.mjs",
+      "tests/unit/receipt-parser.test.mjs",
+      "tests/unit/receipt-repository.test.mjs",
+      "tests/unit/receipt-runtime.test.mjs",
+      "tests/unit/receipt-v2-popup.test.mjs",
+      "tests/unit/receipt-wire.test.mjs",
+      "tests/unit/review-presentation.test.mjs",
+      "tests/unit/selected-listeners.test.mjs",
+      "tests/unit/selected-native-shape.test.mjs",
+      "tests/unit/selected-tab.test.mjs",
+      "tests/unit/session-102-controls.test.mjs",
+      "tests/unit/session-102-redirect.test.mjs",
+      "tests/unit/synthetic-comparison.test.mjs"
+    ],
+    "exit": 0,
+    "counts": {
+      "tests": "439",
+      "pass": "439",
+      "fail": "0",
+      "cancelled": "0",
+      "skipped": "0",
+      "todo": "0"
+    },
+    "failures": []
+  },
+  {
+    "target": "working",
+    "command": [
+      "node",
+      "--test",
+      "tests/unit/receipt-parser.test.mjs",
+      "tests/unit/receipt-wire.test.mjs",
+      "tests/unit/receipt-runtime.test.mjs",
+      "tests/unit/receipt-repository.test.mjs",
+      "tests/unit/qualification-corpus.test.mjs",
+      "tests/unit/selected-tab.test.mjs",
+      "tests/unit/selected-listeners.test.mjs"
+    ],
+    "exit": 0,
+    "counts": {
+      "tests": "160",
+      "pass": "160",
+      "fail": "0",
+      "cancelled": "0",
+      "skipped": "0",
+      "todo": "0"
+    },
+    "failures": []
+  },
+  {
+    "target": "working",
+    "command": [
+      "node",
+      "--test",
+      "tests/unit/popup-layout.test.mjs"
+    ],
+    "exit": 0,
+    "counts": {
+      "tests": "2",
+      "pass": "2",
+      "fail": "0",
+      "cancelled": "0",
+      "skipped": "0",
+      "todo": "0"
+    },
+    "failures": []
+  },
+  {
+    "target": "working",
+    "command": [
+      "node",
+      "--check",
+      "tools/qualification/fixture-service.mjs"
+    ],
+    "exit": 0,
+    "counts": {},
+    "failures": []
+  },
+  {
+    "target": "working",
+    "command": [
+      "node",
+      "--check",
+      "tests/unit/qualification-fixture.test.mjs"
+    ],
+    "exit": 0,
+    "counts": {},
+    "failures": []
+  },
+  {
+    "target": "working",
+    "command": [
+      "node",
+      "--check",
+      "tools/qualification/functional-evidence.mjs"
+    ],
+    "exit": 0,
+    "counts": {},
+    "failures": []
+  },
+  {
+    "target": "working",
+    "command": [
+      "node",
+      "--check",
+      "tools/qualification/qualification-tools.test.mjs"
+    ],
+    "exit": 0,
+    "counts": {},
+    "failures": []
+  },
+  {
+    "target": "working",
+    "command": [
+      "git",
+      "--no-optional-locks",
+      "diff",
+      "--check"
+    ],
+    "exit": 0,
+    "counts": {},
+    "failures": [],
+    "stdout": "",
+    "stderr": "warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/00-master-plan.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/04-test/acceptance-matrix.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/DECISIONS.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/PROGRESS.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'evidence/evidence-pack.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'evidence/model-usage.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'tests/unit/capture-core.test.mjs', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'tools/fixture/fixture-service.mjs', LF will be replaced by CRLF the next time Git touches it\n"
+  },
+  {
+    "target": "working",
+    "command": [
+      "git",
+      "--no-optional-locks",
+      "diff",
+      "--cached",
+      "--name-status"
+    ],
+    "exit": 0,
+    "counts": {},
+    "failures": [],
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "target": "working",
+    "command": [
+      "node",
+      "--check",
+      "extension/controlled.mjs"
+    ],
+    "exit": 0,
+    "counts": {},
+    "failures": []
+  },
+  {
+    "target": "working",
+    "command": [
+      "node",
+      "--check",
+      "extension/core/popup-receipt.mjs"
+    ],
+    "exit": 0,
+    "counts": {},
+    "failures": []
+  },
+  {
+    "target": "working",
+    "command": [
+      "node",
+      "--check",
+      "tests/unit/controller-current.test.mjs"
+    ],
+    "exit": 0,
+    "counts": {},
+    "failures": []
+  },
+  {
+    "target": "working",
+    "command": [
+      "node",
+      "--check",
+      "tests/unit/receipt-v2-popup.test.mjs"
+    ],
+    "exit": 0,
+    "counts": {},
+    "failures": []
+  }
+]

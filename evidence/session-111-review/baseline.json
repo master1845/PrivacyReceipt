@@ -1,0 +1,24 @@
+[
+  {
+    "command": [
+      "python",
+      "evidence/session-110-review/verify-candidate.py"
+    ],
+    "exit": 0,
+    "output": "A 10c5a51dfa307dd6ad3d693bada815e379146284c56de5d00571dfb98c9023c5 36 3fb8553d3450fb65d14bff3a43499c30844f6017d27df80b5e3732fc9e6603ae\nB 10c5a51dfa307dd6ad3d693bada815e379146284c56de5d00571dfb98c9023c5 36 3fb8553d3450fb65d14bff3a43499c30844f6017d27df80b5e3732fc9e6603ae\nSource, working files and both package inventories OK\n"
+  },
+  {
+    "archive": "PrivacyReceipt-Session-110-review.zip",
+    "sha256": "7a62b14c4b1b0b3a6acd96e42ddbb5f74b34087e8f9e1c204ec9ec44903bd312",
+    "crc": "pass",
+    "entries": 49
+  },
+  {
+    "command": [
+      "node",
+      "evidence/session-110-review/controller-probe.mjs"
+    ],
+    "exit": 0,
+    "output": "Observed prior receipt still displayed and selectable under second finalized run\n"
+  }
+]

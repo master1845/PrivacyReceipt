@@ -2,6 +2,12 @@
 
 ## Current status — 26 December 2026
 
+[Session 113](05-review/113-git-reconciliation.md) supersedes earlier status. D112-01 through D112-06 close 110-F01 after participant smoke and accept the corrected candidate. 110-F02 remains closed. 112-F01 awaits owner disposition. Stage 05 open. Build and Test unconditionally closed at 10/10 with layered AC10 limits.
+
+D111-01 through D111-06 designate the corrected Session 111 candidate. F02 closed. F01 accepted offline pending participant smoke. Stage 05 remains open. [Session 112](05-review/112-native-smoke-readiness.md). Earlier entries are historical.
+
+D110-01 through D110-06 supersede the Session 110 review hold for bounded Session 111 remediation only. Stage 05 remains open. Build and Test remain unconditionally closed at 10/10 on UI-FIX-01. See [Session 111](05-review/111-controller-remediation.md).
+
 Under D109-01 through D109-06 the owner accepted REL-001 and its inventory, repeatability and license checks, closed Build and Test unconditionally and authorized Stage 05 Review. MVP acceptance is 10/10 for the original MV3 candidate. Independent Session 110 review, Git publication, release and further transitions remain separate. Earlier statuses below are historical.
 
 ## Session 110 · Stage 05 Review
@@ -324,3 +330,17 @@ Formal acceptance remains 9/10. AC10 remains open. The offline review identified
 Formal owner-approved MVP acceptance is **10/10**. D108-X01 accepts AC10. D108-X02 accepts the bounded layered-method observation limits, D108-X03 accepts the historical verifier and Git reconciliation, and D108-X04 concludes the native privacy investigation. Earlier progress entries preserve the statuses at their checkpoints.
 
 REL-001 **passed** under D108-X05 for the approved 36-file production snapshot, tree SHA-256 `10c5a51dfa307dd6ad3d693bada815e379146284c56de5d00571dfb98c9023c5`. Independent offline application packaging runs produced identical ZIP bytes and complete content manifests with verified notices. **Unconditional Stage 03 Build and Stage 04 Test closure is recommended.** Both stages remain open under D108-X06 pending independent review and separate owner closure approval. Stage 05, release smoke, publication and distribution retain their separate gates. Session 109 handoff (local evidence only)
+
+## Session 111 - bounded Review correction, 26 December 2026
+
+[Proposed candidate](05-review/111-controller-remediation.md) changes three production files. Focused 17/17, integrated 439/439 and paired offline packages passed. Independent verification, participant smoke and owner disposition pending. No Git persistence, publication or transition. Earlier entries are historical.
+
+## Session 112 — 26 December 2026
+
+[Owner decisions D111-01 through D111-06](DECISIONS.md#26-december-2026--session-112-owner-direction) supersede provisional dispositions. 110-F02 closed. 110-F01 accepted offline with native verification outstanding. [Review checkpoint](05-review/112-native-smoke-readiness.md). Stage 05 open, Build and Test closed unconditionally, historical 10/10 and layered AC10 limits preserved. REL-002 remains with Ship.
+
+Participant preflight found port 80 free but hostname resolution failed before startup. Earlier cleanup removed the aliases. No browser or configuration change reported. Native smoke pending. No demonstrated controller regression. Keep the existing closure and Git gates.
+
+## Session 112 native smoke continuation
+
+Participant reported the focused functional smoke and guarded cleanup passed. No comparison result or pair confirmation was reported. Post-smoke candidate authentication and focused regression passed. F01 awaits independent review and owner disposition. F02 remains closed. Stage 05 remains open. [Evidence](../evidence/sessions/112-native-smoke-readiness.md).

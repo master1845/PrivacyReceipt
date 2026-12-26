@@ -47,7 +47,7 @@ export function renderReceipt(doc, mount, receipt, provenance) {
   }
   if (receipt.control) {
     content.push(node("p", (provenance === "imported" ? "Reported fixture: " : "Fixture: ") + receipt.control.fixture +
-      " · choice: " + (receipt.control.choice ?? "unknown") + " · comparison unavailable"));
+      " · choice: " + (receipt.control.choice ?? "unknown") + " · Requires pair validation."));
   }
   if (receipt.control) {
     const interval = value => value ? value.join("–") + " ms" : "Unavailable";

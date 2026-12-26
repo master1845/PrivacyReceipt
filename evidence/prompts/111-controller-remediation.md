@@ -1,0 +1,3 @@
+# Session 111 · Owner prompt summary · 26 December 2026
+
+Record D110-01–06 first. Authenticate UI-FIX-01, the historical packages and Session 110 review. Independently reproduce stale controller state. Correct only 110-F01 and F02, retaining the worker, privacy and comparison contracts. Exercise deterministic races and existing suites, document native restrictions, authenticate a separate candidate and paired packages, propose exact checkout rules and preserve the four Git scopes. Prepare sanitized independent review evidence and report limitations. Initial timebox 60 minutes. No stage reopening, self-approval, Git persistence, publication or release.
