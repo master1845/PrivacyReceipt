@@ -245,7 +245,7 @@ test("oracle mismatch remains viewable, stores only on Save Import and reopens a
   assert.deepEqual((await preview(encode(JSON.parse(opened.json)))).bytes, selected.bytes);
   assert.equal(reopened.handle({ type: "compare" }), undefined);
 
-  records.get(id)[1] = 0;
+  records.get(id)[1] = 2;
   assert.equal((await repo().list()).code, "CORRUPT_STORE");
 });
 

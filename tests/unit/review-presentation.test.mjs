@@ -222,11 +222,14 @@ test("the shipped HTML boots its embedded graph and requires no network, storage
   }
 });
 
-test("production extension has no review presentation, comparison entry or extra permissions", () => {
+test("production exposes the controlled controller with only approved permissions", () => {
   const extension = new URL("../../extension/", import.meta.url);
   const manifest = JSON.parse(readFileSync(new URL("manifest.json", extension), "utf8"));
-  assert.deepEqual(manifest.permissions, ["webRequest", "webNavigation"]);
+  assert.deepEqual(manifest.permissions, ["webRequest", "webNavigation", "activeTab"]);
+  assert.deepEqual(manifest.optional_permissions, ["scripting"]);
+  assert.equal(manifest.host_permissions, undefined);
   assert.deepEqual(manifest.optional_host_permissions, ["http://*/*", "https://*/*"]);
+  assert.match(readFileSync(new URL("controlled.html", extension), "utf8"), /Start controlled run/);
   for (const file of readdirSync(extension, { recursive: true, withFileTypes: true })) {
     if (!file.isFile() || !/\.(?:mjs|html|json)$/.test(file.name) || file.name === "tldts-7.6.9.mjs") continue;
     const source = readFileSync(file.parentPath + "/" + file.name, "utf8");

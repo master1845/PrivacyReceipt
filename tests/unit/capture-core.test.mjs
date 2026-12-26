@@ -7,9 +7,9 @@ import { aggregateReceiptAttempts } from "../../extension/core/receipt-aggregati
 import { MAX_ATTEMPTS } from "../../extension/core/receipt-parser.mjs";
 
 const tab = 72;
-const inert = "00000000-0000-4000-8000-000000000001";
-const root = "00000000-0000-4000-8000-000000000002";
-const child = "00000000-0000-4000-8000-000000000003";
+const inert = "00000000000040008000000000000001";
+const root = "00000000000040008000000000000002";
+const child = "00000000000040008000000000000003";
 const ordinaryScope = [{ scheme: "https", host: "site.test" }, { scheme: "https", host: "cdn.test" }];
 const fixtureScope = consentFixture.hosts.map((host) => ({ scheme: consentFixture.scopeScheme, host }));
 

@@ -1,6 +1,7 @@
 import { once } from "node:events";
 import { createServer } from "node:http";
 import { fixtureResponse } from "./fixture-responses.mjs";
+import { controlledPage } from "./controlled-page.mjs";
 
 const loopback = "127.0.0.1";
 const unavailable = fixtureResponse();
@@ -31,7 +32,7 @@ function send(response, { status, headers, body }) {
 }
 
 /** Start the inert HTTP fixture on IPv4 loopback. Port 0 uses an OS-assigned port. */
-export async function startFixtureService(port = 0) {
+export async function startFixtureService(port = 0, { controlled = false } = {}) {
   if (!Number.isInteger(port) || port < 0 || port > 65_535) {
     throw new RangeError("Fixture port must be an integer from 0 through 65535.");
   }
@@ -39,7 +40,9 @@ export async function startFixtureService(port = 0) {
   // Apply the same fixed rejection to a missing Host as to an invalid one.
   const server = createServer({ maxHeaderSize: 16_384, requireHostHeader: false }, (request, response) => {
     // Use the parser's original target and single Host field without URL normalization.
-    send(response, fixtureResponse("http", exactHost(request.rawHeaders), request.method, request.url));
+    const host = exactHost(request.rawHeaders);
+    const page = controlled && host === "fixture.test" && request.method === "GET" && request.url === "/";
+    send(response, page ? controlledPage : fixtureResponse("http", host, request.method, request.url));
   });
   // Keep the byte limit and disable field truncation so a second Host stays visible.
   server.maxHeadersCount = 0;

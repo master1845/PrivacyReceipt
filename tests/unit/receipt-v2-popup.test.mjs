@@ -1,4 +1,5 @@
-import { setupHandoff, flush, deferred } from "./handoff-browser.mjs";
+import { setupSelected, flush } from "./selected-browser.mjs";
+import { selectedScope } from "../../extension/core/selected-popup.mjs";
 import { deepEqual, equal, ok } from "node:assert/strict";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
@@ -8,7 +9,7 @@ import { evaluateReceiptPairConditions } from "../../extension/core/receipt-cond
 import { serializeReceipt } from "../../extension/core/receipt-wire.mjs";
 import { createReceiptCommands } from "../../extension/core/receipt-commands.mjs";
 import { createReceiptRepository } from "../../extension/core/receipt-repository.mjs";
-import { canonicalReceipt, captureSelection, readLocalReceipt, discardNeedsConfirmation, renderReceipt }
+import { canonicalReceipt, readLocalReceipt, discardNeedsConfirmation, renderReceipt }
   from "../../extension/core/popup-receipt.mjs";
 
 const id = "00000000-0000-4000-8000-000000000001";
@@ -46,11 +47,17 @@ const legacyControlled = () => {
   return { ...value, v: 1, status: "incomplete", reason: "continuity" };
 };
 
+test("receipt timing intervals use a readable range separator", () => {
+  const output = renderChecked(controlled());
+  ok(output.includes("Readiness to choice: 9999–10001 ms"));
+  equal(output.includes("\uFFFD"), false);
+});
+
 test("incomplete legacy popup labels total and both available phase counts partial", () => {
   const output = renderChecked(legacyControlled());
   for (const text of ["Legacy v1 receipt · incomplete", "Recorded reason: continuity", "Coverage: fixture",
     "Partial recorded attempts: 5", "Baseline Partial phase count: 2", "Post-choice Partial phase count: 3",
-    "Classification Partial count"]) {
+    "Classification", "Partial count"]) {
     ok(output.includes(text), text);
   }
 });
@@ -129,19 +136,17 @@ test("local file selection checks size before read, and rejects invalid encoding
   equal((await load(finalized().bytes)).kind, "receipt");
 });
 
-test("selection preserves page path, deduplicates exact hosts, and rejects unsafe input", () => {
-  deepEqual(captureSelection("https://example.com/nested", "http://assets.test\nhttps://example.com/"), {
-    pageUrl: "https://example.com/nested", origin: "https://example.com",
-    patterns: ["https://example.com/*", "http://assets.test/*"],
-  });
+test("selected scope accepts exact origins and rejects unsafe input", () => {
+  deepEqual(selectedScope("https://example.com", "http://assets.test\nhttps://example.com/"),
+    ["https://example.com/*", "http://assets.test/*"]);
   for (const page of ["https://example.com/?private=1", "https://example.com/#marker",
     "https://user:secret@example.com/", "https://example.com:8080/", "file:///disk",
-    "https://*.example.com/", "https:/example.com", "https://example.com\\alternate"]) {
-    equal(captureSelection(page, ""), null);
+    "https://*.example.com/", "https:/example.com", "https://example.com/path"]) {
+    equal(selectedScope(page), null);
   }
   for (const extra of ["https://*.example.com", "https://example.com/path", "https://example.com/?",
-    Array.from({ length: 16 }, (_, index) => "https://site" + index + ".test").join("\n")]) {
-    equal(captureSelection("https://example.com/", extra), null);
+    Array.from({ length: 16 }, (_, i) => "https://site" + i + ".test").join("\n")]) {
+    equal(selectedScope("https://example.com", extra), null);
   }
 });
 
@@ -233,7 +238,9 @@ test("the packaged popup requests exact authority on submit, starts explicitly a
   };
   let confirmation = false;
   const calls = [];
-  const harness = await setupHandoff({grants:["https://example.com/*","http://assets.test/*"]});
+  const harness = await setupSelected({grants:[]});
+  harness.env.tabs.get(21).url = "https://example.com/private-path-marker";
+  harness.env.frames.set(21, harness.env.frame("https://example.com/private-path-marker"));
   const browser = harness.env.popup;
   browser.runtime.sendMessage = async message => {
     calls.push([message.type,message]);
@@ -254,37 +261,35 @@ test("the packaged popup requests exact authority on submit, starts explicitly a
   const createObjectURL = URL.createObjectURL, revokeObjectURL = URL.revokeObjectURL;
   URL.createObjectURL = blob => { exported = blob; return "blob:synthetic"; };
   URL.revokeObjectURL = () => {};
-  replace("setInterval", () => 0);
+  let poll;
+  replace("setInterval", fn => { poll = fn; return 0; });
   replace("confirm", () => confirmation);
   replace("chrome", browser);
   try {
     await import("../../extension/popup.mjs");
     await new Promise((resolve) => setImmediate(resolve));
     equal(calls.some(([name]) => name === "start" || name === "grant"), false);
-    node("page").value = "https://example.com/path";
     node("hosts").value = "http://assets.test";
     const event = { preventDefault() {} };
-    const preparing = node("prepare-form").handlers.submit(event);
-    deepEqual(calls.at(-1), ["grant", ["https://example.com/*", "http://assets.test/*"]]);
-    await preparing;
+    node("hosts").handlers.input(event);
     await flush();
-    const prepare = harness.env.wire.filter(x => x.from === "privacyreceipt-handoff-client")
-      .map(x => JSON.parse(x.json)).find(x => x.type === "prepare");
-    equal(prepare.mode, "standalone");
-    equal(Object.hasOwn(prepare, "pageUrl"), false);
-    equal(node("page").value, "");
+    await node("grant").handlers.click(event);
+    await flush();
+    await poll();
+    deepEqual(calls.find(([name]) => name === "grant")[1], ["https://example.com/*", "http://assets.test/*"]);
+    equal(harness.env.wire.some(m => m.type === "start-selected"), false);
     await node("start").handlers.click(event);
     await flush();
     await node("stop").handlers.click(event);
     equal(node("receipt").children[0].textContent, "example.com");
     await node("export").handlers.click(event);
     equal((await exported.text()).includes("/path"), false);
-    equal(harness.records.size, 0);
+    equal(harness.env.records.size, 0);
     await node("discard").handlers.click(event);
     equal(calls.some(([name]) => name === "discard"), false);
     confirmation = true;
     await node("discard").handlers.click(event);
-    equal(calls.at(-1)[0], "discard");
+    equal(calls.some(([name]) => name === "discard"), true);
     equal(node("receipt").children.length, 0);
     const bytes = encode(legacyControlled());
     await node("file").handlers.change({ ...event, target: { value: "", files: [{ size: bytes.length,
@@ -292,15 +297,7 @@ test("the packaged popup requests exact authority on submit, starts explicitly a
     const flatten = n => [n.textContent, ...(n.children ?? []).map(flatten)].filter(Boolean).join(" ");
     ok(flatten(node("receipt")).includes("Partial recorded attempts: 5"));
     ok(flatten(node("receipt")).includes("Post-choice Partial phase count: 3"));
-    const permission = deferred();
-    browser.permissions.request = () => permission.promise;
-    node("page").value = "https://example.com/private-path-marker";
-    await node("prepare-form").handlers.submit(event);
-    equal(node("cancel").hidden, false);
-    await node("cancel").handlers.click(event);
-    permission.resolve(true); await flush();
     equal((await harness.status()).state, "idle");
-    equal(node("page").value, "");
   } finally {
     URL.createObjectURL = createObjectURL;
     URL.revokeObjectURL = revokeObjectURL;
