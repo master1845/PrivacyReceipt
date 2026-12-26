@@ -1,12 +1,22 @@
 # PrivacyReceipt — Revised master plan
 
-Version 1.9 | Current status — 26 December 2026
+Version 2.0 · **27 December 2026 · Stage 06 Document in progress.** Understand, Plan, Build, Test and Review closed unconditionally (5/8). The owner accepted 10/10 frozen MVP criteria with layered AC10 limits and accepted REL-001. The original Chrome MV3 product retains controlled comparison. No fallback was activated. No release is published. Stage 07 Ship (mandatory REL-002) and Stage 08 Automate require separate approval. Competition evidence remains a draft.
 
-Stage 05 Review remains open. Build and Test remain unconditionally closed with 10/10 MVP acceptance and layered AC10 limits. The owner accepted the corrected MV3 candidate and application package. Findings 110-F01, 110-F02 and 112-F01 are closed. Independent history clearance, integration, publication, PR review, merge and formal closure remain separate gates. REL-002 remains with Stage 07 Ship. See [Session 114 committed verification](../evidence/sessions/114-committed-verification.md) and D113–D114. Earlier entries describe their original status.
+## Remaining sequence
+
+1. Obtain independent clearance for the exact local documentation candidate under [D119](DECISIONS.md#session-119-owner-decisions). After separately authorized publication and integration, verify the 116-R01 corrections on main and obtain explicit owner closure. Keep the evidence draft private.
+2. After separate approval, Ship must verify distribution inputs, source and notices, perform REL-002 in a clean profile and supply the runnable release link.
+3. After separate approval, Automate must implement and verify CI (116-R02) and retain actual run evidence. Complete the evidence file only after Stage 08.
+
+D118-07 accelerates work where feasible. The [27 December target](CONTEST_REQUIREMENTS.md) cannot waive gates. No identified unresolved production defect is carried forward.
 
 ## Authority and scope
 
 This revised roadmap supersedes the dates and statuses in the historical `PROJECT_PLAN.md` version 0.1. Follow the owner-approved decisions in [the decision log](DECISIONS.md) and the [frozen MVP](01-understand/mvp-requirements.md). The owner must explicitly approve each stage transition. See [current progress](PROGRESS.md).
+
+## Historical planning snapshots
+
+Everything below records earlier assumptions, gates and schedules. Use the sequence above for current work.
 
 ## Stage 00 recovery record
 

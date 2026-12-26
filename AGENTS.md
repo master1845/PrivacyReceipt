@@ -9,7 +9,8 @@
 ## Lifecycle boundaries
 - Follow the eight lifecycle stages in order: Understand, Plan, Build, Test, Review, Document, Ship, Automate.
 - Work only within the current stage unless the participant explicitly approves moving forward. Do not start later-stage deliverables merely because they appear in the roadmap.
-- Stages 00 through 04 are closed. Stage 05 Review remains open under D114-01 through D114-06. Preserve the corrected MV3 candidate and layered AC10 limits. Session 115 permits one isolated administrative commit and offline verification only. No further commits, fallback, browser campaign, integration, publication, release or later stage without separate owner authorization. See docs/PROGRESS.md.
+- **27 December 2026 · Stage 06 Document in progress.** Understand, Plan, Build, Test and Review closed unconditionally (5/8). The owner accepted 10/10 frozen MVP criteria with layered AC10 limits and accepted REL-001. The original Chrome MV3 product retains controlled comparison. No fallback was activated. No release is published. Stage 07 Ship (mandatory REL-002) and Stage 08 Automate require separate approval. Competition evidence remains a draft.
+- Session 119 follows D118 and D119-01 through D119-06. Independent clearance of the exact 21-path candidate and a fingerprint recheck must precede staging. Inspect the staged diff before the single conditionally authorized local documentation commit. No push or merge. Preserve the original workspace, accepted production bytes, permissions, dependencies and requirements. Keep private archives and submission material outside the public repository. Independent review and owner approval must precede staging, commits, publication, merge or closure. No new native campaign, CI, Ship or Automate work. See docs/PROGRESS.md.
 - Record progress, assumptions, limitations, blockers, and material decisions. Do not treat hypotheses, proposed targets, or plans as verified findings.
 
 ## Privacy and evidence

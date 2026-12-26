@@ -1,12 +1,18 @@
 # Decisions and Assumptions
 
+## Session 119 · Current status
+
+**27 December 2026 · Stage 06 Document in progress.** Understand, Plan, Build, Test and Review closed unconditionally (5/8). The owner accepted 10/10 frozen MVP criteria with layered AC10 limits and accepted REL-001. The original Chrome MV3 product retains controlled comparison. No fallback was activated. No release is published. Stage 07 Ship (mandatory REL-002) and Stage 08 Automate require separate approval. Competition evidence remains a draft.
+
+The dated decisions below retain their original scope. [Session 119](#session-119-owner-decisions) governs this candidate alongside the [Session 118 direction](#session-118-owner-direction).
+
 ## Session 086 engineering disposition
 
 Within the owner's standing approval for routine fixes, retain the existing permission and document contracts. Give Start its own bounded opening timer, wait for the expected inert commit when the initial frame is unavailable, and require an active tab response. Report fixed local failure categories only. These changes need independent review and native qualification; the historical failure mechanism remains unproven. No owner gate or lifecycle decision is recorded.
 
 This log records material product and architecture decisions. Proposed choices from `PROJECT_PLAN.md` remain hypotheses until reviewed at the appropriate lifecycle stage. Add dated entries as decisions are made; distinguish decisions from assumptions and open questions.
 
-## Current baseline
+## Historical baseline
 
 | Date | Type | Item | Status / rationale |
 |---|---|---|---|
@@ -742,3 +748,59 @@ The owner retains closure of 110-F01 and 110-F02, acceptance of the corrected ca
 - D114-04 — Authorize exactly one further isolated administrative commit recording D113, D114 and Session 114 outcomes. Preserve all four existing commits and all production bytes.
 - D114-05 — Authorize a self-contained Git bundle and sanitized review package recoverable without an external prerequisite repository.
 - D114-06 — Authorize only Session 115 administrative persistence, the single isolated administrative commit, final candidate authentication and self-contained bundle preparation. No authoritative integration, remote push, merge, release or lifecycle transition.
+
+
+## 26 December 2026 — Session 116 owner direction
+
+- D115-01 — Accept the Session 115 independent review, including archive integrity, complete offline Git recovery, 205/205 committed checkout hashes, exact application reproduction, 17/17 independently executed focused controller tests and the stated verification limits.
+- D115-02 — Accept publication commit `1eb641ba882d2af1ada744229d8dd38915cc292d`, tree `42a5f2bdce93cc0b20ab204c7c364a08fe908f2b`, corrected 36-file production digest `8c671bdb85db250157f24325ef3468a9475ef792e1644d74681e46fbb200f646` and unchanged 0.1.0 application ZIP SHA-256 `d3a86babe1b3618bc29d2598afdec20a2ea50505b7bd8f9a1016f525d395273d`.
+- D115-03 — Accept resolution of 114-R01 and 114-R02 and the bounded independent privacy and provenance assessment with 114-R03 limitations. The owner accepts public visibility of existing Git author metadata including the configured email and historical workspace references. Credentials, confidential material and sensitive browsing information remain excluded.
+- D115-04 — Authorize only a normal fast-forward push of that exact commit from a separate clean checkout to remote stage/03-build after final policy, signing, ancestry and privacy checks. No force-push or direct push to main.
+- D115-05 — Authorize opening a pull request from stage/03-build to main after successful remote verification. Merge remains unauthorized.
+- D115-06 — Limit Session 116 to publication, remote verification, PR preparation and creation, and evidence. Preserve the authoritative dirty workspace. No additional commits, production changes, authoritative integration, merge, release or lifecycle transition.
+
+Stage 05 Review stays open. Persist these local decisions and Session 116 records in Git only at a separately authorized boundary.
+
+## 26 December 2026 — Session 117 owner direction
+
+- D116-01 — Accept the independent Session 116 artifact review, including archive integrity, independent verifier execution, committed candidate authentication, exact application reproduction, 17/17 focused controller regression replay and stated verification limitations.
+- D116-02 — Accept the independent GitHub review of PR #1, its exact head and base references, the published candidate and bounded production source review. No new material production blocker was identified in scope.
+- D116-03 — Accept two non-blocking obligations. Reconcile obsolete public lifecycle statements at an authorized administrative or Stage 06 documentation boundary (116-R01). Implement and verify GitHub CI in Stage 08 Automate (116-R02). Missing checks do not establish passing checks.
+- D116-04 — Authorize only a direct normal non-force fast-forward of remote main from `c783e31ecc11bae43dce9ffcb1b8da90e4ba7774` to reviewed commit `1eb641ba882d2af1ada744229d8dd38915cc292d` from a separate clean repository subject to final live preflight and policy checks. No other main modification.
+- D116-05 — Authorize verification of GitHub's actual PR #1 disposition and authentication of main after integration. Preserve all accepted history and retain stage/03-build. No squash, rebase, force-push or new commit.
+- D116-06 — Authorize only Session 117 bounded integration, remote verification, local administrative persistence and Stage 05 closure handoff preparation. No production change, release or Stage 06 transition.
+
+Recorded locally on 27 December 2026 (Asia/Kolkata). Stage 05 remains open pending independent verification and explicit owner closure. Public persistence requires separate authorization.
+
+## Session 117 decision source gap
+
+D117-01, D117-02, D117-03, D117-04, D117-05 and D117-06 — original texts and decision dates unavailable. The local log ends at D116. The Session 117 [handoff](05-review/117-final-integration.md) proposed closure. It did not authorize it. No numbered text has been inferred.
+
+## Session 118 owner direction
+
+27 December 2026 · The owner's current instruction confirms unconditional closure of Stage 05 after the independent master review, the merged PR, both branch tips, tree, 205 paths, zero returned check runs and zero published releases at that review. Missing checks confer no pass. The owner reports no identified unresolved production defects. This status is attributed to the current instruction independently of the missing D117 entries.
+
+- D118-01: Transition to Stage 06 Document.
+- D118-02: Private backup and non-destructive preservation of the original workspace.
+- D118-03: Clean delivery workspace and local stage/06-document branch.
+- D118-04: Administrative persistence of D115–D117 decisions and public-safe evidence reconciliation.
+- D118-05: User documentation, README and competition evidence updates without production modifications.
+- D118-06: Preservation of accepted production inventory, application identity and frozen MVP acceptance.
+- D118-07: Accelerated remaining schedule, subject to feasibility and separate lifecycle approvals.
+- D118-08: Independent review before staging, committing, remote publication, merge or Stage 06 closure.
+- D118-09: Established competition requirements and submission fields.
+- D118-10: Recovery and sanitization of available Codex conversations and usage evidence.
+- D118-11: Preparation of a single-file competition evidence pack under 10 MB, finalized only after Stage 08.
+
+Session 118 is local only. The final evidence file must wait for Stage 08. No staging, commit, publication, merge, release, CI, REL-002, submission or closure is approved here.
+
+## Session 119 owner decisions
+
+27 December 2026 · The owner approved the following decisions after independent ChatGPT review of the Session 118 handoff.
+
+- D119-01 — Accept original workspace preservation and delivery baseline authentication within the recorded [recovery limits](../evidence/sessions/118-document.md#scope-and-source). No full workspace restore was performed.
+- D119-02 — Accept reconciliation of D115, D116 and D118. The owner acknowledges that the exact original wording of D117-01 through D117-06 remains unavailable. Review closure rests on the separate Session 118 confirmation.
+- D119-03 — Provisionally accept the inspected documentation, subject to remaining source and public disclosure clearance. Retain the layered AC10 limits.
+- D119-04 — Accept [evidence recovery](../evidence/evidence-pack.md#recovery-and-redaction-report) as a preparation checkpoint. Require manual privacy clearance and later-stage evidence before final submission.
+- D119-05 — Authorize one documentation-only local commit limited to the 21 reviewed paths. Independent clearance of the exact final candidate must precede staging and committing. Recheck the fingerprints and scope before staging and inspect the complete staged diff before committing. No push or merge.
+- D119-06 — Keep Stage 06 open until publication, integration and explicit owner closure. Publication and integration require separate authorization. Ship remains separately gated.

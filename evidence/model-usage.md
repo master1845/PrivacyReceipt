@@ -1,5 +1,24 @@
 # Model Usage Record
 
+## Session 118 · Current status
+
+**27 December 2026 · Stage 06 Document in progress.** Understand, Plan, Build, Test and Review closed unconditionally (5/8). The owner accepted 10/10 frozen MVP criteria with layered AC10 limits and accepted REL-001. The original Chrome MV3 product retains controlled comparison. No fallback was activated. No release is published. Stage 07 Ship (mandatory REL-002) and Stage 08 Automate require separate approval. Competition evidence remains a draft.
+
+## Recovered Codex thread metadata
+
+The project history interface reported these thread settings and turn durations. They do not independently attest routing or per-turn model changes. Historical “Unrecorded” entries describe the evidence available then. Recommendations alone establish no usage or rationale.
+
+| Session | Thread model | Effort | Reported turn duration | Work |
+|---|---|---|---:|---|
+| [115](sessions/115-publication-readiness.md) | gpt-6.3-astra | medium | 557,497 ms | PowerShell, Git, Python, Node and bundle verification |
+| [116](sessions/116-publication-and-pr.md) | gpt-6.3-astra | high | 740,791 ms | Publication, GitHub connector and PR verification |
+| [117](sessions/117-final-integration.md) | gpt-6.3-astra | high | 590,653 ms | Git integration and GitHub reads |
+| [118](sessions/118-document.md) | gpt-6.3-astra | high | In progress at recovery | Codex history, Git, PowerShell, Python and Node |
+
+Per-turn token counts and actual selection rationale for these four sessions were unavailable. Thread and turn identifiers remain in private preparation. See the [evidence overview](evidence-pack.md).
+
+## Historical usage records
+
 The Stage 00 recovery and closure sessions are recorded below. The participant supplied GPT - 6 Luna and Medium in response to the request for both sessions. These values are participant reported. Whether both sessions used identical settings remains unverified. The selection rationale below is participant approved. Earlier Codex session evidence is unavailable and has not been reconstructed.
 
 Medium effort balanced reasoning quality, execution time and resource usage for structured repository recovery, Git verification, documentation reconciliation and evidence preparation. Complex architecture and application implementation were outside the task.

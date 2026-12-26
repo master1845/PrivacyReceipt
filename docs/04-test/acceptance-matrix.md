@@ -1,6 +1,12 @@
 # Stage 04 acceptance coverage
 
-## Current status — 26 December 2026
+## Session 118 · Current status
+
+**27 December 2026 · Stage 06 Document in progress.** Understand, Plan, Build, Test and Review closed unconditionally (5/8). The owner accepted 10/10 frozen MVP criteria with layered AC10 limits and accepted REL-001. The original Chrome MV3 product retains controlled comparison. No fallback was activated. No release is published. Stage 07 Ship (mandatory REL-002) and Stage 08 Automate require separate approval. Competition evidence remains a draft.
+
+**MVP-01 through MVP-10 are all accepted.** The [Session 109 table](#session-109--owner-approved-acceptance-at-that-checkpoint) maps each criterion to its owner decision. D109 closes Build and Test. The [current guide](../06-document/guide.md#privacy-and-architecture) describes bounded observation and selective deletion. The [decision log](../DECISIONS.md) records later Review closure. The subsequent dated snapshots preserve earlier partial, blocked and pending results for traceability.
+
+## Historical status — 26 December 2026
 
 Under D109-01 through D109-06 the owner accepted REL-001 and its inventory, repeatability and license checks, closed Build and Test unconditionally and authorized Stage 05 Review. MVP acceptance is 10/10 for the original MV3 candidate. Independent Session 110 review, Git publication, release and further transitions remain separate. Earlier statuses below are historical.
 
@@ -103,7 +109,7 @@ D108-P02 records formal owner acceptance of AC08 on authenticated production sou
 Owner acceptance and evidence (local evidence only).
 
 
-## Session 109 — current owner-approved acceptance
+## Session 109 — owner-approved acceptance at that checkpoint
 
 | Frozen criterion | Formal owner acceptance and retained evidence scope |
 |---|---|
@@ -118,4 +124,4 @@ Owner acceptance and evidence (local evidence only).
 | AC09 / MVP-09 | D106-05, combined corpus, source and renderer evidence with native limits |
 | AC10 / MVP-10 | D108-X01 and D108-X02, combined privacy evidence with bounded observation and selective-deletion findings |
 
-Formal MVP acceptance is **10/10**. The owner accepted AC10 under the approved layered methodology while preserving the frozen requirements. The native privacy investigation is concluded under D108-X04. Earlier entries describe historical checkpoints. REL-001 passed as a separate package check. Build and Test remain open pending independent review and separate owner closure approval. Final AC10 evidence (local evidence only) · Session 109 closure matrix (local evidence only)
+Formal MVP acceptance is **10/10**. The owner accepted AC10 under the approved layered methodology while preserving the frozen requirements. The native privacy investigation is concluded under D108-X04. Earlier entries describe historical checkpoints. REL-001 passed as a separate package check. At that checkpoint Build and Test remained open pending independent review and separate owner closure approval. Final AC10 evidence (local evidence only) · Session 109 closure matrix (local evidence only)

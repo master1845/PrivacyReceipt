@@ -1,6 +1,26 @@
 # Project Progress
 
-## Current status — 26 December 2026
+## Session 119 · Current status
+
+**27 December 2026 · Stage 06 Document in progress.** Understand, Plan, Build, Test and Review closed unconditionally (5/8). The owner accepted 10/10 frozen MVP criteria with layered AC10 limits and accepted REL-001. The original Chrome MV3 product retains controlled comparison. No fallback was activated. No release is published. Stage 07 Ship (mandatory REL-002) and Stage 08 Automate require separate approval. Competition evidence remains a draft.
+
+[D119-01 through D119-06](DECISIONS.md#session-119-owner-decisions) record the owner's disposition of [Session 118](../evidence/sessions/118-document.md), including the acknowledged D117 wording gap. The owner separately confirmed Review closure in Session 118.
+
+- **116-R01** — The local documentation corrects the obsolete lifecycle statements. The owner provisionally accepted the inspected content. Public reconciliation remains open until the corrections are published, integrated and verified on main.
+- **116-R02** — Implement and verify CI in Stage 08. Missing checks confer no pass. REL-002 remains the Stage 07 clean-profile packaged installation check.
+- **Next gate** — Independent review must clear the exact candidate including the Session 119 edits before staging. Only one local documentation commit is conditionally authorized. Publication, integration and explicit Stage 06 closure remain outstanding.
+
+| Historical milestone | Outcome |
+|---|---|
+| [115](05-review/115-publication-readiness.md) · 26 December | Administrative successor 1eb641b and offline recovery bundle. |
+| [116](05-review/116-publication-and-pr.md) · 26 December | Published Build and opened [PR #1](https://github.com/master1845/PrivacyReceipt/pull/1). No check pass inferred. |
+| [117](05-review/117-final-integration.md) · 27 December | Main fast-forwarded to the reviewed Build tip. All 25 reviewed commits preserved. |
+
+## Historical checkpoints
+
+The earlier entries below retain their original dates and provisional states.
+
+## Snapshot — 26 December 2026
 
 Stage 05 Review remains open. Build and Test remain unconditionally closed with 10/10 MVP acceptance and layered AC10 limits. The owner accepted the corrected MV3 candidate and application package. Findings 110-F01, 110-F02 and 112-F01 are closed. Independent history clearance, integration, publication, PR review, merge and formal closure remain separate gates. REL-002 remains with Stage 07 Ship. See [Session 114 committed verification](../evidence/sessions/114-committed-verification.md) and D113–D114. Earlier entries describe their original status.
 
@@ -99,7 +119,7 @@ The owner approved D052-01 through D052-05 for unqualified local preservation on
 
 Native Build qualification and Stage 04 acceptance remain open. Shared capture is held, FEAS-001 held, FEAS-002 inconclusive, FEAS-003 gated and PLAN-CONS-001 open. MVP-06 and MVP-09 remain blocked. R1 stopped before launch with zero of three witness Starts consumed. D4 is deferred, navigation-command causation is unproven, and production comparison, standalone fallback and distribution remain unauthorized. At Session 052-C, 016-F03 remained open. No qualified runnable release is established.
 
-## Session 060 licensing reconciliation — current disposition
+## Session 060 licensing reconciliation — historical disposition
 
 D17–D21 were owner-approved on 21 December. **016-F03 is closed by owner acceptance** of Session 058 provenance and technical source availability and Session 059 targeted reproducibility with limitations. The licensing continuation has ended and lifecycle management returns to the master conversation. See the [decision register](DECISIONS.md#session-060-licensing-closure--21-december-2026) and [Session 060](../evidence/sessions/060-licensing-closure.md).
 
@@ -325,7 +345,7 @@ Formal acceptance remains 9/10. AC10 remains open. The offline assessment identi
 Formal acceptance remains 9/10. AC10 remains open. The offline review identified an unresolved Chrome 159 default-mode NetLog attribution and completeness prerequisite. Native execution remains separately gated. NetLog preparation handoff (local evidence only).
 
 
-## Session 109 — current Build and Test status
+## Session 109 — historical Build and Test status
 
 Formal owner-approved MVP acceptance is **10/10**. D108-X01 accepts AC10. D108-X02 accepts the bounded layered-method observation limits, D108-X03 accepts the historical verifier and Git reconciliation, and D108-X04 concludes the native privacy investigation. Earlier progress entries preserve the statuses at their checkpoints.
 

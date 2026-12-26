@@ -1,8 +1,56 @@
-# Evidence Pack Index
+# PrivacyReceipt · Competition evidence overview
 
-## Current status — 26 December 2026
+**27 December 2026 · Stage 06 Document in progress.** Understand, Plan, Build, Test and Review closed unconditionally (5/8), 10/10 frozen MVP criteria owner-accepted, REL-001 accepted. Controlled comparison remains in the original MV3 product. No fallback or published release. This is a working index. The evidence file is unfinished. Stage 07 (including REL-002) and Stage 08 need separate approval.
 
-Stage 05 Review remains open. Build and Test remain unconditionally closed with 10/10 MVP acceptance and layered AC10 limits. The owner accepted the corrected MV3 candidate and application package. Findings 110-F01, 110-F02 and 112-F01 are closed. Independent history clearance, integration, publication, PR review, merge and formal closure remain separate gates. REL-002 remains with Stage 07 Ship. See [Session 114 committed verification](sessions/114-committed-verification.md) and D113–D114. Earlier entries describe their original status.
+## Reviewer route
+
+| Workstream | Evidence and boundary |
+|---|---|
+| Recovery and Understand | Earlier PR-000, PR-001 and PR-002 history was recovered separately. [001](sessions/001-foundation-recovery.md) records the subsequent recovery. [004](sessions/004-understand-kickoff.md) through [008](sessions/008-understand-final-publication.md) lead to the [frozen MVP](../docs/01-understand/mvp-requirements.md). |
+| Plan | [009](sessions/009-plan-product-ux.md), [010](sessions/010-plan-architecture-privacy.md), [011](sessions/011-plan-testing-implementation-strategy.md) and [012](sessions/012-plan-review-closure.md) record design and gates. |
+| Build | [Parser](sessions/015-bounded-receipt-parser.md), [classification](sessions/016-domain-classification-psl.md), [storage](sessions/021-local-storage-contracts.md), [fixture](sessions/023-fixture-runtime-infrastructure.md), [licensing](sessions/060-licensing-closure.md) and [checkpoint](sessions/078-local-engineering-evidence-checkpoint.md). |
+| Build and Test | [042](sessions/042-offline-candidate-verification.md), [052](sessions/052-final-offline-review.md), [065](sessions/065-native-product-smoke-test.md) and the [acceptance matrix](../docs/04-test/acceptance-matrix.md) preserve failed attempts, qualified evidence and D106–D109 boundaries. [AC10 limits](../docs/06-document/guide.md#privacy-and-architecture) still apply. |
+| Review | [110 findings](../docs/05-review/110-final-review.md), [111 correction](../docs/05-review/111-controller-remediation.md), [112 smoke](sessions/112-native-smoke-readiness.md), [113 reconciliation](sessions/113-git-reconciliation.md), [114 commits](sessions/114-committed-verification.md), [115 recovery](sessions/115-publication-readiness.md), [116 publication](sessions/116-publication-and-pr.md) and [117 integration](sessions/117-final-integration.md). |
+| Document | [118 execution](sessions/118-document.md), [user guide](../docs/06-document/guide.md) and [submission checklist](../docs/CONTEST_REQUIREMENTS.md). |
+
+[PR #1](https://github.com/master1845/PrivacyReceipt/pull/1) preserved 25 commits at [1eb641b](https://github.com/master1845/PrivacyReceipt/commit/1eb641ba882d2af1ada744229d8dd38915cc292d) on main and stage/03-build. No check runs were returned at the owner review. No CI pass is inferred.
+
+## Attribution and inventory
+
+- **Codex execution** is described by [session records](sessions/), [prompt records](prompts/) and [model notes](model-usage.md). Summaries do not replace transcripts. The public draft contains 42 session Markdown files and 12 prompt Markdown files. File counts are not execution totals.
+- **Recorded tools** include command events, file changes, connector calls and searches. Recorded exits and retained test results establish only the work in scope. The [seven regression groups](sessions/114-committed-verification.md) overlap. Never add their counts as unique tests.
+- **Participant testing** includes the native qualification observations, selective deletion and two-controller smoke. The same-profile smoke could not qualify a comparison.
+- **Independent ChatGPT review** is attributed to the owner records in [DECISIONS](../docs/DECISIONS.md). Unsupported historical claims remain unsubstantiated under the [provenance corrections](provenance-corrections.md). D117-01 through D117-06 lack source wording. Review closure is separately confirmed by the Session 118 instruction.
+
+## Session 118 independent review
+
+As reported by the owner in [Session 119](../docs/DECISIONS.md#session-119-owner-decisions), ChatGPT authenticated the Session 118 archive and payload fingerprints and found the inspected documentation satisfactory, including the README and guide. Screening all 21 proposed files for common credentials, email addresses, private Windows paths and private-key markers found no matches within that scope.
+
+At the accepted GitHub commit, ChatGPT inspected `extension/manifest.json`, `extension/core/receipt-repository.mjs`, `extension/core/receipt-conditions.mjs`, `tools/fixture/run-controlled.mjs` and `extension/core/vendor/NOTICE.md`. These checks corroborated key manifest, storage, comparison, fixture and licensing claims. No new material production defect was identified in that limited review.
+
+The private backup checks, production reproduction and historical test execution remain Codex-reported. ChatGPT did not rerun them or independently inspect the full sanitized conversation collection. This review covers the Session 118 candidate only. The owner accepted recovery as a preparation checkpoint.
+
+## Recovery and redaction report
+
+The private project history snapshot covers **113 threads, 441 turns and 2,068 messages** including 543 user entries, 980 progress responses and 545 final responses. These include continuations, interrupted work and an in-progress Session 118. Five identical text occurrences reference earlier bodies. All message identifiers remain indexed. Nine truncated messages were recovered on shorter pages. Eighteen referenced prompt texts were recovered. One diagnostic attachment and 40 local image references are excluded from the text set.
+
+The preparation set records thread-level model and effort, turn times and 440 available durations. It retains 6,188 command events, 785 file changes, 618 connector/tool events and 288 web-search events. These counts include failed operations and do not signify successful outcomes. Command categories and exit fields cover 6,178 historical command events. Ten Session 118 commands at the snapshot have only the first-pass event record. Raw tool payloads and diagnostic output are excluded.
+
+No per-turn token ledger or independent serving metadata was exposed. Selection reasons are retained where recorded. Two Session 107 turns have no initiating user message in the export. Two turns were interrupted. No distinct thread was identified by session title for 054, 055, 088, 090, 093, 095, 097 or 099. Some numbers refer to participant checkpoints. Do not infer lost Codex runs from numbering alone. The early discoveries supersede historical statements of total unavailability. Completeness beyond accessible project history is unverified.
+
+Private originals, review materials and the submission draft are separate. The draft masks local paths, accounts, addresses, hostnames, diagnostic identifiers, sensitive fields and opaque values. The raw source history remains private. Automated screening can miss context or mask harmless text. Human privacy review is outstanding. No raw history is included here.
+
+## Size and remaining work
+
+The searchable HTML draft is 4,817,251 bytes. Its two metadata sidecars add 1,233,568 bytes, for 6,050,819 bytes before further consolidation. Keep the eventual single file below 9,000,000 bytes against the stated 10 MB limit. Reserve the remaining 2,949,181 bytes for subsequent evidence and format overhead. Accepted types remain unverified. Use ZIP only if supported.
+
+1. Complete the Session 118 and 119 records, retain the documented gaps and obtain manual privacy clearance. Confirm accepted upload types and the exact submission cutoff, including time zone.
+2. After separate Ship approval, record package provenance, notices, source access, REL-002 clean-profile installation and the runnable release link.
+3. After separate Automate approval, record 116-R02 implementation, actual CI results and corrections. Then inventory the final evidence, consolidate it into one supported file, rescreen it and verify the upload size. Verify public access and submission requirements separately.
+
+## Historical evidence index
+
+The dated entries below preserve the status and evidence available at those checkpoints. Local-only materials are excluded from the public checkout.
 
 ## Session 110 · 26 December 2026
 
