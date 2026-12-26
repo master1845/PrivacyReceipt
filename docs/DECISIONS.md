@@ -722,3 +722,23 @@ The owner authorizes one participant-managed reuse of the exact existing 108-C t
 - D112-04 — Accept Session 111 corrected production inventory 8c671bdb85db250157f24325ef3468a9475ef792e1644d74681e46fbb200f646 and application ZIP d3a86babe1b3618bc29d2598afdec20a2ea50505b7bd8f9a1016f525d395273d as designated candidate. Native smoke satisfied. Actual committed fresh-checkout and publication verification mandatory.
 - D112-05 — Authorize bounded 112-F01 recovery, historical progress authentication and exact publication inventory regeneration. Preserve originals and expected hashes.
 - D112-06 — Authorize Session 113 administrative persistence, historical byte recovery, inventory regeneration and preparation of local Git persistence only. No production changes, browser tests, staging, commits, pushes, merges, releases or stage transition.
+
+## 26 December 2026 — Session 114 owner direction
+
+- D113-01 — Accept Session 113 independent review, including archive authentication, independently reproduced historical recovery and stated verification limitations.
+- D113-02 — Formally close 112-F01. Accept the recovered historical progress-document bytes against the original trusted SHA-256 `618af44bf4acc5c78dd561e674e9261e341f54afdb8742599ac0a6ecd5697258`.
+- D113-03 — Approve the exact regenerated four-commit inventory pinned by SHA-256 `184a40825b666e794ca4a3b51077306442016530cfaa7083fe79977aba213b15`, including the README clarification, historical citations and evidence exclusions.
+- D113-04 — Approve the isolated bare-repository and fresh-clone persistence procedure, subject to safeguards 113-R01 through 113-R03 and confirmed Git author identity, signing and hook requirements.
+- D113-05 — Authorize exactly four local commits in the isolated preparation repository, including committed fresh-checkout authentication, corrected application package reproduction and regression verification.
+- D113-06 — Authorize Session 114 bounded local Git persistence, evidence preparation and publication-readiness review. Authoritative branch integration, remote push, merge, release and lifecycle transitions require separate authorization.
+
+The owner retains closure of 110-F01 and 110-F02, acceptance of the corrected candidate and focused native smoke, unconditional Build and Test closure, 10/10 MVP acceptance and the layered AC10 limits. Stage 05 Review remains open. This append is a local administrative record outside the four approved commits.
+
+## 26 December 2026 — Session 115 owner direction
+
+- D114-01 — Accept the independent review of Session 114 archive integrity, recovered identities, inventory consistency and application package authentication within its stated limits. The reviewer recovered all nine unpublished commits, 52 of 64 trees and 149 of 181 introduced blobs. Public prerequisite objects were unavailable in that environment. Complete independent history clearance remains pending.
+- D114-02 — Accept the four isolated local commits ending at `c38a40e35d461b5f623f68922117b12e32707f1e`, subject to complete independent publication-history clearance.
+- D114-03 — Accept Codex-reported committed fresh-checkout authentication, reproducible application packaging, regression execution and authoritative repository preservation within the recorded attribution and verification boundaries.
+- D114-04 — Authorize exactly one further isolated administrative commit recording D113, D114 and Session 114 outcomes. Preserve all four existing commits and all production bytes.
+- D114-05 — Authorize a self-contained Git bundle and sanitized review package recoverable without an external prerequisite repository.
+- D114-06 — Authorize only Session 115 administrative persistence, the single isolated administrative commit, final candidate authentication and self-contained bundle preparation. No authoritative integration, remote push, merge, release or lifecycle transition.

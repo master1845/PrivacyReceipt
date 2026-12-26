@@ -102,3 +102,7 @@ Exact model and effective effort each Unrecorded — verify. Codex local file an
 ## Session 113 — 26 December 2026
 
 Model and effective reasoning effort each Unrecorded — verify. Local PowerShell, Python, Git inspection and live remote tip query. [Record](sessions/113-git-reconciliation.md).
+
+## Session 114 — 26 December 2026
+
+Stage 05 · [Committed verification](sessions/114-committed-verification.md). Exact model and effective effort each Unrecorded — verify. High was recommended. Codex used PowerShell, Python, Git, read-only remote queries and Node to verify isolated history, packaging and regressions.

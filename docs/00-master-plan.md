@@ -2,7 +2,7 @@
 
 Version 1.9 | Current status — 26 December 2026
 
-Under D109-01 through D109-06 the owner accepted REL-001 and its inventory, repeatability and license checks, closed Build and Test unconditionally and authorized Stage 05 Review. MVP acceptance is 10/10 for the original MV3 candidate. Independent Session 110 review, Git publication, release and further transitions remain separate. Earlier statuses below are historical.
+Stage 05 Review remains open. Build and Test remain unconditionally closed with 10/10 MVP acceptance and layered AC10 limits. The owner accepted the corrected MV3 candidate and application package. Findings 110-F01, 110-F02 and 112-F01 are closed. Independent history clearance, integration, publication, PR review, merge and formal closure remain separate gates. REL-002 remains with Stage 07 Ship. See [Session 114 committed verification](../evidence/sessions/114-committed-verification.md) and D113–D114. Earlier entries describe their original status.
 
 ## Authority and scope
 

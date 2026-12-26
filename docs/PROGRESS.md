@@ -2,7 +2,7 @@
 
 ## Current status — 26 December 2026
 
-[Session 113](05-review/113-git-reconciliation.md) supersedes earlier status. D112-01 through D112-06 close 110-F01 after participant smoke and accept the corrected candidate. 110-F02 remains closed. 112-F01 awaits owner disposition. Stage 05 open. Build and Test unconditionally closed at 10/10 with layered AC10 limits.
+Stage 05 Review remains open. Build and Test remain unconditionally closed with 10/10 MVP acceptance and layered AC10 limits. The owner accepted the corrected MV3 candidate and application package. Findings 110-F01, 110-F02 and 112-F01 are closed. Independent history clearance, integration, publication, PR review, merge and formal closure remain separate gates. REL-002 remains with Stage 07 Ship. See [Session 114 committed verification](../evidence/sessions/114-committed-verification.md) and D113–D114. Earlier entries describe their original status.
 
 D111-01 through D111-06 designate the corrected Session 111 candidate. F02 closed. F01 accepted offline pending participant smoke. Stage 05 remains open. [Session 112](05-review/112-native-smoke-readiness.md). Earlier entries are historical.
 
