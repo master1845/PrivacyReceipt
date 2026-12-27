@@ -1,8 +1,22 @@
 # Model Usage Record
 
-## Session 118 · Current status
+## Session 123 · Current status
 
-**27 December 2026 · Stage 06 Document in progress.** Understand, Plan, Build, Test and Review closed unconditionally (5/8). The owner accepted 10/10 frozen MVP criteria with layered AC10 limits and accepted REL-001. The original Chrome MV3 product retains controlled comparison. No fallback was activated. No release is published. Stage 07 Ship (mandatory REL-002) and Stage 08 Automate require separate approval. Competition evidence remains a draft.
+**27 December 2026 · Stages 01–06 closed unconditionally (6/8).** The owner accepted 10/10 frozen MVP criteria with layered AC10 limits. The original MV3 product retains controlled comparison. No fallback or published release. Earlier REL-001 acceptance covers the earlier package. Final REL-001 and REL-002 remain mandatory. Ship and Automate await separate authorization. Competition evidence remains a draft.
+
+## Recent execution records
+
+27 December 2026. Times use UTC+05:30. Thread settings do not establish per-turn routing. Selection rationale and token counts are unrecorded here.
+
+| Session | Recorded model and effort | Timing and capabilities |
+|---|---|---|
+| 119 | `gpt-6.3-astra`, high | 04:49:12 recorded start. Git, Python checks and Node example replays. Full duration unavailable in the command snapshot. |
+| 120 | `gpt-6.3-astra`, high | 08:26:15 start, 514.238 s through handoff preparation. Git, disclosure checks, GitHub connector and REST. |
+| 121 | `gpt-6.3-astra`, high | 08:45:52 start to 08:57:02 preparation snapshot. Git, REST, Python tree and ZIP checks. |
+| 122 | Thread snapshot `gpt-6.2-sol`, medium. R2 recorded that model. Earlier exact per-turn settings remain unverified. | App turn durations in seconds, including waits where applicable. Initial work 1005.730, offline review 251.893, R1 275.703, visual setup 118.785, resumed inspection 1334.731, R2 720.512. Node tests, Python verification and participant-assisted Chrome inspection. |
+| 123 | `gpt-6.3-astra`, medium, current thread settings | 18:46:19 turn start to 18:51:24 administrative preparation snapshot. PowerShell, Git, GitHub connector, Codex session records, Python SHA-256, ZIP and TAP checks. |
+
+Historical durations are individual records. They exclude the gap between visual sessions. No full Session 123 duration is claimed.
 
 ## Recovered Codex thread metadata
 

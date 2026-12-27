@@ -25,7 +25,7 @@ The [user guide](docs/06-document/guide.md) explains permission scope, storage, 
 
 ## Project status
 
-27 December 2026 · **5/8 stages closed** through Review. The owner accepted **10/10** [frozen MVP requirements](docs/01-understand/mvp-requirements.md) with [bounded AC10 evidence](docs/04-test/acceptance-matrix.md). The original MV3 product retains controlled comparison. No fallback was activated. [PR #1](https://github.com/master1845/PrivacyReceipt/pull/1) merged. REL-001 was accepted. **Stage 06 Document is in progress.** No release has been published. Ship (including REL-002) and Automate require separate authorization. The [competition evidence pack](evidence/evidence-pack.md) remains a draft.
+27 December 2026 · **6/8 stages closed** through Document. The owner accepted **10/10** [frozen MVP requirements](docs/01-understand/mvp-requirements.md) with [bounded AC10 evidence](docs/04-test/acceptance-matrix.md). The original MV3 product retains controlled comparison. No fallback was activated. [PR #1](https://github.com/master1845/PrivacyReceipt/pull/1) merged. [PR #2](https://github.com/master1845/PrivacyReceipt/pull/2) merged the documentation. The earlier package passed REL-001. Final REL-001 remains mandatory for the revised candidate. No release has been published. Ship (including REL-002) and Automate require separate authorization. The [competition evidence pack](evidence/evidence-pack.md) remains a draft.
 
 [Progress](docs/PROGRESS.md) · [Decisions](docs/DECISIONS.md) · [Roadmap](docs/00-master-plan.md) · [Competition checklist](docs/CONTEST_REQUIREMENTS.md) · [Model records](evidence/model-usage.md)
 

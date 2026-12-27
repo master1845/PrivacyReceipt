@@ -1,11 +1,11 @@
 # PrivacyReceipt — Revised master plan
 
-Version 2.0 · **27 December 2026 · Stage 06 Document in progress.** Understand, Plan, Build, Test and Review closed unconditionally (5/8). The owner accepted 10/10 frozen MVP criteria with layered AC10 limits and accepted REL-001. The original Chrome MV3 product retains controlled comparison. No fallback was activated. No release is published. Stage 07 Ship (mandatory REL-002) and Stage 08 Automate require separate approval. Competition evidence remains a draft.
+Version 2.0 · **27 December 2026 · Stages 01–06 closed unconditionally (6/8).** The owner accepted 10/10 frozen MVP criteria with layered AC10 limits. The original MV3 product retains controlled comparison. No fallback or published release. Earlier REL-001 acceptance covers the earlier package. Final REL-001 and REL-002 remain mandatory. Ship and Automate await separate authorization. Competition evidence remains a draft.
 
 ## Remaining sequence
 
-1. Obtain independent clearance for the exact local documentation candidate under [D119](DECISIONS.md#session-119-owner-decisions). After separately authorized publication and integration, verify the 116-R01 corrections on main and obtain explicit owner closure. Keep the evidence draft private.
-2. After separate approval, Ship must verify distribution inputs, source and notices, perform REL-002 in a clean profile and supply the runnable release link.
+1. Obtain independent review and explicit approval for the two [Session 123 proposals](PROGRESS.md). Keep publication, integration and Ship separately gated.
+2. After separate approval, Ship must verify final REL-001, distribution inputs, source and notices, perform REL-002 in a clean profile and supply the runnable release link.
 3. After separate approval, Automate must implement and verify CI (116-R02) and retain actual run evidence. Complete the evidence file only after Stage 08.
 
 D118-07 accelerates work where feasible. The [27 December target](CONTEST_REQUIREMENTS.md) cannot waive gates. No identified unresolved production defect is carried forward.

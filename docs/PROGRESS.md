@@ -1,6 +1,28 @@
 # Project Progress
 
-## Session 119 · Current status
+## Session 123 · Current status
+
+**27 December 2026 · Stages 01–06 closed unconditionally (6/8).** The owner accepted 10/10 frozen MVP criteria with layered AC10 limits. The original MV3 product retains controlled comparison. No fallback or published release. Earlier REL-001 acceptance covers the earlier package. Final REL-001 and REL-002 remain mandatory. Ship and Automate await separate authorization. Competition evidence remains a draft.
+
+[PR #1](https://github.com/master1845/PrivacyReceipt/pull/1) merged at `1eb641b`, still the public `stage/03-build` tip. [PR #2](https://github.com/master1845/PrivacyReceipt/pull/2) fast-forwarded public `main` to `521a5403e71b48729d28c0b5bce2353388568b92`, also the public `stage/06-document` tip. The owner closed 116-R01 and Document under [D122](DECISIONS.md#session-122--document-closure). No CI pass was established.
+
+### Accepted R2 candidate
+
+Session 122 closed after the comparison feedback correction. Session 123 authenticated the following SHA-256 values on local `polish/ui-copy` against the PR #2 baseline.
+
+| Scope | SHA-256 |
+|---|---|
+| 36 production files, raw checkout bytes | `e0d5ef14480428e67738659111a659e86299c90fa67c18a3675bbf421ff66f71` |
+| Cumulative Git patch, six presentation files, four tests and the guide | `661d69213eff20fe8ec69c376088bcca111bfa8b26febb26daa7bb8377f26510` |
+| R2 correction relative to R1 | `94efb6d43301ea421de167a2c2d848acaf5623d9c8310372c2f60360e2fc1088` |
+
+Independent review and explicit owner approval must precede staging or committing the candidate and separate administrative update. Publication and integration require separate decisions. [121-F01](DECISIONS.md#121-f01--administrative-follow-up) remains pending persistence and future Ship instructions.
+
+- **REL-001** — Recheck final package inventory, repeatability and licensing against R2. Earlier package hashes cannot qualify changed bytes.
+- **REL-002** — Verify the packaged installation in a clean profile during separately authorized Ship.
+- **116-R02** — Implement and verify CI in Stage 08. Preserve actual run evidence.
+
+## Session 119 · Historical checkpoint
 
 **27 December 2026 · Stage 06 Document in progress.** Understand, Plan, Build, Test and Review closed unconditionally (5/8). The owner accepted 10/10 frozen MVP criteria with layered AC10 limits and accepted REL-001. The original Chrome MV3 product retains controlled comparison. No fallback was activated. No release is published. Stage 07 Ship (mandatory REL-002) and Stage 08 Automate require separate approval. Competition evidence remains a draft.
 

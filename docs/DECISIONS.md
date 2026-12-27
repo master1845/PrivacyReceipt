@@ -804,3 +804,87 @@ Session 118 is local only. The final evidence file must wait for Stage 08. No st
 - D119-04 — Accept [evidence recovery](../evidence/evidence-pack.md#recovery-and-redaction-report) as a preparation checkpoint. Require manual privacy clearance and later-stage evidence before final submission.
 - D119-05 — Authorize one documentation-only local commit limited to the 21 reviewed paths. Independent clearance of the exact final candidate must precede staging and committing. Recheck the fingerprints and scope before staging and inspect the complete staged diff before committing. No push or merge.
 - D119-06 — Keep Stage 06 open until publication, integration and explicit owner closure. Publication and integration require separate authorization. Ship remains separately gated.
+
+## Sessions 120 and 121 · Publication and integration
+
+27 December 2026. Decision lines transcribed from the two session authorization records. The [execution summary](../evidence/evidence-pack.md#sessions-119123) distinguishes owner decisions from work performed.
+
+### Session 120
+
+- D120-01 Accept Session 119 completion and local commit verification, retaining accurate Codex attribution.
+- D120-02 Authorize live repository preflight, authentication, branch policy and final documentation disclosure checks.
+- D120-03 Authorize a normal, non-force push of the exact verified commit to stage/06-document, conditional on successful preflight.
+- D120-04 Authorize creation of a documentation-only pull request targeting authenticated main. Verify its exact head, base, diff and available checks.
+- D120-05 Require independent review of the published pull request and separate owner authorization before integration. Preserve meaningful Git history.
+- D120-06 Keep Stage 06 open until remote integration, public verification of 116-R01 and explicit closure approval. Retain separate Ship and Automate gates.
+
+### Session 121
+
+- D121-01: Accept Session 120 publication and PR creation with accurate execution attribution.
+- D121-02: Accept independent PR #2 review, including the 21/21 published Git blob identity matches.
+- D121-03: Authorize final live preflight of head, base, repository policy, available checks, disclosure and integration eligibility.
+- D121-04: Authorize the exact normal non-force fast-forward of main from the accepted baseline to the reviewed documentation commit, conditional on successful preflight.
+- D121-05: Authorize remote-derived verification of integration, the 217-file inventory, accepted production identity, PR disposition and public reconciliation of 116-R01.
+- D121-06: Authorize preparation of the Stage 06 closure handoff. Reserve formal closure and Stage 07 transition for separate explicit owner approval.
+
+## Session 122 · Document closure
+
+Approved handoff summaries follow. Exact individual decision wording as refined is unavailable here.
+
+- D122-01 — Accept the Session 121 evidence after independent review, retaining attribution and limitations.
+- D122-02 — Accept the fast-forward, merged PR #2, preserved history and verified 217-file public inventory.
+- D122-03 — Accept the production and ZIP checks for that baseline. Retain REL-002 for Ship.
+- D122-04 — Close 116-R01 following verification of ten integrated documents. Preserve historical checkpoints, the D117 wording gap and open 116-R02.
+- D122-05 — Formally and unconditionally close Stage 06 Document.
+- D122-06 — Reserve Ship for separate authorization. Release, automation and submission remain gated.
+
+Owner confirmation, as supplied in Session 123
+
+> I approve D122-01, D122-02, D122-03, D122-04, D122-05 and D122-06 as refined in the independent review. I formally close Stage 06 Document and accept closure of 116-R01. Prepare the final Stage 06 closure handoff for the master conversation. Stage 07 Ship will be separately authorized and managed from the master conversation.
+
+### 121-F01 · Administrative follow-up
+
+Summary of the non-blocking finding supplied by the owner. The integrated documents retained the Session 119 checkpoint. Session 123 prepares the decision, status, branch, PR and execution updates alongside the UI work. No standalone Stage 06 closure commit. Preserve earlier instructions as history. Replace any remaining Session 119 operating restrictions with approved Ship instructions only when the owner actually authorizes Stage 07. Persistence and that future authorization record remain pending.
+
+## Session 122 · Pre-release refinement
+
+The owner supplied the following decision wording and confirmations in Session 123.
+
+### R1 review
+
+Approved proposals. The owner replied “approved” and the subsequent master response confirmed the entire group.
+
+- D122-R01: Accept the independent offline review.
+- D122-R02: Accept remediation of both wording findings.
+- D122-R03: Accept the six user guide corrections.
+- D122-R04: Carry forward the administrative status correction.
+- D122-R05: Authorize bounded native visual inspection on your laptop.
+- D122-R06: Reserve final candidate acceptance and Git publication until visual inspection passes.
+
+**Finding 122-R03 · Low · Administrative wording.** Append-only correction under D122-R04, newly supplied for Session 123. Decision D122-R03 above concerns the guide.
+
+> The Session 122 R1 handoff incorrectly described Stage 06 Document as open. Stage 06 was formally and unconditionally closed under D122-05 following Session 121. Session 122 was a separately authorized pre-release refinement and did not reopen Stage 06. The original handoff is preserved as historical evidence.
+
+### R2 remediation
+
+- D122-V01: Accept the independent native visual review and confirmed 122-V01 finding.
+- D122-V02: Authorize bounded R2 presentation-state remediation and targeted regression tests.
+- D122-V03: Authorize targeted native verification of comparison feedback invalidation.
+- D122-V04: Defer the remaining minor cosmetic observations without waiving any frozen requirement.
+- D122-V05: End further discretionary UI polish after successful R2 verification and proceed toward Ship authorization.
+- D122-V06: Retain separate final candidate acceptance, Git publication, REL-001, REL-002 and release approvals.
+
+> I approve D122-V01, D122-V02, D122-V03, D122-V04, D122-V05, D122-V06. Proceed with bounded Session 122 R2 remediation.
+
+### Final acceptance
+
+- D122-F01: Accept the bounded independent R2 artifact review and its verification limitations.
+- D122-F02: Accept remediation of 122-V01 and the recorded regression and native verification evidence.
+- D122-F03: Accept the complete R2 UI refinement as the final production candidate, subject to exact workspace authentication.
+- D122-F04: Conclude Session 122 and defer all remaining minor cosmetic observations.
+- D122-F05: Authorize Session 123 to prepare controlled Git persistence of the exact accepted candidate, with publication and integration separately gated.
+- D122-F06: Retain all six lifecycle closures, mandatory final REL-001, REL-002 and separate Stage 07 authorization.
+
+> I approve D122-F01, D122-F02, D122-F03, D122-F04, D122-F05, D122-F06. Proceed with final Session 122 closure and Session 123 preparation.
+
+**Disposition.** Finding 122-V01 is closed. Session 122 is closed. Session 123 authenticated the [accepted R2 identity](PROGRESS.md#accepted-r2-candidate). D122-S01 through D122-S09 remain unapproved proposals.

@@ -1,6 +1,6 @@
 # PrivacyReceipt · Competition evidence overview
 
-**27 December 2026 · Stage 06 Document in progress.** Understand, Plan, Build, Test and Review closed unconditionally (5/8), 10/10 frozen MVP criteria owner-accepted, REL-001 accepted. Controlled comparison remains in the original MV3 product. No fallback or published release. This is a working index. The evidence file is unfinished. Stage 07 (including REL-002) and Stage 08 need separate approval.
+**27 December 2026 · Stages 01–06 closed unconditionally (6/8).** The owner accepted 10/10 frozen MVP criteria with layered AC10 limits. The original MV3 product retains controlled comparison. No fallback or published release. Earlier REL-001 acceptance covers the earlier package. Final REL-001 and REL-002 remain mandatory. Ship and Automate await separate authorization. Competition evidence remains a draft.
 
 ## Reviewer route
 
@@ -14,6 +14,16 @@
 | Document | [118 execution](sessions/118-document.md), [user guide](../docs/06-document/guide.md) and [submission checklist](../docs/CONTEST_REQUIREMENTS.md). |
 
 [PR #1](https://github.com/master1845/PrivacyReceipt/pull/1) preserved 25 commits at [1eb641b](https://github.com/master1845/PrivacyReceipt/commit/1eb641ba882d2af1ada744229d8dd38915cc292d) on main and stage/03-build. No check runs were returned at the owner review. No CI pass is inferred.
+
+## Sessions 119–123
+
+27 December 2026. [Decisions and corrections](../docs/DECISIONS.md#sessions-120-and-121--publication-and-integration) · [Candidate fingerprints](../docs/PROGRESS.md#accepted-r2-candidate) · [Execution metadata](model-usage.md#recent-execution-records)
+
+- **119–120.** Codex prepared the 21-path documentation commit, then published the reviewed branch and opened [PR #2](https://github.com/master1845/PrivacyReceipt/pull/2) via GitHub REST after the connector declined creation. The owner reported independent conversational review matching all 21 published blobs. No GitHub review approval is claimed.
+- **121.** Codex fast-forwarded main after preflight and verified all 217 integrated files and the ten documents relevant to 116-R01. Reproduction of the earlier package used reference timestamps. No checks were available. The owner subsequently closed Document and 116-R01.
+- **122.** The initial wording changes covered six presentation files and four tests. Offline review recorded 554 passes each for baseline and candidate. R1 clarified when scripting is required, distinguished permission and version recovery, and aligned six guide labels. The owner operated Chrome while Codex inspected synthetic states. Withdrawing confirmation hid the comparison but left “Comparison ready.” visible. The owner confirmed 122-V01. Source inspection found the behavior predates R1.
+- **122 R2.** The comparison region now carries the result or reason and clears stale feedback. The archived Node 22.23.4 run passed 557/557 across 29 files, including 20 controller tests. Against R1 the three new tests failed as expected. Targeted native inspection covered withdrawal, reconfirmation, recomparison and replacement of the second receipt. Offline tests covered both slots and loss of the selected current run. No screen-reader measurement or new capture qualification. The owner accepted the bounded review and closed 122-V01.
+- **123.** Codex checked Git and GitHub identities, verified the review manifest, matched all production files and the exact patch, and authenticated the final TAP totals and suite list. No evidence of a candidate change requiring a rerun. No fresh regression or native campaign. Local branch preparation and administrative reconciliation only. No release or submission.
 
 ## Attribution and inventory
 
