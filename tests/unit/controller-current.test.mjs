@@ -17,7 +17,7 @@ async function open(initial = finalized("A")) {
   function el(id) {
     if (!nodes.has(id)) nodes.set(id, {
       addEventListener(k, f) { this[k] = f; },
-      replaceChildren() { this.display = null; }
+      replaceChildren(...children) { this.display = null; this.children = children; }
     });
     return nodes.get(id);
   }
@@ -41,7 +41,11 @@ async function open(initial = finalized("A")) {
     globalThis: { confirm() { prompts++; return true; } }, URL: { createObjectURL: blob => blob },
     canonicalReceipt: receipt, readLocalReceipt: file => receipt(new TextEncoder().encode(file)),
     renderReceipt(_, mount, value) { mount.display = value.run; },
-    compareControlledReceipts(a, b) { pair = [decode(a), decode(b)]; return {}; }, renderComparison() {}
+    compareControlledReceipts(a, b, confirmed) {
+      pair = [decode(a), decode(b)];
+      return { kind: confirmed ? "comparison" : "rejected" };
+    },
+    renderComparison(_, mount, result) { mount.replaceChildren(result.kind); }
   };
   new Function(...Object.keys(bindings), body)(...Object.values(bindings));
   await turn();
@@ -124,7 +128,7 @@ test("invalid worker response disables actions and a later poll recovers", async
   await h.poll(); check(h, "A");
 });
 test("popup states prerequisites without pending qualification", () => {
-  assert.match(read("popup.html"), /Controlled comparison requires matched fresh normal profiles and the fixed demonstration fixture\./);
+  assert.match(read("popup.html"), /Use two fresh, matching Chrome profiles in normal mode\. In the fixed synthetic demo, manually choose Accept in one and Reject in the other\./);
   assert.doesNotMatch(read("popup.html"), /Native qualification remains pending/);
 });
 
@@ -148,4 +152,74 @@ test("worker replacement invalidates even a reused run identifier", async () => 
   const h = await open();
   h.peer(finalized("A", "two")); await h.poll(); await h.click("save");
   assert.equal(h.calls.find(m => m.type === "c-save")?.epoch, "two");
+});
+
+const importSlot = (h, slot, file) =>
+  h.el("file-" + slot).change({ preventDefault() {}, target: { files: [file] } });
+function confirmPair(h, checked) {
+  const confirmation = h.el("pair-confirm");
+  confirmation.checked = checked;
+  confirmation.change();
+}
+const comparison = h => h.el("comparison").children;
+const feedback = h => h.el("feedback").textContent;
+
+test("withdrawing confirmation clears the result and reconfirming requires Compare", async () => {
+  const h = await open();
+  await h.click("save");
+  const saved = feedback(h);
+  assert.match(saved, /saved locally/);
+  await importSlot(h, 0, "accept");
+  await importSlot(h, 1, "reject");
+  confirmPair(h, true);
+  await h.click("compare");
+  assert.deepEqual(comparison(h), ["comparison"]);
+  assert.equal(feedback(h), saved);
+  confirmPair(h, false);
+  assert.deepEqual(comparison(h), []);
+  confirmPair(h, true);
+  assert.deepEqual(comparison(h), []);
+  await h.click("compare");
+  assert.deepEqual(comparison(h), ["comparison"]);
+  assert.equal(feedback(h), saved);
+});
+
+test("comparison prompts and rejections clear when inputs change", async () => {
+  const h = await open();
+  await h.click("compare");
+  assert.equal(comparison(h)[0].textContent, "Select both receipts first.");
+  assert.equal(feedback(h), undefined);
+  await importSlot(h, 0, "accept");
+  assert.deepEqual(comparison(h), []);
+  await importSlot(h, 1, "reject");
+  await h.click("compare");
+  assert.deepEqual(comparison(h), ["rejected"]);
+  await importSlot(h, 0, "new-accept");
+  assert.deepEqual(comparison(h), []);
+  confirmPair(h, true);
+  await h.click("compare");
+  assert.deepEqual(comparison(h), ["comparison"]);
+  await importSlot(h, 1, "new-reject");
+  assert.deepEqual(comparison(h), []);
+  assert.equal(h.el("pair-confirm").checked, false);
+  confirmPair(h, true);
+  await h.click("compare");
+  assert.deepEqual(h.pair(), ["new-accept", "new-reject"]);
+  assert.deepEqual(comparison(h), ["comparison"]);
+  assert.equal(feedback(h), undefined);
+});
+
+test("loss of a selected current run clears comparison while retaining its slot snapshot", async () => {
+  const h = await open();
+  await h.click("current-0");
+  await importSlot(h, 1, "reject");
+  confirmPair(h, true);
+  await h.click("compare");
+  assert.deepEqual(comparison(h), ["comparison"]);
+  h.peer(idle);
+  await h.poll();
+  assert.deepEqual(comparison(h), []);
+  assert.equal(h.el("pair-confirm").checked, false);
+  assert.equal(h.el("individual-0").display, "A");
+  assert.equal(feedback(h), "The current run changed.");
 });

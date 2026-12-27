@@ -7,38 +7,38 @@
   <link rel="stylesheet" href="popup.css">
 </head>
 <body class="controlled-page">
-<header><h1>Controlled comparison</h1><p>Fixed synthetic fixture · manual consent choices</p></header>
+<header><h1>Controlled comparison</h1><p>Synthetic demo with manual consent choices</p></header>
 <main>
   <section>
     <h2>Prepare a run</h2>
-    <p>Use a fresh unsigned-in normal Chrome profile. Match device, locale, cookie and cache settings,
-      enabled extensions, network and starting page across both profiles. Run a second pair in reverse order.</p>
-    <p>The local fixture must be running. Exact scope is http://fixture.test, http://neutral.test and
-      http://tracker.test. The optional scripting grant permits the packaged bridge on these hosts.</p>
-    <button id="grant">Grant fixture permissions</button>
-    <button id="remove">Remove fixture permissions</button>
-    <p>Confirm each condition only when you have checked it for this run and its paired profile.</p>
-    <label class="check"><input type="checkbox" data-confirm="freshNormalUnusedSignedOut"> Fresh, unused, signed-out normal profile</label>
+    <p>Use a fresh, signed-out Chrome profile in normal mode for each choice. Match Chrome and extension versions.
+      Repeat in reverse order with two more fresh profiles.</p>
+    <p>Keep the local demo server running. Grant access to exactly http://fixture.test, http://neutral.test and http://tracker.test.
+      Scripting is optional at installation but required for controlled runs. It lets PrivacyReceipt’s demo script detect Ready and your choice on these sites.</p>
+    <button id="grant">Grant demo permissions</button>
+    <button id="remove">Remove demo permissions</button>
+    <p>Confirm each condition only after checking both profiles. All are required for comparison.</p>
+    <label class="check"><input type="checkbox" data-confirm="freshNormalUnusedSignedOut"> Unused, signed-out profiles in normal mode</label>
     <label class="check"><input type="checkbox" data-confirm="sameDeviceLocale"> Same device and locale</label>
     <label class="check"><input type="checkbox" data-confirm="sameCookieCacheSettings"> Same cookie and cache settings</label>
     <label class="check"><input type="checkbox" data-confirm="sameEnabledExtensions"> Same enabled extensions</label>
     <label class="check"><input type="checkbox" data-confirm="sameNetwork"> Same network conditions</label>
     <label class="check"><input type="checkbox" data-confirm="sameStartingPage"> Same starting page</label>
-    <label class="check"><input type="checkbox" id="interaction"> Default interaction only</label>
+    <label class="check"><input type="checkbox" id="interaction"> Default steps only, with a manual choice</label>
     <div class="actions">
       <button id="start">Start controlled run</button>
       <button id="stop">Stop and finalize</button>
       <button id="cancel">Cancel run</button>
-      <button id="discard">Discard run and close owned tab</button>
+      <button id="discard">Discard run and close demo tab</button>
     </div>
-    <p id="state" role="status">Connecting to worker.</p>
-    <p>After the readiness cue, wait 10 seconds and manually choose Accept or Reject on the fixture.
-      Return here and stop after the full 10-second post-choice window. Keep the fixture tab open.</p>
+    <p id="state" role="status">Connecting…</p>
+    <p>Wait 10 seconds after Ready appears, then manually choose Accept or Reject. Leave the demo tab open.
+      Return here and wait at least 10 seconds after your choice. Select Stop and finalize when enabled.</p>
   </section>
   <section>
     <h2>Receipt</h2>
     <div id="receipt"></div>
-    <p>Exports contain the declared hosts and observed domains. Review before sharing.</p>
+    <p>Before sharing, check the site, listed hosts, observed domains, run ID and comparison details in the export.</p>
     <div class="actions">
       <button id="save">Save locally</button>
       <button id="export">Export JSON</button>
@@ -46,18 +46,18 @@
   </section>
   <section>
     <h2>Compare receipts</h2>
-    <p>Select the two receipts from the matched profiles. The current run can fill one slot.
-      Imported conditions are reported claims.</p>
+    <p>Select an Accept receipt and a Reject receipt from matching profiles. You can use the current run for either.
+      Imported files report the conditions but can’t prove them.</p>
     <label>First receipt <input id="file-0" type="file" accept=".json,application/json"></label>
-    <button id="current-0">Use current run in first slot</button>
+    <button id="current-0">Use current run for receipt 1</button>
     <p id="slot-0">No receipt selected.</p>
     <div id="individual-0"></div>
     <label>Second receipt <input id="file-1" type="file" accept=".json,application/json"></label>
-    <button id="current-1">Use current run in second slot</button>
+    <button id="current-1">Use current run for receipt 2</button>
     <p id="slot-1">No receipt selected.</p>
     <div id="individual-1"></div>
-    <label class="check"><input id="pair-confirm" type="checkbox"> I confirm both observations followed the reviewed independent-profile fixture protocol.</label>
-    <button id="compare">Compare selected receipts</button>
+    <label class="check"><input id="pair-confirm" type="checkbox"> I confirm both runs followed the demo instructions in separate, fresh, matching profiles.</label>
+    <button id="compare">Compare receipts</button>
     <div id="comparison" aria-live="polite"></div>
   </section>
   <p id="feedback" role="status" aria-live="polite"></p>

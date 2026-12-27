@@ -5,28 +5,28 @@ import { canonicalReceipt, discardNeedsConfirmation, readLocalReceipt,
 
 const byId = (id) => document.getElementById(id);
 const labels = {
-  idle: "Select the website and review its permission scope.", "permission-preparation": "Checking exact permissions…",
-  ready: "Ready to start.", active: "Capture active on the selected tab.",
-  sealing: "Stopping and checking continuity…", finalized: "Capture finalized.",
-  unavailable: "Observation unavailable or interrupted. Discard to prepare a new capture.",
+  idle: "Review site access before starting.", "permission-preparation": "Checking site permissions…",
+  ready: "Ready to start.", active: "Capturing request attempts in the selected tab.",
+  sealing: "Stopping capture and checking for gaps…", finalized: "Capture finalized.",
+  unavailable: "Capture unavailable or interrupted.",
 };
 const reasons = {
-  CAPACITY: "The saved receipt limit has been reached.",
-  QUOTA: "The browser could not allocate more local storage.",
-  REFRESH_REQUIRED: "Refresh saved receipts to reconcile the repository.",
-  STORAGE_FAILURE: "The storage outcome could not be confirmed. Refresh and inspect saved receipts.",
-  CORRUPT_STORE: "Saved records could not be validated. Storage changes are blocked.",
-  STALE_COMMAND: "The selection expired. Open the receipt again.",
-  RECORD_REVIEW_REQUIRED: "Open the saved receipt before reviewing deletion.",
+  CAPACITY: "Receipt storage is full. Export receipts you need before deleting saved copies.",
+  QUOTA: "Chrome couldn’t store this receipt. Free up space and try again.",
+  REFRESH_REQUIRED: "Refresh saved receipts before trying again.",
+  STORAGE_FAILURE: "Couldn’t confirm the change. Refresh saved receipts and check the list.",
+  CORRUPT_STORE: "Saved receipts couldn’t be verified. Saving and deletion are blocked.",
+  STALE_COMMAND: "Selection expired. Reopen the receipt.",
+  RECORD_REVIEW_REQUIRED: "Open the saved receipt before deleting it.",
   NOT_FOUND: "That saved receipt is no longer available.",
-  BUSY: "Finish the pending operation first.",
-  FILE_SIZE: "Choose a receipt file up to 64 KiB.",
-  UNSUPPORTED_VERSION: "This receipt version or domain policy is unsupported.",
-  UNSUPPORTED_POLICY: "This observational policy is unsupported.",
-  RUN_CONFLICT: "A different receipt already uses this run identity.",
-  "unsupported-target": "Enter a supported page and exact origins.",
-  "permission-unavailable": "The effective permission scope differs or could not be verified.",
-  "stale-command": "The capture worker changed. Unsaved observations from it are unavailable.",
+  BUSY: "Wait for the current action to finish.",
+  FILE_SIZE: "Choose a nonempty receipt file up to 64 KiB.",
+  UNSUPPORTED_VERSION: "Unsupported receipt version or domain rules. Choose a compatible export.",
+  UNSUPPORTED_POLICY: "Unsupported capture rules. Choose a compatible export.",
+  RUN_CONFLICT: "Another receipt has the same run ID. Check your saved receipts.",
+  "unsupported-target": "Open an HTTP or HTTPS site and check the listed origins.",
+  "permission-unavailable": "Site permissions changed or couldn’t be verified. Recheck the site.",
+  "stale-command": "PrivacyReceipt restarted. Unsaved observations are unavailable.",
 };
 let worker;
 let view;
@@ -51,9 +51,9 @@ function updateStatus(status) {
     say(reasons["stale-command"]);
   }
   worker = status;
-  const scope = status.scope?.length ? " Selected scope: " + status.scope.map((value) => value.slice(0, -2)).join(", ") + "." : "";
-  const failure = status.state === "unavailable" ? " Start a fresh capture after reviewing the website." : "";
-  byId("state").textContent = (labels[status.state] ?? "Capture worker unavailable.") + scope + failure;
+  const scope = status.scope?.length ? " Selected sites: " + status.scope.map((value) => value.slice(0, -2)).join(", ") + "." : "";
+  const failure = status.state === "unavailable" ? " Select Discard, then recheck the site before starting again." : "";
+  byId("state").textContent = (labels[status.state] ?? "Capture unavailable. Reopen PrivacyReceipt.") + scope + failure;
   const diagnostic = diagnosticText(status.diagnostic);
   byId("diagnostic").hidden = !diagnostic;
   byId("diagnostic-events").textContent = diagnostic;
@@ -80,22 +80,22 @@ function renderControls() {
     byId(id).disabled = busy || (id === "stop" && state === "sealing");
   }
   byId("website").textContent = !idle && worker?.scope?.length ?
-    "Capture scope · " + worker.scope.map(p => p.slice(0, -2)).join(", ") :
-    chosen.origin ? "Selected website · " + chosen.origin :
-    chosen.detection === "mismatch" ? "The entered origin differs from the selected website." :
-    chosen.detection === "invalid" ? "Enter an exact HTTP or HTTPS origin." :
-    chosen.detection === "tab-access" ? "Selected tab access is unavailable. Invoke PrivacyReceipt on the website again." :
-    chosen.detection === "unsupported" ? "Unsupported or inaccessible page. Open an HTTP or HTTPS website and invoke PrivacyReceipt there." :
-      "Detecting the selected website…";
+    "Capture sites · " + worker.scope.map(p => p.slice(0, -2)).join(", ") :
+    chosen.origin ? "Selected site · " + chosen.origin :
+    chosen.detection === "mismatch" ? "The origin doesn’t match the selected site. Check the address." :
+    chosen.detection === "invalid" ? "Enter http:// or https:// and the hostname only." :
+    chosen.detection === "tab-access" ? "Can’t access this tab. Reopen PrivacyReceipt on the site." :
+    chosen.detection === "unsupported" ? "Can’t access this page. Open PrivacyReceipt on an HTTP or HTTPS site." :
+      "Checking the selected tab…";
   byId("scope-review").textContent = idle && chosen.patterns ?
-    "Requested scope · " + chosen.patterns.map(p => p.slice(0, -2)).join(", ") : "";
-  byId("permission-status").textContent = !idle ? "" : !chosen.patterns ? "Review the website and advanced options." :
-    chosen.permissionUnavailable ? "Permission readiness unavailable. Refresh the selected website and try again." :
-    chosen.denied && !chosen.granted ? "Permission denied. Grant the listed origins to continue." :
-    !chosen.granted ? "Permission required for the listed origins." :
-      chosen.qualification !== "qualified" ? "Document qualification failed. Refresh the selected website and try again." :
-      chosen.listenerReady ? "Ready. Start when you want to observe new requests." :
-        "Permission readiness unavailable. Refresh the selected website and try again.";
+    "Requested access · " + chosen.patterns.map(p => p.slice(0, -2)).join(", ") : "";
+  byId("permission-status").textContent = !idle ? "" : !chosen.patterns ? "Check the site and any origins in Advanced capture options." :
+    chosen.permissionUnavailable ? "Can’t verify access. Select Recheck site, then review permissions." :
+    chosen.denied && !chosen.granted ? "Permission denied. Allow access to the listed sites to continue." :
+    !chosen.granted ? "Allow access to the listed sites to start." :
+      chosen.qualification !== "qualified" ? "Can’t verify this page. Reload it and reopen PrivacyReceipt." :
+      chosen.listenerReady ? "Ready to capture new request attempts." :
+        "Can’t verify access. Select Recheck site, then review permissions.";
   display("advanced", idle);
   display("detect", idle);
 }
@@ -116,7 +116,7 @@ function showJson(json, details) {
   if (typeof json !== "string" || json.length > 65536) return false;
   const validated = canonicalReceipt(new TextEncoder().encode(json));
   if (validated.kind !== "receipt") {
-    replyMessage(validated, "Receipt validation failed.");
+    replyMessage(validated, "Couldn’t verify this receipt. Reopen it and try again.");
     return false;
   }
   setView({ ...validated, ...details });
@@ -128,7 +128,7 @@ async function viewCurrent() {
   const result = await send("current-receipt");
   if (result?.kind === "current-receipt") {
     showJson(result.json, { source: "current", saved: result.saved, session: worker.session });
-  } else replyMessage(result, "The finalized receipt is unavailable.");
+  } else replyMessage(result, "The current receipt is unavailable. Check saved receipts.");
 }
 
 async function clearSelection() {
@@ -158,7 +158,7 @@ async function readGrants() {
   }
   if (!list.childElementCount) {
     const empty = document.createElement("li");
-    empty.textContent = "No retained host permissions.";
+    empty.textContent = "No saved site permissions.";
     list.append(empty);
   }
 }
@@ -173,8 +173,8 @@ function action(operation, uncertain = false) {
     try {
       await operation(event);
     } catch {
-      say(uncertain ? "The outcome could not be confirmed. Refresh and inspect saved receipts." :
-        "The operation could not be completed. Check the worker and try again.");
+      say(uncertain ? "Couldn’t confirm the change. Refresh saved receipts and check the list." :
+        "Action failed. Reopen PrivacyReceipt and try again.");
     } finally {
       busy = false;
       renderControls();
@@ -192,7 +192,7 @@ async function detectWebsite() {
 function configureScope() {
   selection.configure(byId("hosts").value, byId("page").value);
   renderControls();
-  void selection.check().then(renderControls).catch(() => say("Permission status is unavailable."));
+  void selection.check().then(renderControls).catch(() => say("Can’t check permissions. Select Recheck site."));
 }
 
 byId("page").addEventListener("input", configureScope);
@@ -208,28 +208,28 @@ byId("controlled").addEventListener("click", action(() =>
   chrome.tabs.create({ url: chrome.runtime.getURL("controlled.html") })));
 byId("grant").addEventListener("click", action(async () => {
   const allowed = await selection.grant();
-  say(allowed ? "Permission granted. Select Start when ready." :
-    "Permission was not confirmed. Reopen PrivacyReceipt to review the scope.");
+  say(allowed ? "Permission granted." :
+    "Couldn’t confirm permission. Reopen PrivacyReceipt to check site access.");
   updateStatus(await send("status"));
   await readGrants();
 }));
 byId("start").addEventListener("click", action(async () => {
   const result = await selection.start();
   if (!result || result.state !== "active") {
-    say("Start could not be confirmed. Review the selected website again.");
+    say("Couldn’t confirm that capture started. Check the status and selected site.");
     updateStatus(await send("status"));
     if (worker?.state === "idle") await detectWebsite();
     return;
   }
   updateStatus(result);
-  say("Capture started. Requests before Start are outside this observation.");
+  say("Capture started. Earlier requests are excluded.");
 }));
 for (const id of ["stop", "cancel"]) {
   byId(id).addEventListener("click", action(async () => {
     const result = await send(id);
     updateStatus(result);
     if (result?.state === "finalized") await viewCurrent();
-    else if (result?.state === "unavailable") say("Capture was interrupted. No complete receipt was created.");
+    else if (result?.state === "unavailable") say("Capture ended without a finalized receipt.");
   }));
 }
 
@@ -237,7 +237,7 @@ byId("discard").addEventListener("click", action(async () => {
   if (worker?.state === "finalized") {
     const result = await send("current-receipt");
     if (result?.kind === "current-receipt" && discardNeedsConfirmation({ source: "current", saved: result.saved }) &&
-        !globalThis.confirm("Discard this unsaved observation? It cannot be recovered.")) return;
+        !globalThis.confirm("Discard this unsaved receipt? You can’t undo this.")) return;
   }
   await clearSelection();
   const result = await send("discard");
@@ -251,9 +251,9 @@ async function refreshList() {
   await clearSelection();
   if (view?.source === "saved") setView(undefined);
   const refresh = await send("refresh-saved");
-  if (refresh?.kind !== "refreshed") return replyMessage(refresh, "Saved receipts could not be refreshed.");
+  if (refresh?.kind !== "refreshed") return replyMessage(refresh, "Couldn’t refresh saved receipts. Try again.");
   const result = await send("list-saved");
-  if (result?.kind !== "list") return replyMessage(result, "Saved receipts could not be listed.");
+  if (result?.kind !== "list") return replyMessage(result, "Couldn’t list saved receipts. Refresh and try again.");
   const select = byId("saved");
   const placeholder = document.createElement("option");
   placeholder.value = "";
@@ -267,7 +267,7 @@ async function refreshList() {
   }
   display("saved", result.records.length > 0);
   display("saved-label", result.records.length > 0);
-  say(result.records.length ? result.records.length + " saved receipts." : "No saved receipts.");
+  say(result.records.length ? "Saved receipts · " + result.records.length : "No saved receipts.");
 }
 byId("list").addEventListener("click", action(refreshList));
 
@@ -279,7 +279,7 @@ byId("saved").addEventListener("change", action(async () => {
   const result = await send("read-saved", { id });
   if (result?.kind === "record" && result.id === byId("saved").value) {
     showJson(result.json, { source: "saved", id, imported: result.imported });
-  } else replyMessage(result, "The selected receipt is unavailable.");
+  } else replyMessage(result, "Receipt unavailable. Refresh saved receipts.");
 }));
 byId("review-delete").addEventListener("click", action(async () => {
   const selected = view;
@@ -287,11 +287,11 @@ byId("review-delete").addEventListener("click", action(async () => {
   if (result?.kind !== "delete-review" || result.id !== selected.id || result.json !== selected.json ||
       view !== selected || byId("saved").value !== selected.id) {
     await clearSelection();
-    return replyMessage(result, "Reopen the selected record before deleting.");
+    return replyMessage(result, "Reopen the saved receipt before deleting it.");
   }
   review = result;
   byId("delete-label").textContent = "Delete saved receipt " + selected.id + " for " +
-    (selected.receipt.site ?? "unresolved site") + "?";
+    (selected.receipt.site ?? "an unknown site") + "? This removes only the saved copy in this profile. Exported files remain.";
   renderControls();
   byId("cancel-delete").focus();
 }));
@@ -306,7 +306,7 @@ byId("delete").addEventListener("click", action(async () => {
   if (result?.kind === "deleted") {
     await refreshList();
     say("Saved receipt deleted.");
-  } else replyMessage(result, "Deletion could not be confirmed. Refresh and inspect saved receipts.");
+  } else replyMessage(result, "Couldn’t confirm deletion. Refresh saved receipts and check the list.");
 }, true));
 
 byId("file").addEventListener("change", action(async (event) => {
@@ -314,11 +314,11 @@ byId("file").addEventListener("change", action(async (event) => {
   event.target.value = "";
   if (!file) return;
   const result = await readLocalReceipt(file);
-  if (result.kind !== "receipt") return replyMessage(result, "The selected file is not a valid receipt.");
+  if (result.kind !== "receipt") return replyMessage(result, "Invalid receipt. Choose a fresh JSON export.");
   await clearSelection();
   byId("saved").value = "";
   setView({ ...result, source: "import", imported: true });
-  say("Receipt imported for viewing. Use Save receipt to store it.");
+  say("Imported for viewing only. Select Save receipt to keep a local copy.");
 }));
 
 byId("save").addEventListener("click", action(async () => {
@@ -327,17 +327,17 @@ byId("save").addEventListener("click", action(async () => {
   if (selected?.source === "current") {
     const fresh = await send("current-receipt");
     if (fresh?.kind !== "current-receipt" || fresh.json !== selected.json || worker.session !== selected.session ||
-        !fresh.operation) return say("The current receipt is no longer available for Save.");
+        !fresh.operation) return say("Can’t save this receipt. Reopen the current receipt.");
     result = await send("save", { operation: fresh.operation });
   } else if (selected?.source === "import") {
     const ticket = await send("import-ticket");
-    if (ticket?.kind !== "import-ticket") return replyMessage(ticket, "Import Save is unavailable.");
+    if (ticket?.kind !== "import-ticket") return replyMessage(ticket, "Can’t save this import. Reimport the file and try again.");
     result = await send("save-import", { operation: ticket.operation, json: selected.json });
   }
   if (result?.kind === "saved" || result?.kind === "duplicate") {
     selected.saved = true;
-    say(result.kind === "duplicate" ? "An identical saved receipt already exists." : "Receipt saved locally.");
-  } else replyMessage(result, "Save could not be confirmed. Refresh and inspect saved receipts.");
+    say(result.kind === "duplicate" ? "This receipt is already saved." : "Receipt saved locally.");
+  } else replyMessage(result, "Couldn’t confirm the save. Refresh saved receipts and check the list.");
 }, true));
 
 byId("export").addEventListener("click", action(() => {
@@ -366,7 +366,7 @@ async function poll() {
       const previous = worker;
       updateStatus(result);
       if (previous && previous.epoch !== result.epoch && result.state === "idle") {
-        say("The worker changed. Any unsaved capture was interrupted.");
+        say("PrivacyReceipt restarted. Any unsaved capture was interrupted.");
         await detectWebsite();
       } else if (result.state === "idle") {
         await selection.check();
@@ -374,7 +374,7 @@ async function poll() {
       }
     }
   } catch {
-    if (!busy && revision === actionRevision) byId("state").textContent = "Capture worker unavailable. Reopen the popup to reconnect.";
+    if (!busy && revision === actionRevision) byId("state").textContent = "Connection lost. Reopen PrivacyReceipt.";
   } finally {
     polling = false;
   }

@@ -4,7 +4,7 @@
 
 ## Observe a selected tab
 
-Choose an ordinary HTTP(S) document on the default port. Open the extension on that tab. If the displayed site is stale, use **Refresh selected website**. Under **Advanced capture options** you can confirm the expected origin and add exact origins, one per line, up to 16 including the page. Use scheme and hostname only, such as `https://assets.example.com`. Omitted destinations can be invisible. Review the listed scope before granting access.
+Choose an ordinary HTTP(S) document on the default port. Open the extension on that tab. If the displayed site is stale, use **Recheck site**. Under **Advanced capture options** you can confirm the expected origin and add exact origins, one per line, up to 16 including the page. Use scheme and hostname only, such as `https://assets.example.com`. Omitted destinations can be invisible. Review the listed scope before granting access.
 
 | Manifest capability | Why it is used |
 |---|---|
@@ -14,7 +14,7 @@ Choose an ordinary HTTP(S) document on the default port. Open the extension on t
 | Optional HTTP and HTTPS hosts | Request site access for the specified scope. Chrome can retain grants across tabs and runs. |
 | Optional `scripting` | Install the packaged bridge for the controlled fixture to report readiness and a manual choice. |
 
-**Start capture** appears after permission, listener and document checks. Denial blocks Start. If qualification fails, refresh the selected website, reopen the popup and check the site and grants again. Start explicitly, interact in the same document, then use **Stop** within five minutes. **Cancel capture** ends an unwanted run. Check **View current receipt** before discarding anything. If the worker changes, the page navigates, permissions change or a run is interrupted, follow the warning and start a fresh run. Unsaved data can be lost. To revoke retained site access, expand **Retained browser permissions**, refresh permissions and use **Remove**. The controller has a separate **Remove fixture permissions** action.
+**Start capture** appears after permission, listener and document checks. Denial blocks Start. If qualification fails, refresh the selected website, reopen the popup and check the site and grants again. Start explicitly, interact in the same document, then use **Stop** within five minutes. **Cancel capture** ends an unwanted run. Check **View current receipt** before discarding anything. If the worker changes, the page navigates, permissions change or a run is interrupted, follow the warning and start a fresh run. Unsaved data can be lost. To revoke retained site access, expand **Site permissions**, refresh permissions and use **Remove**. The controller has a separate **Remove demo permissions** action.
 
 ## Read and manage receipts
 
@@ -37,9 +37,9 @@ This exercise uses a local synthetic page. It does not click arbitrary consent b
 From the repository root run `node tools/fixture/run-controlled.mjs` and leave it running. The [fixture service](../../tools/fixture/fixture-service.mjs) binds IPv4 loopback. Resolve port conflicts or DNS/proxy/HTTPS upgrades before testing. Keep the HTTP names and port unchanged. Avoid visiting the fixture in a fresh run profile before Start.
 
 1. Prepare two unused, unsigned-in normal Chrome profiles with the same Chrome and extension versions, device, locale, cookie and cache settings, extensions, network and starting page. Load the same unpacked extension in each. A second tab or Incognito window cannot replace a fresh profile.
-2. In the first profile open **Controlled comparison → Open comparison controller**. Click **Grant fixture permissions** for scripting and the three HTTP hosts. The grant set must match exactly. If unrelated host grants remain, start with a fresh profile. Check each preparation box only after checking the actual condition. Use the default interaction. Keep the controller open.
+2. In the first profile open **Controlled comparison → Open comparison**. Click **Grant demo permissions** for scripting and the three HTTP hosts. The grant set must match exactly. If unrelated host grants remain, start with a fresh profile. Check each preparation box only after checking the actual condition. Use the default interaction. Keep the controller open.
 3. Click **Start controlled run**. Let the controller open its own fixture tab. Wait for **Ready**, then wait **10 seconds** and manually choose **Accept optional cookies**. Leave the fixture open. Return to the controller, wait for the full 10-second post-choice window and **Stop and finalize** when enabled. Export the receipt before discarding the run.
-4. Repeat in the other profile with **Reject optional cookies**. In **Compare receipts**, select both files or use the current run for one slot. Check the individual receipts and confirm the independent-profile protocol only if true. Click **Compare selected receipts**. Repeat with two more fresh profiles in reverse order for the counterbalanced protocol. End the server with Ctrl+C and remove temporary mappings.
+4. Repeat in the other profile with **Reject optional cookies**. In **Compare receipts**, select both files or use the current run for one slot. Check the individual receipts and confirm the independent-profile protocol only if true. Click **Compare receipts**. Repeat with two more fresh profiles in reverse order for the counterbalanced protocol. End the server with Ctrl+C and remove temporary mappings.
 
 | Synthetic expectation | Baseline | After choice | Total |
 |---|---:|---:|---:|

@@ -9,36 +9,36 @@
 <body>
   <header>
     <h1>PrivacyReceipt</h1>
-    <p id="state" role="status">Connecting to the capture worker…</p>
+    <p id="state" role="status">Connecting…</p>
     <details id="diagnostic" hidden>
-      <summary>Handoff diagnostics</summary>
-      <p>Temporary event categories for this worker session.</p>
+      <summary>Capture diagnostics</summary>
+      <p>Temporary event codes for this background session.</p>
       <p id="diagnostic-events"></p>
     </details>
   </header>
   <main>
     <section aria-labelledby="capture-heading">
       <h2 id="capture-heading">Capture</h2>
-      <p id="website" role="status">Detecting the selected website…</p>
-      <button id="detect" type="button">Refresh selected website</button>
+      <p id="website" role="status">Checking the selected tab…</p>
+      <button id="detect" type="button">Recheck site</button>
       <p id="permission-status" role="status"></p>
       <p id="scope-review"></p>
       <button id="grant" type="button" hidden>Grant website permission</button>
       <details id="advanced">
         <summary>Advanced capture options</summary>
-        <label for="page">Expected website origin (optional)</label>
+        <label for="page">Expected origin (optional)</label>
         <input id="page" type="url" maxlength="264" autocomplete="off" spellcheck="false"
           placeholder="https://example.com" aria-describedby="page-help">
-        <small id="page-help">Enter an origin to confirm the selected website. Capture always uses the selected tab.</small>
-        <button id="confirm-site" type="button">Confirm website origin</button>
+        <small id="page-help">Use http:// or https:// and the hostname only. Capture always uses the selected tab.</small>
+        <button id="confirm-site" type="button">Check origin</button>
         <label for="hosts">Additional origins</label>
         <textarea id="hosts" rows="2" maxlength="4300" spellcheck="false"
           placeholder="https://assets.example.com" aria-describedby="hosts-help"></textarea>
-        <small id="hosts-help">One exact HTTP(S) origin per line. The page origin is included.</small>
+        <small id="hosts-help">One exact HTTP or HTTPS origin per line, up to 16 including this site. “Recheck site” clears both fields.</small>
       </details>
       <details id="grant-details">
-        <summary>Retained browser permissions</summary>
-        <p>Each grant applies across Chrome for its origin. Capture uses only the selected tab and approved scope.</p>
+        <summary>Site permissions</summary>
+        <p>Permissions apply across Chrome tabs and can persist between runs. Capture uses only the selected tab and approved origins.</p>
         <ul id="grants"></ul>
         <button id="read-grants" type="button">Refresh permissions</button>
       </details>
@@ -49,17 +49,17 @@
         <button id="discard" type="button" hidden>Discard</button>
         <button id="current" type="button" hidden>View current receipt</button>
       </div>
-      <p>The selected website stays open. Capture begins after Start and ends on Stop or interruption.</p>
+      <p>“Start capture” keeps the page open. Capture ends on Stop or interruption.</p>
       <details>
         <summary>Controlled comparison</summary>
-        <p>Controlled comparison requires matched fresh normal profiles and the fixed demonstration fixture. Use the separate controller for manual consent choices.</p>
-        <button id="controlled" type="button">Open comparison controller</button>
+        <p>Use two fresh, matching Chrome profiles in normal mode. In the fixed synthetic demo, manually choose Accept in one and Reject in the other.</p>
+        <button id="controlled" type="button">Open comparison</button>
       </details>
       <details>
-        <summary>What capture can observe</summary>
-        <p>Initial navigation, some early requests, activity outside selected permissions, browser-invisible activity and late callbacks can be omitted. Zero observations does not establish zero network activity. A run expires after five minutes.</p>
-        <p>Unsaved capture is volatile. Receipts are stored only after explicit Save.</p>
-        <p>A worker interruption ends capture. Start a fresh run if the worker has changed.</p>
+        <summary>Capture limits</summary>
+        <p>Capture lasts up to five minutes. It can miss the initial page load, early requests and late reports. It excludes activity outside your permissions or hidden by Chrome. An empty receipt doesn’t rule out network activity or tracking.</p>
+        <p>Unsaved data can be lost. Select Save receipt to keep a local copy.</p>
+        <p>If PrivacyReceipt restarts, capture ends. Start a new capture.</p>
       </details>
     </section>
     <section aria-labelledby="receipts-heading">
@@ -71,7 +71,7 @@
       <label for="saved" id="saved-label" hidden>Saved receipt</label>
       <select id="saved" hidden aria-labelledby="saved-label"></select>
       <div id="receipt"></div>
-      <p id="export-warning" hidden>Exported receipts include the site, declared hosts and observed domains. Review these details before sharing.</p>
+      <p id="export-warning" hidden>Before sharing, check the site, listed hosts, observed domains, run ID and any comparison details in the export.</p>
       <div class="actions">
         <button id="save" type="button" hidden>Save receipt</button>
         <button id="export" type="button" aria-describedby="export-warning" hidden>Export JSON</button>

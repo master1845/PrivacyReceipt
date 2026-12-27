@@ -219,9 +219,9 @@ test("oracle mismatch remains viewable, stores only on Save Import and reopens a
   } };
   const mount = doc.createElement("div");
   renderReceipt(doc, mount, selected.receipt, "imported");
-  assert.ok(mount.children.some(({ textContent }) => textContent === "Imported · conditions reported"));
-  assert.ok(mount.children.some(({ textContent }) => textContent.includes("differ from the fixture oracle")));
-  assert.ok(mount.children.some(({ textContent }) => textContent === "Post-choice"));
+  assert.ok(mount.children.some(({ textContent }) => textContent === "Imported receipt. Reported conditions are unverified."));
+  assert.ok(mount.children.some(({ textContent }) => textContent.includes("differ from the expected demo results")));
+  assert.ok(mount.children.some(({ textContent }) => textContent === "After choice"));
 
   assert.equal(repository.prepareSave(selected.bytes, false).code, "CONTROLLED_LOCAL_UNAVAILABLE");
   assert.equal(app.handle({ type: "save-import", json: selected.json }).code, "STALE_COMMAND");

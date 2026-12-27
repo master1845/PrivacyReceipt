@@ -87,5 +87,5 @@ test("receipt observations render stacked labeled rows with provenance and count
   assert.equal(list.children[0].tag, "dl");
   assert.deepEqual(list.children[0].children.map(n => n.textContent),
     ["Domain", "example.test", "Relationship", "First-party", "Classification", "Unclassified", "Count", "2"]);
-  assert.ok(mount.children.some(n => n.textContent === "Phase count: 2"));
+  assert.ok(mount.children.some(n => n.textContent === "Attempts: 2"));
 });

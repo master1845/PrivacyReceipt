@@ -49,14 +49,14 @@ const legacyControlled = () => {
 
 test("receipt timing intervals use a readable range separator", () => {
   const output = renderChecked(controlled());
-  ok(output.includes("Readiness to choice: 9999–10001 ms"));
+  ok(output.includes("Time from Ready to choice: 9999–10001 ms"));
   equal(output.includes("\uFFFD"), false);
 });
 
 test("incomplete legacy popup labels total and both available phase counts partial", () => {
   const output = renderChecked(legacyControlled());
-  for (const text of ["Legacy v1 receipt · incomplete", "Recorded reason: continuity", "Coverage: fixture",
-    "Partial recorded attempts: 5", "Baseline Partial phase count: 2", "Post-choice Partial phase count: 3",
+  for (const text of ["Legacy v1 receipt · incomplete", "Reason · Capture may have gaps.", "Coverage: Synthetic demo",
+    "Request attempts (partial): 5", "Before choice Attempts (partial): 2", "After choice Attempts (partial): 3",
     "Classification", "Partial count"]) {
     ok(output.includes(text), text);
   }
@@ -67,22 +67,22 @@ test("incomplete legacy popup distinguishes unavailable phase from partial zero"
   value.phases = { baseline: { total: 0, rows: [] }, post: null };
   value.total = 0;
   const output = renderChecked(value);
-  ok(output.includes("Partial recorded attempts: 0"));
-  ok(output.includes("Baseline Partial phase count: 0 No eligible observations were recorded."));
-  ok(output.includes("Post-choice Phase unavailable."));
+  ok(output.includes("Request attempts (partial): 0"));
+  ok(output.includes("Before choice Attempts (partial): 0 No eligible attempts recorded. This doesn’t rule out network activity or tracking."));
+  ok(output.includes("After choice No data available for this phase."));
 });
 
 test("complete legacy popup has no partial warning", () => {
   const value = { ...legacyControlled(), status: "complete", reason: null };
   const output = renderChecked(value);
-  ok(output.includes("Recorded attempts: 5"));
+  ok(output.includes("Recorded request attempts: 5"));
   equal(/partial/i.test(output), false);
 });
 
 test("supported v2 popup retains finalized presentation without partial labels", () => {
   const output = renderChecked(controlled());
-  for (const text of ["Finalized observation", "Imported · conditions reported", "Admitted observations: 5",
-    "Coverage: fixture", "Requires pair validation."]) ok(output.includes(text), text);
+  for (const text of ["Finalized observation. Request attempts don’t prove successful transfers.", "Imported receipt. Reported conditions are unverified.", "Observed request attempts: 5",
+    "Coverage: Synthetic demo", "Comparison requires a valid pair of version 2 receipts."]) ok(output.includes(text), text);
   equal(/partial/i.test(output), false);
 });
 
@@ -92,8 +92,8 @@ test("pair validation guidance retains explicit fixture rejection", () => {
   value.phases.post.total++;
   value.total++;
   const output = renderChecked(value);
-  ok(output.includes("Requires pair validation."));
-  ok(output.includes("This receipt is ineligible for comparison."));
+  ok(output.includes("Comparison requires a valid pair of version 2 receipts."));
+  ok(output.includes("This receipt can’t be compared."));
 });
 
 test("fresh healthy empty receipt uses exact standalone v2 fields and scope", () => {
@@ -305,8 +305,8 @@ test("the packaged popup requests exact authority on submit, starts explicitly a
     await node("file").handlers.change({ ...event, target: { value: "", files: [{ size: bytes.length,
       arrayBuffer: async () => bytes.buffer }] } });
     const flatten = n => [n.textContent, ...(n.children ?? []).map(flatten)].filter(Boolean).join(" ");
-    ok(flatten(node("receipt")).includes("Partial recorded attempts: 5"));
-    ok(flatten(node("receipt")).includes("Post-choice Partial phase count: 3"));
+    ok(flatten(node("receipt")).includes("Request attempts (partial): 5"));
+    ok(flatten(node("receipt")).includes("After choice Attempts (partial): 3"));
     equal((await harness.status()).state, "idle");
   } finally {
     URL.createObjectURL = createObjectURL;
