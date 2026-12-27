@@ -1,6 +1,18 @@
 # Decisions and Assumptions
 
-## Session 119 · Current status
+## Session 127 · Current status
+
+**Stage 07 Ship remains open under D127.** The owner concluded Session 126 as PASS and accepted consolidated REL-002. Final REL-001 and distribution licensing remain accepted. Stages 01–06 are unconditionally closed. All 10 frozen MVP criteria retain acceptance with layered AC10 limits. The original MV3 controlled comparison remains in place. No fallback or public release. Stage 08 is unauthorized and competition evidence remains a draft. See [Session 127 decisions](#session-127--owner-decisions).
+
+### Historical Ship checkpoints
+
+**Stage 07 Ship open under D126.** Session 125 concluded as PARTIAL. The owner accepted its standalone smoke, eligible Pair 1 and Pair 1 R2 feedback evidence. The fresh Reject-then-Accept pair met both timing windows and the exact fixture oracle. The participant verified imported comparison and feedback reset, and cleanup and preservation passed. Consolidated REL-002 has a technical PASS recommendation pending independent review and owner acceptance. Final REL-001 and distribution licensing remain owner accepted for the exact R2 ZIP. All six lifecycle closures, 10/10 MVP acceptance and layered AC10 limits remain in force.
+
+**27 December 2026 · Stage 07 Ship open under D125.** The owner concluded Session 124 and accepted final REL-001 and distribution licensing for the exact R2 ZIP. Session 125 native REL-002 is BLOCKED. Standalone and Pair 1 passed. Pair 2 stopped after A2 could not resolve the fixture following automatic hosts restoration. B2 and Pair 2 comparison remain unexecuted. Six lifecycle stages remain closed unconditionally and all ten frozen MVP criteria retain owner acceptance with layered AC10 limits. The original MV3 controlled comparison remains the accepted product scope. Stage 08 requires separate authorization.
+
+Session 124 historical checkpoint. **27 December 2026 · Stage 07 Ship open under D124.** Stages 01–06 closed unconditionally, 10/10 frozen criteria accepted with layered AC10 limits. The original MV3 extension retains controlled comparison. Session 123 closed after PR #3 merged. Session 124 verified final R2 REL-001 locally. Independent review and native REL-002 remain pending. No fallback or published release. Stage 08 remains unauthorized and competition evidence remains a draft. See [Ship authorization](#session-124--ship-authorization). Earlier instructions retain their dated scope.
+
+## Session 119 · Historical checkpoint
 
 **27 December 2026 · Stage 06 Document in progress.** Understand, Plan, Build, Test and Review closed unconditionally (5/8). The owner accepted 10/10 frozen MVP criteria with layered AC10 limits and accepted REL-001. The original Chrome MV3 product retains controlled comparison. No fallback was activated. No release is published. Stage 07 Ship (mandatory REL-002) and Stage 08 Automate require separate approval. Competition evidence remains a draft.
 
@@ -807,7 +819,7 @@ Session 118 is local only. The final evidence file must wait for Stage 08. No st
 
 ## Sessions 120 and 121 · Publication and integration
 
-27 December 2026. Decision lines transcribed from the two session authorization records. The [execution summary](../evidence/evidence-pack.md#sessions-119123) distinguishes owner decisions from work performed.
+27 December 2026. Decision lines transcribed from the two session authorization records. The [execution summary](../evidence/evidence-pack.md#sessions-119127) distinguishes owner decisions from work performed.
 
 ### Session 120
 
@@ -888,3 +900,95 @@ Approved proposals. The owner replied “approved” and the subsequent master r
 > I approve D122-F01, D122-F02, D122-F03, D122-F04, D122-F05, D122-F06. Proceed with final Session 122 closure and Session 123 preparation.
 
 **Disposition.** Finding 122-V01 is closed. Session 122 is closed. Session 123 authenticated the [accepted R2 identity](PROGRESS.md#accepted-r2-candidate). D122-S01 through D122-S09 remain unapproved proposals.
+
+
+## Session 123 · Integration authority
+
+Recovered from the verified Session 123 integration authorization record.
+
+The owner explicitly approved D123-01 through D123-06.
+
+- D123-01: Accept Session 123 preparation, local commits and publication with accurate Codex execution attribution.
+- D123-02: Accept the independent PR #3 review within its stated verification limits.
+- D123-03: Accept the two published commits as the intended final candidate, subject to exact fingerprint authentication before integration.
+- D123-04: Authorize a normal non-force fast-forward of main from 521a5403e71b48729d28c0b5bce2353388568b92 to 281db7a8cdf86419c799cd123db9128947d85dce, conditional on successful preflight.
+- D123-05: Authorize remote-derived post-integration verification, including production identity, repository inventory, PR disposition and preservation of historical workspaces.
+- D123-06: Carry forward 123-F01 and remaining administrative reconciliation into Ship. Reserve Stage 07 authorization and all release decisions separately.
+
+## Session 124 · Ship authorization
+
+- D124-01: Accept Session 123 integration and its independent verification, including stated evidence limitations. Formally conclude Session 123.
+- D124-02: Accept public main at 281db7a8cdf86419c799cd123db9128947d85dce as the authoritative Ship baseline.
+- D124-03: Formally authorize Stage 07 Ship. Preserve the frozen MVP, all six lifecycle closures and accepted R2 production behavior.
+- D124-04: Authorize Session 124 release preparation on a dedicated Ship branch or isolated workspace, including final REL-001, reproducible packaging and distribution licensing verification.
+- D124-05: Require REL-002 native release smoke against the exact final application package before distribution.
+- D124-06: Authorize bounded Ship administrative reconciliation, including D123, 121-F01 and 123-F01. Keep historical records intact.
+- D124-07: Target a public GitHub runnable release with clear installation instructions, source provenance, licensing notices and package checksums. Reserve actual publication for separate approval.
+- D124-08: Prohibit discretionary UI refinement, feature additions, dependency changes, permission expansion and acceptance-criteria waivers.
+- D124-09: Retain separate approval for release publication, Stage 07 closure, Stage 08 Automate and final competition submission.
+
+> “I approve D124-01, D124-02, D124-03, D124-04, D124-05, D124-06, D124-07, D124-08, D124-09. Proceed with Session 123 closure and the authorized Stage 07 Ship handoff.”
+
+**Disposition.** Session 123 closed. This unstaged proposal addresses 121-F01 and 123-F01 by recording the approvals, branch history, execution evidence and new operating checkpoint. Persistence requires separate approval. The append-only 122-R03 correction stands. 116-R01 and 122-V01 stay closed. 116-R02 stays open for separately authorized CI verification.
+
+## Session 125 · Owner decisions
+
+> I approve D125-01, D125-02, D125-03, D125-04, D125-05, D125-06, D125-07 and D125-08 as refined in the independent ChatGPT artifact review. Accept final REL-001 and the distribution licensing verification, conclude Session 124 and proceed with preparation of the authorized Session 125 native REL-002 execution.
+
+- D125-01 — Accept Session 124 preparation, the separate Codex read-only review and independent ChatGPT artifact verification, including their respective evidence limitations.
+- D125-02 — Formally accept final REL-001 for the exact 128,313-byte R2 application ZIP with SHA-256 5615fb9ffd5da151231a8d2b6dac32dafc742179f8e2e9880708a7500cdc110a. Designate this exact ZIP as the approved native release smoke candidate.
+- D125-03 — Accept distribution licensing, packaged notices and retained covered-source access verification within the stated review boundaries. Preserve continuing distribution obligations.
+- D125-04 — Accept the nine-file administrative reconciliation in substance. Authorize the bounded correction of 124-F01 and subsequent patch regeneration and verification. Preserve the sealed Session 124 archive.
+- D125-05 — Accept REL-002 readiness and incorporate advisories 124-A01, 124-A02 and 124-A03 where applicable, without expanding or weakening the frozen acceptance requirements.
+- D125-06 — Authorize Session 125 as a bounded participant-assisted native REL-002 execution against the exact accepted application ZIP, including the approved five-profile arrangement, temporary synthetic fixture setup and cleanup.
+- D125-07 — Preserve all six unconditional lifecycle closures, 10/10 MVP acceptance, layered AC10 limitations, frozen production bytes and the original MV3 controlled comparison. No fallback or discretionary refinement.
+- D125-08 — Reserve Git staging, commits, remote publication, release creation, Stage 07 closure, Stage 08 Automate and competition submission for separate explicit owner approval.
+# Supplemental owner authorization, Session 125
+
+After the participant reported omitting all seven preparation checkboxes in A1-01, the owner selected “Authorize one fresh A1 replacement and one Accept retry.” The question specified one additional fresh normal profile beyond the originally approved five, retention of the first attempt, the 45-minute timebox, and all unchanged eligibility requirements. B1 had not been used for a capture when the question was asked.
+
+## Session 125 · Native release smoke
+
+**27 December 2026 · Stage 07 Ship open under D125.** The owner concluded Session 124 and accepted final REL-001 and distribution licensing for the exact R2 ZIP. Session 125 native REL-002 is BLOCKED. Standalone and Pair 1 passed. Pair 2 stopped after A2 could not resolve the fixture following automatic hosts restoration. B2 and Pair 2 comparison remain unexecuted. Six lifecycle stages remain closed unconditionally and all ten frozen MVP criteria retain owner acceptance with layered AC10 limits. The original MV3 controlled comparison remains the accepted product scope. Stage 08 requires separate authorization.
+
+The exact R2 0.1.0 ZIP is 128,313 bytes with SHA-256 5615fb9ffd5da151231a8d2b6dac32dafc742179f8e2e9880708a7500cdc110a. The approved source is 281db7a8cdf86419c799cd123db9128947d85dce, tree 7ee6daec54c03487baeec9505cf6a43ec843ad06. The 36-file production inventory SHA-256 is e0d5ef14480428e67738659111a659e86299c90fa67c18a3675bbf421ff66f71. The package has 36 members. It includes the root project MIT LICENSE and omits the source-only vendor .gitattributes.
+
+D125 accepts the Session 124 preparation, separate Codex read-only review, and independent ChatGPT artifact review within their recorded boundaries. The artifact review supports static package and administrative evidence. The Session 125 native execution record is separate. The sealed Session 124 archive is preserved. Distribution must retain the packaged notices, applicable MIT and MPL-2.0 terms, and continued access to the pinned covered source and PSL inputs.
+
+124-F01 is corrected against the final heading. The private execution sheet records 124-A01. 124-A02 is addressed through an explicit Python sys.flags.optimize == 0 preflight. 124-A03 is addressed by preserving actual checkout CRLF or LF bytes and checking Git's LF representations separately. The 121-F01 and 123-F01 reconciliation remains pending authorized Git persistence. 116-R01 and 122-V01 remain closed. 116-R02 remains open for a separately authorized Stage 08. The 557 regression passes are historical. CI has no verified pass.
+
+Session 125 evidence is private. A separate independent review and owner decision precede acceptance or publication.
+
+## Session 126 · Owner decisions
+
+> I approve D126-01, D126-02, D126-03, D126-04, D126-05, D126-06, D126-07 and D126-08 as refined in the independent ChatGPT artifact review. Accept the verified Session 125 partial results, retain the completed standalone and Pair 1 evidence, formally conclude Session 125 as PARTIAL and proceed with preparation of the authorized Session 126 reversed-pair REL-002 continuation.
+
+- D126-01 — Accept Session 125 partial execution and independent ChatGPT artifact review, including the stated verification and attribution limitations. Formally conclude Session 125 as PARTIAL.
+- D126-02 — Accept the completed standalone smoke, eligible Pair 1 and associated R2 feedback verification as retained portions of REL-002. Do not repeat them absent a material discrepancy.
+- D126-03 — Accept 125-F01 as a documented fixture-environment blocker. Authorize bounded correction of the restoration-guard procedure while preserving automatic and exact environment restoration.
+- D126-04 — Authorize Session 126 to execute the reversed comparison using two fresh normal profiles against the exact owner-accepted release ZIP. Preserve all approved timing, scope, eligibility and evidence requirements.
+- D126-05 — Accept the nine-file administrative reconciliation and verified correction of 124-F01 in substance. Authorize bounded continuation updates and regenerated unstaged patch verification. Preserve sealed earlier archives.
+- D126-06 — Require consolidated REL-002 evidence using the accepted Session 125 results and actual Session 126 results. Final REL-002 acceptance requires independent review and explicit owner approval.
+- D126-07 — Preserve frozen production bytes, final REL-001 acceptance, distribution licensing acceptance, all six lifecycle closures, 10/10 MVP acceptance, layered AC10 limitations and original MV3 controlled comparison. No fallback.
+- D126-08 — Reserve Git staging, commits, remote publication, release creation, Stage 07 closure, Stage 08 automation and competition submission for separate explicit owner approval.
+
+## Session 126 · Reversed REL-002 continuation
+
+**Stage 07 Ship open under D126.** Session 125 concluded as PARTIAL. The owner accepted its standalone smoke, eligible Pair 1 and Pair 1 R2 feedback evidence. The fresh Reject-then-Accept pair met both timing windows and the exact fixture oracle. The participant verified imported comparison and feedback reset, and cleanup and preservation passed. Consolidated REL-002 has a technical PASS recommendation pending independent review and owner acceptance. Final REL-001 and distribution licensing remain owner accepted for the exact R2 ZIP. All six lifecycle closures, 10/10 MVP acceptance and layered AC10 limits remain in force.
+
+125-F01 was addressed by moving profile preparation and offline checks before mapping, using a bounded 20-minute exact-restoration guard and requiring at least four minutes remaining before each Start. The guard activated and logged exact restoration.
+
+121-F01 and 123-F01 reconciliation remains pending authorized persistence. 116-R01 and 122-V01 remain closed. 116-R02 is open for a separately authorized Stage 08. The 557 regression passes are historical. The independent ChatGPT review of Session 125 covered retained artifacts. Native actions were participant-operated, and receipt and environment checks were inspected separately. The minimized evidence omits original receipt identifiers and contains no screenshots. Session 126 evidence is private pending independent review and explicit owner acceptance.
+
+## Session 127 · Owner decisions
+
+> I approve D127-01, D127-02, D127-03, D127-04, D127-05, D127-06, D127-07 and D127-08 as proposed in the independent ChatGPT artifact review. Formally accept consolidated REL-002, close 125-F01 and 125-V01, conclude Session 126 as PASS and proceed with preparation of the authorized Session 127 release finalization.
+
+- D127-01 — Accept Session 126 execution and independent ChatGPT artifact review, including their stated evidence limitations. Formally conclude Session 126 as PASS.
+- D127-02 — Formally accept consolidated REL-002 using the previously accepted Session 125 constituents and verified Session 126 reversed-pair results.
+- D127-03 — Close 125-F01 and 125-V01. Accept the documented fixture recovery, cleanup recovery and preservation evidence within its stated attribution boundaries.
+- D127-04 — Accept the nine-file cumulative administrative reconciliation in substance and authorize bounded final release-status preparation, including persistence of D127 decisions and verification of affected evidence anchors.
+- D127-05 — Authorize Session 127 to prepare and, following exact final candidate checks, create one local administrative commit on a dedicated Ship branch based on the approved public baseline. No production changes.
+- D127-06 — Require the eventual public release to use the exact authenticated 128,313-byte ZIP with SHA-256 5615fb9ffd5da151231a8d2b6dac32dafc742179f8e2e9880708a7500cdc110a. Target version 0.1.0 and proposed tag v0.1.0, subject to conflict checks and publication authorization.
+- D127-07 — Require final release materials to contain clear installation instructions, an accessible installation route, exact source provenance, checksums, licensing notices and covered-source access. Keep private evidence excluded.
+- D127-08 — Preserve all frozen production bytes, six unconditional lifecycle closures, 10/10 MVP acceptance, layered AC10 limits, accepted licensing and original controlled comparison. Reserve remote push, PR integration, tag and release publication, Stage 07 closure, Stage 08 and final submission for separate explicit approval.

@@ -1,8 +1,32 @@
 # PrivacyReceipt — Revised master plan
 
+## Session 127 · Current status
+
+**Stage 07 Ship remains open under D127.** The owner concluded Session 126 as PASS and accepted consolidated REL-002. Final REL-001 and distribution licensing remain accepted. Stages 01–06 are unconditionally closed. All 10 frozen MVP criteria retain acceptance with layered AC10 limits. The original MV3 controlled comparison remains in place. No fallback or public release. Stage 08 is unauthorized and competition evidence remains a draft.
+
+Review the local administrative commit and release materials. Obtain separate approval for integration, tag and publication, then verify the runnable link and seek Ship closure. Keep 116-R02 open for separately approved CI verification.
+
+### Historical Ship checkpoints
+
+Version 2.0 · **Stage 07 Ship open under D126.** Session 125 concluded as PARTIAL. The owner accepted its standalone smoke, eligible Pair 1 and Pair 1 R2 feedback evidence. The fresh Reject-then-Accept pair met both timing windows and the exact fixture oracle. The participant verified imported comparison and feedback reset, and cleanup and preservation passed. Consolidated REL-002 has a technical PASS recommendation pending independent review and owner acceptance. Final REL-001 and distribution licensing remain owner accepted for the exact R2 ZIP. All six lifecycle closures, 10/10 MVP acceptance and layered AC10 limits remain in force.
+
+Version 2.0 · **27 December 2026 · Stage 07 Ship open under D125.** The owner concluded Session 124 and accepted final REL-001 and distribution licensing for the exact R2 ZIP. Session 125 native REL-002 is BLOCKED. Standalone and Pair 1 passed. Pair 2 stopped after A2 could not resolve the fixture following automatic hosts restoration. B2 and Pair 2 comparison remain unexecuted. Six lifecycle stages remain closed unconditionally and all ten frozen MVP criteria retain owner acceptance with layered AC10 limits. The original MV3 controlled comparison remains the accepted product scope. Stage 08 requires separate authorization.
+
+## Historical Session 124 Ship plan
+
+Version 2.0 · **27 December 2026 · Stage 07 Ship open under D124.** Stages 01–06 closed unconditionally, 10/10 frozen criteria accepted with layered AC10 limits. The original MV3 extension retains controlled comparison. Session 123 closed after PR #3 merged. Session 124 verified final R2 REL-001 locally. Independent review and native REL-002 remain pending. No fallback or published release. Stage 08 remains unauthorized and competition evidence remains a draft.
+
+### Historical Session 124 sequence
+
+1. Review [Session 124](PROGRESS.md) and obtain owner direction for REL-002 on the exact package. Resolve any discrepancy before distribution.
+2. Obtain separate authorization for a runnable GitHub release with provenance, installation, checksum, licenses and source access. Reserve Ship closure.
+3. Keep 116-R02 for separately authorized Stage 08. Record actual CI results and seek separate submission approval after privacy review.
+
+## Historical Session 123 instructions
+
 Version 2.0 · **27 December 2026 · Stages 01–06 closed unconditionally (6/8).** The owner accepted 10/10 frozen MVP criteria with layered AC10 limits. The original MV3 product retains controlled comparison. No fallback or published release. Earlier REL-001 acceptance covers the earlier package. Final REL-001 and REL-002 remain mandatory. Ship and Automate await separate authorization. Competition evidence remains a draft.
 
-## Remaining sequence
+### Earlier sequence
 
 1. Obtain independent review and explicit approval for the two [Session 123 proposals](PROGRESS.md). Keep publication, integration and Ship separately gated.
 2. After separate approval, Ship must verify final REL-001, distribution inputs, source and notices, perform REL-002 in a clean profile and supply the runnable release link.

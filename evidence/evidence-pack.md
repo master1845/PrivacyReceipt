@@ -1,6 +1,14 @@
 # PrivacyReceipt · Competition evidence overview
 
-**27 December 2026 · Stages 01–06 closed unconditionally (6/8).** The owner accepted 10/10 frozen MVP criteria with layered AC10 limits. The original MV3 product retains controlled comparison. No fallback or published release. Earlier REL-001 acceptance covers the earlier package. Final REL-001 and REL-002 remain mandatory. Ship and Automate await separate authorization. Competition evidence remains a draft.
+## Session 127 · Current status
+
+**Stage 07 Ship remains open under D127.** The owner concluded Session 126 as PASS and accepted consolidated REL-002. Final REL-001 and distribution licensing remain accepted. Stages 01–06 are unconditionally closed. All 10 frozen MVP criteria retain acceptance with layered AC10 limits. The original MV3 controlled comparison remains in place. No fallback or public release. Stage 08 is unauthorized and competition evidence remains a draft.
+
+### Historical Ship checkpoints
+
+**Stage 07 Ship open under D126.** Session 125 concluded as PARTIAL. The owner accepted its standalone smoke, eligible Pair 1 and Pair 1 R2 feedback evidence. The fresh Reject-then-Accept pair met both timing windows and the exact fixture oracle. The participant verified imported comparison and feedback reset, and cleanup and preservation passed. Consolidated REL-002 has a technical PASS recommendation pending independent review and owner acceptance. Final REL-001 and distribution licensing remain owner accepted for the exact R2 ZIP. All six lifecycle closures, 10/10 MVP acceptance and layered AC10 limits remain in force.
+
+**27 December 2026 · Stage 07 Ship open under D125.** The owner concluded Session 124 and accepted final REL-001 and distribution licensing for the exact R2 ZIP. Session 125 native REL-002 is BLOCKED. Standalone and Pair 1 passed. Pair 2 stopped after A2 could not resolve the fixture following automatic hosts restoration. B2 and Pair 2 comparison remain unexecuted. Six lifecycle stages remain closed unconditionally and all ten frozen MVP criteria retain owner acceptance with layered AC10 limits. The original MV3 controlled comparison remains the accepted product scope. Stage 08 requires separate authorization.
 
 ## Reviewer route
 
@@ -15,7 +23,7 @@
 
 [PR #1](https://github.com/master1845/PrivacyReceipt/pull/1) preserved 25 commits at [1eb641b](https://github.com/master1845/PrivacyReceipt/commit/1eb641ba882d2af1ada744229d8dd38915cc292d) on main and stage/03-build. No check runs were returned at the owner review. No CI pass is inferred.
 
-## Sessions 119–123
+## Sessions 119–127
 
 27 December 2026. [Decisions and corrections](../docs/DECISIONS.md#sessions-120-and-121--publication-and-integration) · [Candidate fingerprints](../docs/PROGRESS.md#accepted-r2-candidate) · [Execution metadata](model-usage.md#recent-execution-records)
 
@@ -23,7 +31,11 @@
 - **121.** Codex fast-forwarded main after preflight and verified all 217 integrated files and the ten documents relevant to 116-R01. Reproduction of the earlier package used reference timestamps. No checks were available. The owner subsequently closed Document and 116-R01.
 - **122.** The initial wording changes covered six presentation files and four tests. Offline review recorded 554 passes each for baseline and candidate. R1 clarified when scripting is required, distinguished permission and version recovery, and aligned six guide labels. The owner operated Chrome while Codex inspected synthetic states. Withdrawing confirmation hid the comparison but left “Comparison ready.” visible. The owner confirmed 122-V01. Source inspection found the behavior predates R1.
 - **122 R2.** The comparison region now carries the result or reason and clears stale feedback. The archived Node 22.23.4 run passed 557/557 across 29 files, including 20 controller tests. Against R1 the three new tests failed as expected. Targeted native inspection covered withdrawal, reconfirmation, recomparison and replacement of the second receipt. Offline tests covered both slots and loss of the selected current run. No screen-reader measurement or new capture qualification. The owner accepted the bounded review and closed 122-V01.
-- **123.** Codex checked Git and GitHub identities, verified the review manifest, matched all production files and the exact patch, and authenticated the final TAP totals and suite list. No evidence of a candidate change requiring a rerun. No fresh regression or native campaign. Local branch preparation and administrative reconciliation only. No release or submission.
+- **123 preparation.** Codex checked Git and GitHub identities, verified the review manifest, matched all production files and the exact patch, and authenticated the final TAP totals and suite list. No evidence of a candidate change requiring a rerun. No fresh regression or native campaign. This checkpoint preceded Git persistence.
+- **123 integration and 124.** Codex committed and published the approved changes, opened [PR #3](https://github.com/master1845/PrivacyReceipt/pull/3), fast-forwarded main and verified the full tree. The owner closed Session 123. [Package evidence](../docs/PROGRESS.md#integration-and-package-evidence) records the two independent builds, licensing checks and limits. Native smoke remains pending.
+- **125.** Standalone and Pair 1 passed. Pair 2 stopped after A2 could not resolve the fixture following automatic hosts restoration. B2 and Pair 2 comparison remain unexecuted. Native REL-002 BLOCKED. The private execution sheet supports separate review.
+- **126.** The fresh Reject-then-Accept pair met both timing windows and the exact fixture oracle. The participant verified imported comparison and feedback reset, and cleanup and preservation passed. Consolidated REL-002 has a technical PASS recommendation pending independent review and owner acceptance.
+- **127.** The owner accepted [consolidated REL-002](../docs/PROGRESS.md#accepted-release-smoke) and concluded Session 126 as PASS. Codex prepared the local administrative checkpoint and release materials. Publication remains pending.
 
 ## Attribution and inventory
 
@@ -55,7 +67,7 @@ Private originals, review materials and the submission draft are separate. The d
 The searchable HTML draft is 4,817,251 bytes. Its two metadata sidecars add 1,233,568 bytes, for 6,050,819 bytes before further consolidation. Keep the eventual single file below 9,000,000 bytes against the stated 10 MB limit. Reserve the remaining 2,949,181 bytes for subsequent evidence and format overhead. Accepted types remain unverified. Use ZIP only if supported.
 
 1. Complete the Session 118 and 119 records, retain the documented gaps and obtain manual privacy clearance. Confirm accepted upload types and the exact submission cutoff, including time zone.
-2. After separate Ship approval, record package provenance, notices, source access, REL-002 clean-profile installation and the runnable release link.
+2. Retain package provenance, notices and source access. Retain accepted REL-002 evidence and add a runnable link only after approved publication.
 3. After separate Automate approval, record 116-R02 implementation, actual CI results and corrections. Then inventory the final evidence, consolidate it into one supported file, rescreen it and verify the upload size. Verify public access and submission requirements separately.
 
 ## Historical evidence index

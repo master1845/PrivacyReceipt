@@ -1,6 +1,75 @@
 # Project Progress
 
-## Session 123 · Current status
+## Session 127 · Release preparation
+
+**Stage 07 Ship remains open under D127.** The owner concluded Session 126 as PASS and accepted consolidated REL-002. Final REL-001 and distribution licensing remain accepted. Stages 01–06 are unconditionally closed. All 10 frozen MVP criteria retain acceptance with layered AC10 limits. The original MV3 controlled comparison remains in place. No fallback or public release. Stage 08 is unauthorized and competition evidence remains a draft.
+
+[Owner approval](DECISIONS.md#session-127--owner-decisions) covers one local administrative commit after verification. Session 127 recovered nine documents from the authenticated Session 126 patch on an isolated branch at `281db7a8cdf86419c799cd123db9128947d85dce`. The release candidate remains the Session 124 package `PrivacyReceipt-0.1.0.zip` (128,313 bytes, SHA-256 `5615fb9ffd5da151231a8d2b6dac32dafc742179f8e2e9880708a7500cdc110a`). This reconciliation changes no production bytes. Preserve the [license notices and source access](../README.md#licensing) checked at packaging. Availability was verified at that time.
+
+### Accepted release smoke
+
+| Session | Accepted evidence | Result |
+|---|---|---|
+| 125 · PARTIAL | Standalone | Denial prevented Start. A limited grant enabled explicit Start and Stop with one observed first-party attempt. JSON export and import, explicit save, reopen, deletion across reload and revocation passed. |
+| 125 | A1-02 Accept then B1-01 Reject | Worst-case paired timing difference 11 ms. |
+| 126 · PASS | A2R-01 Reject then B2R-01 Accept | Worst-case paired timing difference 530 ms. |
+
+Both pairs met the 1,000 ms bound. Each baseline had two attempts. Accept added three and Reject two. Only Accept included `tracker.test`. Neither pair had a Reject-only domain. The participant verified both individual views, the import caveat and R2 feedback. Withdrawal cleared the diff and success. Reconfirmation alone left them clear. Comparing again restored the result. Replacement reset confirmation and the result. Invalid input gave a reason without a stale diff. Exact reversed-pair reason wording was unrecorded.
+
+The independent ChatGPT review verified retained artifacts within their stated limits. Participant observations support the Chrome interactions. Receipt checks support counts and reported conditions. Minimized records omit original identifiers and screenshots and cannot independently establish profile isolation or every runtime action. AC10 retains limits on browser internals, execution contexts and pre-dispatch activity.
+
+### Exceptions and recovery
+
+- A1-01 lacked preparation confirmations and remains ineligible. Automatic restoration blocked A2-01 and B2 never started. The fresh reversed pair preserves those outcomes.
+- 125-F01 and 125-V01 are closed. Session 126 had a helper name collision and a failed background connection before mapping or Start. Foreground startup succeeded. Profile preparation preceded mapping with a 20-minute guard and four-minute minimum reserve. An early restore succeeded. A wrapper typo returned an error after verification. A read-only recheck confirmed original hosts bytes, unresolved test aliases and a free port.
+- Both profiles initially retained demo grants. Cleanup-only reopening removed them. Final checks found no fixture grants, scripting or dedicated processes. The participant confirmed discard and no saved synthetic receipt. Four registered export copies were removed. Private profiles were retained. Protected fingerprints matched.
+
+116-R01 and 122-V01 remain closed. The append-only 122-R03 correction stands. This local candidate reconciles 121-F01 and 123-F01 and carries the technical 124-F01 anchor correction. Public integration remains pending. The 557 regression passes are historical. No CI pass is established. 116-R02 remains open for separately authorized Stage 08.
+
+Review the exact local checkpoint and proposed materials independently before any publication decision. Earlier checkpoints below retain their original scope.
+
+## Session 126 · Historical status
+
+**Stage 07 Ship open under D126.** Session 125 concluded as PARTIAL. The owner accepted its standalone smoke, eligible Pair 1 and Pair 1 R2 feedback evidence. The fresh Reject-then-Accept pair met both timing windows and the exact fixture oracle. The participant verified imported comparison and feedback reset, and cleanup and preservation passed. Consolidated REL-002 has a technical PASS recommendation pending independent review and owner acceptance. Final REL-001 and distribution licensing remain owner accepted for the exact R2 ZIP. All six lifecycle closures, 10/10 MVP acceptance and layered AC10 limits remain in force.
+
+
+## Session 126 · Reversed REL-002 continuation
+
+**Stage 07 Ship open under D126.** Session 125 concluded as PARTIAL. The owner accepted its standalone smoke, eligible Pair 1 and Pair 1 R2 feedback evidence. The fresh Reject-then-Accept pair met both timing windows and the exact fixture oracle. The participant verified imported comparison and feedback reset, and cleanup and preservation passed. Consolidated REL-002 has a technical PASS recommendation pending independent review and owner acceptance. Final REL-001 and distribution licensing remain owner accepted for the exact R2 ZIP. All six lifecycle closures, 10/10 MVP acceptance and layered AC10 limits remain in force.
+
+125-F01 was addressed by moving profile preparation and offline checks before mapping, using a bounded 20-minute exact-restoration guard and requiring at least four minutes remaining before each Start. The guard activated and logged exact restoration.
+
+121-F01 and 123-F01 reconciliation remains pending authorized persistence. 116-R01 and 122-V01 remain closed. 116-R02 is open for a separately authorized Stage 08. The 557 regression passes are historical. The independent ChatGPT review of Session 125 covered retained artifacts. Native actions were participant-operated, and receipt and environment checks were inspected separately. The minimized evidence omits original receipt identifiers and contains no screenshots. Session 126 evidence is private pending independent review and explicit owner acceptance.
+
+**27 December 2026 · Stage 07 Ship open under D125.** The owner concluded Session 124 and accepted final REL-001 and distribution licensing for the exact R2 ZIP. Session 125 native REL-002 is BLOCKED. Standalone and Pair 1 passed. Pair 2 stopped after A2 could not resolve the fixture following automatic hosts restoration. B2 and Pair 2 comparison remain unexecuted. Six lifecycle stages remain closed unconditionally and all ten frozen MVP criteria retain owner acceptance with layered AC10 limits. The original MV3 controlled comparison remains the accepted product scope. Stage 08 requires separate authorization.
+
+## Session 125 · Native release smoke
+
+**27 December 2026 · Stage 07 Ship open under D125.** The owner concluded Session 124 and accepted final REL-001 and distribution licensing for the exact R2 ZIP. Session 125 native REL-002 is BLOCKED. Standalone and Pair 1 passed. Pair 2 stopped after A2 could not resolve the fixture following automatic hosts restoration. B2 and Pair 2 comparison remain unexecuted. Six lifecycle stages remain closed unconditionally and all ten frozen MVP criteria retain owner acceptance with layered AC10 limits. The original MV3 controlled comparison remains the accepted product scope. Stage 08 requires separate authorization.
+
+The exact R2 0.1.0 ZIP is 128,313 bytes with SHA-256 5615fb9ffd5da151231a8d2b6dac32dafc742179f8e2e9880708a7500cdc110a. The approved source is 281db7a8cdf86419c799cd123db9128947d85dce, tree 7ee6daec54c03487baeec9505cf6a43ec843ad06. The 36-file production inventory SHA-256 is e0d5ef14480428e67738659111a659e86299c90fa67c18a3675bbf421ff66f71. The package has 36 members. It includes the root project MIT LICENSE and omits the source-only vendor .gitattributes.
+
+D125 accepts the Session 124 preparation, separate Codex read-only review, and independent ChatGPT artifact review within their recorded boundaries. The artifact review supports static package and administrative evidence. The Session 125 native execution record is separate. The sealed Session 124 archive is preserved. Distribution must retain the packaged notices, applicable MIT and MPL-2.0 terms, and continued access to the pinned covered source and PSL inputs.
+
+124-F01 is corrected against the final heading. The private execution sheet records 124-A01. 124-A02 is addressed through an explicit Python sys.flags.optimize == 0 preflight. 124-A03 is addressed by preserving actual checkout CRLF or LF bytes and checking Git's LF representations separately. The 121-F01 and 123-F01 reconciliation remains pending authorized Git persistence. 116-R01 and 122-V01 remain closed. 116-R02 remains open for a separately authorized Stage 08. The 557 regression passes are historical. CI has no verified pass.
+
+Session 125 evidence is private. A separate independent review and owner decision precede acceptance or publication.
+
+## Session 124 · Historical offline checkpoint
+
+**27 December 2026 · Stage 07 Ship open under D124.** Stages 01–06 closed unconditionally, 10/10 frozen criteria accepted with layered AC10 limits. The original MV3 extension retains controlled comparison. Session 123 closed after PR #3 merged. Session 124 verified final R2 REL-001 locally. Independent review and native REL-002 remain pending. No fallback or published release. Stage 08 remains unauthorized and competition evidence remains a draft.
+
+### Integration and package evidence
+
+After separate authorizations Codex committed the UI revision `ca80e14fbcd7ed9b81d3b7d3fc9d5185080b6006` and the administrative revision `281db7a8cdf86419c799cd123db9128947d85dce`, published `polish/ui-copy`, opened [PR #3](https://github.com/master1845/PrivacyReceipt/pull/3) through REST and fast-forwarded main from PR #2's `521a5403e71b48729d28c0b5bce2353388568b92` without force. GitHub recorded the merge on 27 December at 13:37:43 UTC. Owner-reported independent PR review covered metadata, parentage, paths, selected patches and available statuses. Full byte checks were Codex execution. The owner accepted the integration and independent verification with these limits.
+
+Public main and polish/ui-copy now match. Stage branches stage/03-build and stage/06-document retain the PR #1 and #2 tips respectively. Delivery remained clean on polish/ui-copy with local main at 1eb641b. Session 124 used two fresh detached main checkouts at the exact approved commit. Strict Git integrity, tree `7ee6daec54c03487baeec9505cf6a43ec843ad06`, 217 tracked blobs and both accepted patches matched. Administrative patch SHA-256 from Session 123 was `089855e92e01cec34d6eccda6e877c1685968cfa90b797fa4bafa41bb753f3b6`.
+
+Two independent Windows Python 3.12.6 builds with zlib 1.3.1, DEFLATE 9 and verified Session 114 per-member metadata produced identical `PrivacyReceipt-0.1.0.zip` bytes (128,313 bytes, SHA-256 `5615fb9ffd5da151231a8d2b6dac32dafc742179f8e2e9880708a7500cdc110a`). Both passed CRC and extraction checks. The sorted 36-file payload replaces the source inventory's vendor attributes with root LICENSE. MV3 version 0.1.0, Chrome minimum 123, permissions, CSP, tldts 7.6.9, MIT and MPL notices matched. Pinned source links responded and trie, generator, configuration and PSL bytes matched retained records. Preserve these notices and source access at distribution.
+
+The 557 passing R2 tests including 20 controller tests remain historical. No CI pass inferred. See [decisions](DECISIONS.md#session-124--ship-authorization). This proposal addresses 121-F01 and 123-F01 pending persistence. 116-R01 and 122-V01 remain closed. 116-R02 remains open for Stage 08. Stop for independent review and owner direction before native smoke, Git persistence or publication. Release, stage closure, automation and submission require separate decisions.
+
+## Session 123 · Historical preparation checkpoint
 
 **27 December 2026 · Stages 01–06 closed unconditionally (6/8).** The owner accepted 10/10 frozen MVP criteria with layered AC10 limits. The original MV3 product retains controlled comparison. No fallback or published release. Earlier REL-001 acceptance covers the earlier package. Final REL-001 and REL-002 remain mandatory. Ship and Automate await separate authorization. Competition evidence remains a draft.
 
