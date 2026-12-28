@@ -1,6 +1,10 @@
 # PrivacyReceipt · Competition evidence overview
 
-## Session 127 · Current status
+## Ship and Automate
+
+The owner concluded Session 127 and accepted [Session 128 publication](../docs/PROGRESS.md#public-release-and-ship-closure) as PASS. [PrivacyReceipt v0.1.0](https://github.com/master1845/PrivacyReceipt/releases/tag/v0.1.0) is the runnable release. Stages 01–07 are unconditionally closed. [Session 129 local results](../docs/PROGRESS.md#local-ci-preparation) cover the proposed workflow commands on Windows. Stage 08 remains open pending hosted execution and independent verification. This draft still requires contextual privacy review and submission approval.
+
+## Historical Session 127 · Prepublication status
 
 **Stage 07 Ship remains open under D127.** The owner concluded Session 126 as PASS and accepted consolidated REL-002. Final REL-001 and distribution licensing remain accepted. Stages 01–06 are unconditionally closed. All 10 frozen MVP criteria retain acceptance with layered AC10 limits. The original MV3 controlled comparison remains in place. No fallback or public release. Stage 08 is unauthorized and competition evidence remains a draft.
 

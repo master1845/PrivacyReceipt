@@ -1,6 +1,10 @@
 # Stage 04 acceptance coverage
 
-## Session 127 · Current status
+## Release acceptance
+
+**Stage 08 Automate is open under D130.** Stages 01–07 are unconditionally closed. The owner accepted all ten frozen MVP criteria, final REL-001, consolidated REL-002 and distribution licensing. Preserve layered AC10 limits and the original controlled comparison. [Session 128 passed](../PROGRESS.md#public-release-and-ship-closure). Session 129 local automation does not extend native coverage, selective-deletion evidence or visibility into browser internals, other execution contexts or pre-dispatch activity.
+
+## Historical Session 127 · Prepublication status
 
 **Stage 07 Ship remains open under D127.** The owner concluded Session 126 as PASS and accepted consolidated REL-002. Final REL-001 and distribution licensing remain accepted. Stages 01–06 are unconditionally closed. All 10 frozen MVP criteria retain acceptance with layered AC10 limits. The original MV3 controlled comparison remains in place. No fallback or public release. Stage 08 is unauthorized and competition evidence remains a draft. See [accepted release smoke](../PROGRESS.md#accepted-release-smoke) for the consolidated results and attribution limits.
 

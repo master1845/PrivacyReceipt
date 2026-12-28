@@ -6,7 +6,7 @@
 
 Use desktop Chrome 123 or newer in a normal profile that permits unpacked extensions. Incognito is disabled.
 
-1. Once published, download `PrivacyReceipt-0.1.0.zip` and `PrivacyReceipt-0.1.0.zip.sha256` from the approved GitHub release. The application ZIP is 128,313 bytes.
+1. Download `PrivacyReceipt-0.1.0.zip` and `PrivacyReceipt-0.1.0.zip.sha256` from [PrivacyReceipt v0.1.0](https://github.com/master1845/PrivacyReceipt/releases/tag/v0.1.0). Skip GitHub’s automatic source archives. The application ZIP is 128,313 bytes.
 2. In the download folder, run this PowerShell command and compare the entire SHA-256 with the checksum file and `5615fb9ffd5da151231a8d2b6dac32dafc742179f8e2e9880708a7500cdc110a`. Stop if either differs.
 
    ```powershell
@@ -45,6 +45,10 @@ The [user guide](docs/06-document/guide.md) explains permission scope, storage, 
 - For a quick local check with Node.js 22.23.4, run `node --test tests/unit/controller-current.test.mjs` from the repository root. See [tests and reproduction](docs/06-document/guide.md#tests-and-reproduction) for scope.
 
 ## Project status
+
+[PrivacyReceipt v0.1.0](https://github.com/master1845/PrivacyReceipt/releases/tag/v0.1.0) is available for Chrome 123 and newer. [Ship is closed](docs/PROGRESS.md#public-release-and-ship-closure). [Stage 08](docs/PROGRESS.md#local-ci-preparation) is open. Hosted CI verification remains pending.
+
+### Historical Session 127 status
 
 **Stage 07 Ship remains open under D127.** The owner concluded Session 126 as PASS and accepted consolidated REL-002. Final REL-001 and distribution licensing remain accepted. Stages 01–06 are unconditionally closed. All 10 frozen MVP criteria retain acceptance with layered AC10 limits. The original MV3 controlled comparison remains in place. No fallback or public release. Stage 08 is unauthorized and competition evidence remains a draft. See [accepted release smoke](docs/PROGRESS.md#accepted-release-smoke).
 

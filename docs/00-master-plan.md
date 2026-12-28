@@ -1,6 +1,12 @@
 # PrivacyReceipt — Revised master plan
 
-## Session 127 · Current status
+## Stage 08 Automate
+
+**Stage 08 Automate is open under D130.** Stages 01–07 are unconditionally closed. The owner accepted all ten frozen MVP criteria, final REL-001, consolidated REL-002 and distribution licensing. Preserve layered AC10 limits and the original controlled comparison.
+
+[Session 128 publication](PROGRESS.md#public-release-and-ship-closure) completed Ship. Review the [local CI proposal](PROGRESS.md#local-ci-preparation) and administrative reconciliation separately. Obtain owner approval before staging or publishing. Verify hosted runs independently before closing 116-R02. Keep 128-F01 open through authorized integration. Closure and submission remain separate decisions.
+
+## Historical Session 127 · Prepublication status
 
 **Stage 07 Ship remains open under D127.** The owner concluded Session 126 as PASS and accepted consolidated REL-002. Final REL-001 and distribution licensing remain accepted. Stages 01–06 are unconditionally closed. All 10 frozen MVP criteria retain acceptance with layered AC10 limits. The original MV3 controlled comparison remains in place. No fallback or public release. Stage 08 is unauthorized and competition evidence remains a draft.
 

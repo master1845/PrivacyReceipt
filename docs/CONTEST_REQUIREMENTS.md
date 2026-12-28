@@ -1,6 +1,10 @@
 # Competition requirements
 
-## Session 127 · Current status
+## Session 129 competition check
+
+Seven stages are closed. [Automate remains open](PROGRESS.md#local-ci-preparation). The organizer page linked below confirms the three deliverables, judging weights and one month from the workshop. The calculated date is 28 December 2026. The exact cutoff and time zone remain unknown. The unauthenticated form request returned HTTP 401. Fields and upload limits below rely on retained owner evidence. Verify permitted file types and access before submission. Manual contextual privacy clearance and separate owner approval are pending.
+
+## Historical Session 127 · Prepublication status
 
 **Stage 07 Ship remains open under D127.** The owner concluded Session 126 as PASS and accepted consolidated REL-002. Final REL-001 and distribution licensing remain accepted. Stages 01–06 are unconditionally closed. All 10 frozen MVP criteria retain acceptance with layered AC10 limits. The original MV3 controlled comparison remains in place. No fallback or public release. Stage 08 is unauthorized and competition evidence remains a draft.
 
@@ -15,7 +19,7 @@
 D118-09 records the owner's [organizer page](https://www.geeksforgeeks.org/build-with-codex-access-code) and [submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform) evidence. Session 118 relied on the supplied requirements. Eligibility and live form settings have no independent confirmation here.
 
 - Individual, new publicly accessible project covering all eight lifecycle stages. Include public [GitHub source and commit history](https://github.com/master1845/PrivacyReceipt), [AGENTS.md](../AGENTS.md), [tests](../tests/unit/) and [setup](../README.md).
-- Supply a live project URL or runnable release. The runnable link awaits authorized publication. Include Codex stages, capabilities, models, available chats, responses, time, effort and token information. Mark gaps. Exclude confidential employer code, customer information, credentials and private diagnostics.
+- Supply a live project URL or runnable release. Use [PrivacyReceipt v0.1.0](https://github.com/master1845/PrivacyReceipt/releases/tag/v0.1.0). Include Codex stages, capabilities, models, available chats, responses, time, effort and token information. Mark gaps. Exclude confidential employer code, customer information, credentials and private diagnostics.
 - PR reviews, scheduled tasks, skills and GitHub Actions are welcome additions. Project obligation 116-R02 separately requires CI verification during Automate.
 - Workshop attendance was 28 November 2026 at 8 PM IST. One month gives **28 December 2026** by calculation. Cutoff hour and time zone are unverified. Internal target **27 December 2026**, subject to feasibility and stage approvals.
 - One supported file, maximum **10 MB**. Aim below **9 MB**. Accepted file types are unverified. Use ZIP only if confirmed. See the [evidence plan](../evidence/evidence-pack.md).

@@ -1,6 +1,38 @@
 # Project Progress
 
-## Session 127 · Release preparation
+## Public release and Ship closure
+
+The owner concluded Session 127 under [D128](DECISIONS.md#session-128-publication-authority). In Session 128 Codex verified the original commit, recovered the bundle with its prerequisite history and repeated authenticated conflict checks. [PR #4](https://github.com/master1845/PrivacyReceipt/pull/4) covered nine administrative files. After a parser correction, all nine patches reproduced the candidate tree. GitHub recognized the fast-forward as merged. No check runs or statuses established a CI pass.
+
+The owner [concluded Session 128 as PASS](DECISIONS.md#ship-closure), accepted [PrivacyReceipt v0.1.0](https://github.com/master1845/PrivacyReceipt/releases/tag/v0.1.0) and closed Stage 07 unconditionally. GitHub published release 499920863 at 2026-12-27T19:24:51Z (28 December 2026, 00:54:51 IST). Tag `v0.1.0` points to `64b5969f169e8386de4204254545fdf82620e8d8`. The application was built from `281db7a8cdf86419c799cd123db9128947d85dce`. Both commits share the frozen extension tree.
+
+| Asset | GitHub ID | Bytes | SHA-256 |
+|---|---:|---:|---|
+| PrivacyReceipt-0.1.0.zip | 954010472 | 128313 | `5615fb9ffd5da151231a8d2b6dac32dafc742179f8e2e9880708a7500cdc110a` |
+| PrivacyReceipt-0.1.0.zip.sha256 | 954010578 | 91 | `03dae58a20436cdd28c8278a7ff581fb16c7cdff523a190840023982d23d545e` |
+
+Session 128 verified anonymous downloads, matching bytes, ZIP integrity, installation routes and pinned sources at publication. Final REL-001, [consolidated REL-002](#accepted-release-smoke), distribution licensing and all ten frozen criteria remain owner accepted. Preserve both MIT licenses, MPL-2.0, [vendor notice and covered-source access](../extension/core/vendor/NOTICE.md). Layered AC10 limits still apply.
+
+Closed findings include 116-R01, 121-F01, 122-V01, 123-F01, 124-F01, 125-F01 and 125-V01. Bundle recovery closed 127-V01, authenticated preflight closed 127-V02 and present-tense release instructions closed 127-A01.
+
+## Local CI preparation
+
+28 December 2026 IST. [D130](DECISIONS.md#session-129-automation-authority) opens Stage 08 after seven unconditional closures. Codex verified the 217-path baseline and release metadata. The 36-file checkout inventory SHA-256 is `e0d5ef14480428e67738659111a659e86299c90fa67c18a3675bbf421ff66f71`. The local proposal uses read-only GitHub Actions on Ubuntu 24.04 with a ten-minute limit.
+
+Windows, Node.js 22.23.4, from the repository root.
+
+| Command | Local outcome |
+|---|---|
+| `node tools/verify-ci.mjs` | Passed production, manifest, license, notice and syntax checks on 88 tracked scripts |
+| `node --check tools/verify-ci.mjs` | Passed separately while the helper was untracked |
+| `node --test tests/unit/*.test.mjs` | 473 passed across 28 files, including 20 controller tests |
+| `node --test tools/qualification/qualification-tools.test.mjs` | 84 passed in one additional file |
+
+All exited zero. No failures, cancellations, skips or todos. The controller-only replay overlaps the unit run. These fresh 557 passes are separate from the historical Session 122 regression. Fixture tests use ephemeral loopback. Native Chrome qualification, historical checks requiring private inputs and release packaging stay outside CI.
+
+116-R02 remains open pending actual hosted CI and independent verification. 128-F01 awaits independent review and authorized public integration of these records. Stage 08 remains open. Submission requires contextual privacy clearance and separate owner approval.
+
+## Historical Session 127 · Release preparation
 
 **Stage 07 Ship remains open under D127.** The owner concluded Session 126 as PASS and accepted consolidated REL-002. Final REL-001 and distribution licensing remain accepted. Stages 01–06 are unconditionally closed. All 10 frozen MVP criteria retain acceptance with layered AC10 limits. The original MV3 controlled comparison remains in place. No fallback or public release. Stage 08 is unauthorized and competition evidence remains a draft.
 

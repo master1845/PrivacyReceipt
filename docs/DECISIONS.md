@@ -1,6 +1,46 @@
 # Decisions and Assumptions
 
-## Session 127 · Current status
+## Session 128 publication authority
+
+The retained Session 128 authorization records the following approval and decisions. Session 127 formally concluded within its verification boundaries.
+
+> “I approve D128-01, D128-02, D128-03, D128-04, D128-05, D128-06, D128-07 and D128-08 as proposed in the independent ChatGPT artifact review. Accept Session 127 within its stated verification boundaries, formally conclude Session 127 and proceed with preparation of the authorized Session 128 public integration, release publication and post-publication verification.”
+
+- D128-01 — Accept Session 127 preparation and the independent ChatGPT artifact review within their stated verification boundaries. Formally conclude Session 127.
+- D128-02 — Accept exact administrative commit 64b5969f169e8386de4204254545fdf82620e8d8, tree 9696d1566b8dd3b07b06f0f59179de03d6e6994a, subject to successful actual Git object and integrity verification before publication.
+- D128-03 — Authorize Session 128 to resolve 127-V01 and 127-V02 through bounded Git authentication and fresh public and authenticated release-conflict checks. Stop on unexplained discrepancies.
+- D128-04 — Authorize publication of the exact reviewed commit to ship/release-v0.1.0, creation of a PR targeting main, verification of its exact nine-file diff and normal non-force fast-forward integration of main from 281db7a to 64b5969. Preserve the original commit identity.
+- D128-05 — Following verified public integration and conflict-free preflight, authorize creation of tag v0.1.0 at exact commit 64b5969f169e8386de4204254545fdf82620e8d8 and publication of the public GitHub release titled PrivacyReceipt v0.1.0.
+- D128-06 — Authorize uploading only the exact accepted application ZIP and its checksum sidecar as manually uploaded release assets. Preserve the accepted checksum, licensing, production provenance and installation instructions. Exclude private evidence.
+- D128-07 — Require post-publication verification of the release, tag target, public downloadability, independently downloaded asset bytes, checksum, source provenance and installation route. Require a genuine private publication review archive.
+- D128-08 — Preserve all previous acceptances and frozen production bytes. Prohibit additional commits, production changes, force pushes, history rewrites, unnecessary test repetition and fallback. Reserve Stage 07 closure, Stage 08 authorization and final competition submission for subsequent explicit approval.
+
+## Ship closure
+
+The owner supplied this collective approval in the Session 129 handoff.
+
+> “I approve D129-01, D129-02, D129-03, D129-04, D129-05, D129-06, D129-07 and D129-08 as proposed in the independent ChatGPT publication review. Formally conclude Session 128 as PASS, accept the publicly released PrivacyReceipt v0.1.0, formally and unconditionally close Stage 07 Ship, and prepare the final Stage 07 closure handoff for the master conversation. Stage 08 Automate will be separately authorized and managed from the master conversation.”
+
+Individual proposal wording for D129-01 through D129-08 was unavailable in the retained Session 127 and 128 records. The collective approval establishes the outcomes above. No individual mappings are inferred.
+
+## Session 129 automation authority
+
+The approved public main is `64b5969f169e8386de4204254545fdf82620e8d8`, tree `9696d1566b8dd3b07b06f0f59179de03d6e6994a`.
+
+> “I approve D130-01, D130-02, D130-03, D130-04, D130-05, D130-06, D130-07, D130-08, D130-09, D130-10. Proceed with the authorized Stage 08 Automate handoff and competition evidence preparation.”
+
+- D130-01 — Accept Stage 07 closure and all seven unconditional lifecycle closures.
+- D130-02 — Accept the exact public main identified above as the authoritative Stage 08 baseline.
+- D130-03 — Authorize Stage 08 for useful repository automation and bounded administrative reconciliation.
+- D130-04 — Authorize Session 129 local preparation in a dedicated stage/08-automate branch or authenticated isolated workspace. Independent review must precede staging and committing.
+- D130-05 — Authorize a minimal GitHub Actions CI workflow using existing supported tests, syntax checks and integrity checks. Review dependencies and permissions.
+- D130-06 — Require actual hosted CI execution and independently verified results before closing 116-R02.
+- D130-07 — Authorize bounded reconciliation of 128-F01, including D128, D129, Session 128 closure, release status and genuine execution evidence.
+- D130-08 — Preserve frozen production, application bytes, tag, permissions, dependencies, version and acceptance criteria. No product refinement or fallback.
+- D130-09 — Reserve staging, commits, publication, integration, Stage 08 closure and submission for separate owner authorization.
+- D130-10 — Authorize read-only competition evidence recovery, deadline and submission-format verification. Require manual contextual privacy clearance and separate submission approval.
+
+## Historical Session 127 · Prepublication status
 
 **Stage 07 Ship remains open under D127.** The owner concluded Session 126 as PASS and accepted consolidated REL-002. Final REL-001 and distribution licensing remain accepted. Stages 01–06 are unconditionally closed. All 10 frozen MVP criteria retain acceptance with layered AC10 limits. The original MV3 controlled comparison remains in place. No fallback or public release. Stage 08 is unauthorized and competition evidence remains a draft. See [Session 127 decisions](#session-127--owner-decisions).
 

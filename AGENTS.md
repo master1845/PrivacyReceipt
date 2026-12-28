@@ -9,6 +9,12 @@
 ## Lifecycle boundaries
 - Follow the eight lifecycle stages in order: Understand, Plan, Build, Test, Review, Document, Ship, Automate.
 - Work only within the current stage unless the participant explicitly approves moving forward. Do not start later-stage deliverables merely because they appear in the roadmap.
+- **Stage 08 Automate is open under D130.** Stages 01–07 are unconditionally closed. The owner accepted all ten frozen MVP criteria, final REL-001, consolidated REL-002 and distribution licensing. Preserve layered AC10 limits and the original controlled comparison.
+- Session 129 permits isolated, unstaged CI preparation, administrative reconciliation and read-only competition checks. Preserve production, release bytes, tag, permissions, dependencies, version and criteria. No fallback, refinement or native campaign.
+- Stop for independent review. Staging, commits, remote publication, integration, closure and submission require separate owner approval. Keep private evidence outside the repository. Require manual contextual privacy clearance before submission. See [current progress](docs/PROGRESS.md#local-ci-preparation).
+
+### Historical Session 127 instructions (superseded)
+
 - **Stage 07 Ship remains open under D127.** The owner concluded Session 126 as PASS and accepted consolidated REL-002. Final REL-001 and distribution licensing remain accepted. Stages 01–06 are unconditionally closed. All 10 frozen MVP criteria retain acceptance with layered AC10 limits. The original MV3 controlled comparison remains in place. No fallback or public release. Stage 08 is unauthorized and competition evidence remains a draft.
 - D127-05 permits exactly one local administrative commit after candidate checks. Stop for independent review and explicit owner direction. No further commits, native qualification, push, integration, tag, release, automation, submission or stage transition. Preserve private evidence and frozen production.
 

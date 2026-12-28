@@ -1,6 +1,20 @@
 # Model Usage Record
 
-## Session 127 · Current status
+## Recovered execution metadata
+
+Session 129 matched project session titles and times to local Codex turn-context records. The settings below supplement earlier unrecorded entries. They establish recorded configuration only. Backend routing, actual compute and token totals remain unverified. ChatGPT review and participant observations are separate.
+
+| Session | Recorded model | Effort | Evidence |
+|---|---|---|---|
+| 124 | gpt-6.3-astra | medium | Two context records for packaging and verification |
+| 125–126 | gpt-6.2-sol | medium | Two and one respectively for participant-assisted qualification |
+| 127 | gpt-6.3-astra | medium | Two records. Git and Python preparation, 587.0 seconds to pre-seal |
+| 128 | gpt-6.3-astra | medium | One record. Git, REST, Python and HTTPS publication checks, 460.9 seconds to pre-seal |
+| 129 | gpt-6.3-astra | medium | Initial context. PowerShell, Git, Node, Python, YAML parsing and public web checks. [Local results](../docs/PROGRESS.md#local-ci-preparation) |
+
+Session 128 concluded as PASS. Ship is closed. Stage 08 remains open.
+
+## Historical Session 127 · Prepublication status
 
 **Stage 07 Ship remains open under D127.** The owner concluded Session 126 as PASS and accepted consolidated REL-002. Final REL-001 and distribution licensing remain accepted. Stages 01–06 are unconditionally closed. All 10 frozen MVP criteria retain acceptance with layered AC10 limits. The original MV3 controlled comparison remains in place. No fallback or public release. Stage 08 is unauthorized and competition evidence remains a draft.
 
