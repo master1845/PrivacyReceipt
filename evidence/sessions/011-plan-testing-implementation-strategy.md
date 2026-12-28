@@ -46,7 +46,7 @@ Review F-05–F-08 proof requirements, scope gates, parser and PSL approval, pro
 - **Authorization and gate:** The owner approved bounded finalization of 02C-F01–F04, preservation of 02C-F05–F08 and associated 02B obligations, static checks, explicit path staging, one documentation-only commit and ordinary push to main after successful checks. This superseded the preceding handoff's read-only restriction for those actions. Independent publication verification and subsequent owner acknowledgment remain required for formal 02C closure. Stage 02D, Session 012 and Build remain unauthorized.
 - **Model provenance:** On 16 December 2026 the participant confirmed original Session 011 actual GPT-6.2 Sol with High and review-export actual GPT-6.2 Sol with Medium. Both actual selection rationales are unrecorded. Original actual settings were previously unrecorded, and recommended planning rationale above is separate. Session 010 original GPT-6.2 Sol High and finalization GPT-6.2 Sol Medium retain their 15 and 16 December participant confirmations and unrecorded rationales. Session 009 metadata is unchanged.
 - **Current continuation:** Recommended GPT-6.2 Sol Medium for bounded documentation corrections, evidence maintenance, static verification and controlled publication after independent review. Actual model, effort and actual rationale are unrecorded pending confirmation.
-- **Original prompt:** Exact reviewed file retained. SHA-256 at preflight and final documentation verification is `270ab8a70876d1849b0bff53dd9dd4529fb90289868c4f545dcecd428890a1cf`. The current owner attachment is included verbatim below.
+- **Original prompt:** Exact reviewed file retained. SHA-256 at preflight and final documentation verification is `270ab8a70876d1849b0bff53dd9dd4529fb90289868c4f545dcecd428890a1cf`. The finalization attachment below now omits one personal path.
 
 | Finding | Disposition |
 |---|---|
@@ -70,7 +70,7 @@ The corresponding Stage 02B F-05–F-08 remain unresolved. Used PowerShell/ripgr
 
 The commit and ordinary push are authorized subject to successful checks and pending Git operations at the time of this record. The execution report will carry the verified SHA and remote result. Stop after publication verification.
 
-### Verbatim finalization attachment
+### Finalization attachment with one privacy redaction
 
 Source: the participant-supplied current request. Its artifact location refers to the review export already authorized for this session.
 
@@ -199,9 +199,7 @@ Locate the previously generated external review export:
 
 `session-011-owner-review-artifacts.md`
 
-Previously reported external path:
-
-`C:\Users\Jeevan v\.codex\visualizations\2026\12\15\01a27a5b-0d1b-75c2-a6af-09b0d181ac7a\session-011-owner-review-artifacts.md`
+Previously reported external path omitted in Session 132 to protect the local profile name.
 
 Previously reported size: 187,910 bytes.
 

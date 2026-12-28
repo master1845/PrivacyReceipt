@@ -11,8 +11,11 @@ Session 129 matched project session titles and times to local Codex turn-context
 | 127 | gpt-6.3-astra | medium | Two records. Git and Python preparation, 587.0 seconds to pre-seal |
 | 128 | gpt-6.3-astra | medium | One record. Git, REST, Python and HTTPS publication checks, 460.9 seconds to pre-seal |
 | 129 | gpt-6.3-astra | medium | Initial context. PowerShell, Git, Node, Python, YAML parsing and public web checks. [Local results](../docs/PROGRESS.md#local-ci-preparation) |
+| 130 | gpt-6.3-astra | medium | Session 130 authorization and turn context. Git, public GitHub operations and hosted PR verification |
+| 131 | Unverified at handoff | Unverified | Medium was recommended. See recovery qualification below |
+| 132 | gpt-6.3-astra | medium | Initial local turn context at 02:10:02 UTC on 28 December 2026. PowerShell, Git, Python, Node and read-only GitHub queries for supplementary closeout |
 
-Session 128 concluded as PASS. Ship is closed. Stage 08 remains open.
+Session 132 located a local context associated with the Session 131 prompt that reports `gpt-6.3-astra` and `medium`. This is a recovered configuration observation only. Exact effective configuration, routing and actual effort for Session 131 remain unverified. No selection rationale or compute total is inferred. [Automation is closed](../docs/PROGRESS.md#hosted-ci-and-automation-closure). The private recovery also includes partial turn usage snapshots. The dated records below retain what was known at each checkpoint.
 
 ## Historical Session 127 · Prepublication status
 

@@ -1,8 +1,8 @@
 # PrivacyReceipt · Competition evidence overview
 
-## Ship and Automate
+## Engineering complete · Submission pending
 
-The owner concluded Session 127 and accepted [Session 128 publication](../docs/PROGRESS.md#public-release-and-ship-closure) as PASS. [PrivacyReceipt v0.1.0](https://github.com/master1845/PrivacyReceipt/releases/tag/v0.1.0) is the runnable release. Stages 01–07 are unconditionally closed. [Session 129 local results](../docs/PROGRESS.md#local-ci-preparation) cover the proposed workflow commands on Windows. Stage 08 remains open pending hosted execution and independent verification. This draft still requires contextual privacy review and submission approval.
+All eight stages are closed. Start with the [reviewer route](#reviewer-route), [release](https://github.com/master1845/PrivacyReceipt/releases/tag/v0.1.0), [acceptance matrix](../docs/04-test/acceptance-matrix.md) and [model records](model-usage.md). Public summaries preserve the distinction between Codex execution, participant observations and independent review. The private interaction collection awaits owner clearance. No competition entry has been submitted.
 
 ## Historical Session 127 · Prepublication status
 
@@ -24,10 +24,14 @@ The owner concluded Session 127 and accepted [Session 128 publication](../docs/P
 | Build and Test | [042](sessions/042-offline-candidate-verification.md), [052](sessions/052-final-offline-review.md), [065](sessions/065-native-product-smoke-test.md) and the [acceptance matrix](../docs/04-test/acceptance-matrix.md) preserve failed attempts, qualified evidence and D106–D109 boundaries. [AC10 limits](../docs/06-document/guide.md#privacy-and-architecture) still apply. |
 | Review | [110 findings](../docs/05-review/110-final-review.md), [111 correction](../docs/05-review/111-controller-remediation.md), [112 smoke](sessions/112-native-smoke-readiness.md), [113 reconciliation](sessions/113-git-reconciliation.md), [114 commits](sessions/114-committed-verification.md), [115 recovery](sessions/115-publication-readiness.md), [116 publication](sessions/116-publication-and-pr.md) and [117 integration](sessions/117-final-integration.md). |
 | Document | [118 execution](sessions/118-document.md), [user guide](../docs/06-document/guide.md) and [submission checklist](../docs/CONTEST_REQUIREMENTS.md). |
+| Ship | [Accepted smoke](../docs/PROGRESS.md#accepted-release-smoke) and [publication](../docs/PROGRESS.md#public-release-and-ship-closure). |
+| Automate | [Hosted PR and main results](../docs/PROGRESS.md#hosted-ci-and-automation-closure) and [owner authority](../docs/DECISIONS.md#automation-publication-and-integration). |
 
 [PR #1](https://github.com/master1845/PrivacyReceipt/pull/1) preserved 25 commits at [1eb641b](https://github.com/master1845/PrivacyReceipt/commit/1eb641ba882d2af1ada744229d8dd38915cc292d) on main and stage/03-build. No check runs were returned at the owner review. No CI pass is inferred.
 
 ## Sessions 119–127
+
+These checkpoints describe the status at execution. See [publication and closure](#sessions-128132) for the subsequent decisions.
 
 27 December 2026. [Decisions and corrections](../docs/DECISIONS.md#sessions-120-and-121--publication-and-integration) · [Candidate fingerprints](../docs/PROGRESS.md#accepted-r2-candidate) · [Execution metadata](model-usage.md#recent-execution-records)
 
@@ -58,6 +62,8 @@ The private backup checks, production reproduction and historical test execution
 
 ## Recovery and redaction report
 
+The figures below describe the Session 118 snapshot only.
+
 The private project history snapshot covers **113 threads, 441 turns and 2,068 messages** including 543 user entries, 980 progress responses and 545 final responses. These include continuations, interrupted work and an in-progress Session 118. Five identical text occurrences reference earlier bodies. All message identifiers remain indexed. Nine truncated messages were recovered on shorter pages. Eighteen referenced prompt texts were recovered. One diagnostic attachment and 40 local image references are excluded from the text set.
 
 The preparation set records thread-level model and effort, turn times and 440 available durations. It retains 6,188 command events, 785 file changes, 618 connector/tool events and 288 web-search events. These counts include failed operations and do not signify successful outcomes. Command categories and exit fields cover 6,178 historical command events. Ten Session 118 commands at the snapshot have only the first-pass event record. Raw tool payloads and diagnostic output are excluded.
@@ -68,11 +74,19 @@ Private originals, review materials and the submission draft are separate. The d
 
 ## Size and remaining work
 
+The size calculation and action list below preserve the earlier plan. See [Sessions 128–132](#sessions-128132) for its disposition.
+
 The searchable HTML draft is 4,817,251 bytes. Its two metadata sidecars add 1,233,568 bytes, for 6,050,819 bytes before further consolidation. Keep the eventual single file below 9,000,000 bytes against the stated 10 MB limit. Reserve the remaining 2,949,181 bytes for subsequent evidence and format overhead. Accepted types remain unverified. Use ZIP only if supported.
 
 1. Complete the Session 118 and 119 records, retain the documented gaps and obtain manual privacy clearance. Confirm accepted upload types and the exact submission cutoff, including time zone.
 2. Retain package provenance, notices and source access. Retain accepted REL-002 evidence and add a runnable link only after approved publication.
 3. After separate Automate approval, record 116-R02 implementation, actual CI results and corrections. Then inventory the final evidence, consolidate it into one supported file, rescreen it and verify the upload size. Verify public access and submission requirements separately.
+
+## Sessions 128–132
+
+- **Ship.** [PR #4 and publication](../docs/PROGRESS.md#public-release-and-ship-closure) preserved the approved package. Final REL-001, consolidated REL-002 and distribution licensing are accepted.
+- **Automate.** [Local preparation](../docs/PROGRESS.md#local-ci-preparation) preceded [PR #5 and main verification](../docs/PROGRESS.md#hosted-ci-and-automation-closure). Both runs passed the same 557 tests. The owner closed Session 131 as PASS and resolved 116-R02 and 128-F01.
+- **Supplementary administration.** Session 132 checked the recovery checkpoint against its recorded hashes and supplemented it with later project records. Later local records also supplied partial usage snapshots. Gaps and overlapping records prevent a complete token total. The candidate remains private. [130-A01](../docs/DECISIONS.md#final-administrative-authority) awaits authorized persistence and owner acceptance. Confirm a supported single-file format and [submission requirements](../docs/CONTEST_REQUIREMENTS.md) before conversion or submission.
 
 ## Historical evidence index
 

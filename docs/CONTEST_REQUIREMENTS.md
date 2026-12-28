@@ -1,6 +1,10 @@
 # Competition requirements
 
-## Session 129 competition check
+## Submission status
+
+All eight stages are closed. The [public source](https://github.com/master1845/PrivacyReceipt), [runnable release](https://github.com/master1845/PrivacyReceipt/releases/tag/v0.1.0) and [hosted checks](PROGRESS.md#hosted-ci-and-automation-closure) are available. **No entry has been submitted.** A private evidence candidate awaits format confirmation, contextual privacy clearance and owner acceptance. The participant controls submission. The exact cutoff and time zone remain unverified.
+
+## Historical Session 129 competition check
 
 Seven stages are closed. [Automate remains open](PROGRESS.md#local-ci-preparation). The organizer page linked below confirms the three deliverables, judging weights and one month from the workshop. The calculated date is 28 December 2026. The exact cutoff and time zone remain unknown. The unauthenticated form request returned HTTP 401. Fields and upload limits below rely on retained owner evidence. Verify permitted file types and access before submission. Manual contextual privacy clearance and separate owner approval are pending.
 
@@ -20,8 +24,8 @@ D118-09 records the owner's [organizer page](https://www.geeksforgeeks.org/build
 
 - Individual, new publicly accessible project covering all eight lifecycle stages. Include public [GitHub source and commit history](https://github.com/master1845/PrivacyReceipt), [AGENTS.md](../AGENTS.md), [tests](../tests/unit/) and [setup](../README.md).
 - Supply a live project URL or runnable release. Use [PrivacyReceipt v0.1.0](https://github.com/master1845/PrivacyReceipt/releases/tag/v0.1.0). Include Codex stages, capabilities, models, available chats, responses, time, effort and token information. Mark gaps. Exclude confidential employer code, customer information, credentials and private diagnostics.
-- PR reviews, scheduled tasks, skills and GitHub Actions are welcome additions. Project obligation 116-R02 separately requires CI verification during Automate.
-- Workshop attendance was 28 November 2026 at 8 PM IST. One month gives **28 December 2026** by calculation. Cutoff hour and time zone are unverified. Internal target **27 December 2026**, subject to feasibility and stage approvals.
+- PR reviews, scheduled tasks, skills and GitHub Actions are welcome additions. Hosted CI verification resolved 116-R02.
+- Workshop attendance was 28 November 2026 at 8 PM IST. One month gives **28 December 2026** by calculation. Cutoff hour and time zone are unverified. The original internal target was **27 December 2026**.
 - One supported file, maximum **10 MB**. Aim below **9 MB**. Accepted file types are unverified. Use ZIP only if confirmed. See the [evidence plan](../evidence/evidence-pack.md).
 
 ## Form fields in order

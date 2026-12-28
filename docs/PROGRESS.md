@@ -1,5 +1,22 @@
 # Project Progress
 
+## Hosted CI and automation closure
+
+28 December 2026 IST · Sessions 130–131. After [local preparation](#local-ci-preparation) and owner review, Session 130 published the [automation commit](https://github.com/master1845/PrivacyReceipt/commit/48437c5e187b241126d9044dd444d89038ee38f8) and [administrative commit](https://github.com/master1845/PrivacyReceipt/commit/8c3348621534ef3c30d65af2c6faea01d67af1cf) in [PR #5](https://github.com/master1845/PrivacyReceipt/pull/5). The owner accepted the independently reviewed PR result and concluded Session 130 as PASS. Session 131 fast-forwarded main from `64b5969` to `8c33486` and verified the push run.
+
+| PrivacyReceipt CI | Actual checkout | Result |
+|---|---|---|
+| [PR run 52202660256](https://github.com/master1845/PrivacyReceipt/actions/runs/52202660256) | Synthetic merge `c0e01d2c891f6394c262a41495743f975b46e4b5` | Passed |
+| [Main run 52204256960](https://github.com/master1845/PrivacyReceipt/actions/runs/52204256960) | `8c3348621534ef3c30d65af2c6faea01d67af1cf` | Passed |
+
+Both checkouts had tree `34d31fee37dafc4cf4933450ba6e3029cc14a45c`. On `ubuntu-24.04` with Node.js 22.23.4, each [workflow run](../.github/workflows/ci.yml) used the [verifier](../tools/verify-ci.mjs) to check 36 production files, licensing and 89 tracked scripts. Each passed **557 tests** across 28 unit files (473 tests, including the 20 focused controller tests) and one qualification-tool file (84 tests). Neither run had failures, skips, cancellations or todos. The main checkout log repeated the same hash. Session 131 corrected its private log check and verified the same job without a rerun. Both exercised the same suite. Native Chrome and package verification remain separate.
+
+The owner concluded Session 131 as PASS, closed Automate and resolved 116-R02 and 128-F01. All eight stages are closed. [Release acceptance](04-test/acceptance-matrix.md#release-acceptance) is unchanged.
+
+## Supplementary documentation closeout
+
+Session 132 reviewed public documentation, release and CI metadata, recovered interaction records and prepared a private evidence candidate under [D134](DECISIONS.md#final-administrative-authority). The public repository contains summaries. **130-A01 remains pending** authorized public persistence and owner acceptance. The competition entry has not been submitted. The records below preserve earlier status, failures, conditional decisions and verification limits.
+
 ## Public release and Ship closure
 
 The owner concluded Session 127 under [D128](DECISIONS.md#session-128-publication-authority). In Session 128 Codex verified the original commit, recovered the bundle with its prerequisite history and repeated authenticated conflict checks. [PR #4](https://github.com/master1845/PrivacyReceipt/pull/4) covered nine administrative files. After a parser correction, all nine patches reproduced the candidate tree. GitHub recognized the fast-forward as merged. No check runs or statuses established a CI pass.
@@ -17,7 +34,7 @@ Closed findings include 116-R01, 121-F01, 122-V01, 123-F01, 124-F01, 125-F01 and
 
 ## Local CI preparation
 
-28 December 2026 IST. [D130](DECISIONS.md#session-129-automation-authority) opens Stage 08 after seven unconditional closures. Codex verified the 217-path baseline and release metadata. The 36-file checkout inventory SHA-256 is `e0d5ef14480428e67738659111a659e86299c90fa67c18a3675bbf421ff66f71`. The local proposal uses read-only GitHub Actions on Ubuntu 24.04 with a ten-minute limit.
+Historical Session 129 checkpoint, 28 December 2026 IST. [D130](DECISIONS.md#session-129-automation-authority) opens Stage 08 after seven unconditional closures. Codex verified the 217-path baseline and release metadata. The 36-file checkout inventory SHA-256 is `e0d5ef14480428e67738659111a659e86299c90fa67c18a3675bbf421ff66f71`. The local proposal uses read-only GitHub Actions on Ubuntu 24.04 with a ten-minute limit.
 
 Windows, Node.js 22.23.4, from the repository root.
 

@@ -1,5 +1,75 @@
 # Decisions and Assumptions
 
+## Automation publication and integration
+
+28 December 2026 IST. The Session 130 and 131 owner authorizations below retain the supplied wording with line wrapping and list formatting normalized. See [execution and outcomes](PROGRESS.md#hosted-ci-and-automation-closure).
+
+### D131 · Reviewed publication
+
+> “I approve D131-01 through D131-10, including the refined D131-06. Accept the Session 129 independent review within its stated verification boundaries. Authorize Session 130 to perform the mandatory preflight, persist the exact accepted patches in two separate commits, publish the dedicated branch, create a pull request and obtain genuine hosted CI results. Preserve all production and release identities. No integration, Stage 08 closure or competition submission is authorized.”
+
+- D131-01 — Accept independent Session 129 archive authentication and live repository verification.
+- D131-02 — Accept the minimal CI architecture and authenticated official Action pins, subject to hosted execution.
+- D131-03 — Accept the corrected automated test inventory of 28 unit test files plus one qualification-tool test file. Retain the 557-test fresh local result as Codex execution evidence.
+- D131-04 — Accept unavailable individual D129 proposal wording as a historical evidence limitation. Preserve the exact collective approval without fabrication.
+- D131-05 — Accept recovered model configuration evidence only with its provenance qualification.
+- D131-06 — refined — Accept the completed independent administrative content review and nine authenticated preimage identities. Require fresh patch applicability, exact candidate fingerprint verification and contextual disclosure clearance before Session 130 stages any files. Retain the limitation that ChatGPT did not independently execute a full patch application replay.
+- D131-07 — Following mandatory preflight clearance, authorize two separate commits containing the exact accepted automation and administrative patches, branch publication and a PR targeting main.
+- D131-08 — Authorize genuine hosted PR CI execution and evidence collection. Require independent verification of the precise tested commit and workflow results.
+- D131-09 — Preserve all frozen production bytes, release identities, licensing and seven unconditional lifecycle closures.
+- D131-10 — Reserve integration, main CI verification acceptance, formal Stage 08 closure and final competition submission for subsequent owner decisions.
+
+### D132 · Integration
+
+> “I approve D132-01 through D132-10. Formally conclude Session 130 as PASS and accept the independently verified hosted CI results. Authorize Session 131 to perform the mandatory preflight, integrate the exact reviewed two-commit candidate through a normal non-force fast-forward, and verify genuine post-integration main CI. Preserve all production and release identities. Reserve formal Stage 08 closure, additional administrative commits and final competition submission for separate approval.”
+
+- D132-01 — Accept independent Session 130 archive, patch preservation, GitHub and hosted workflow verification. Formally conclude Session 130 as PASS.
+- D132-02 — Accept PR #5 at exact head 8c3348621534ef3c30d65af2c6faea01d67af1cf and exact tree 34d31fee37dafc4cf4933450ba6e3029cc14a45c.
+- D132-03 — Accept hosted run 52202660256 and its independently verified 557 passing tests against the exact candidate tree.
+- D132-04 — Accept the proposed dispositions of 129-V01 through 129-V06 within their stated verification boundaries.
+- D132-05 — Authorize Session 131 mandatory preflight and exact normal non-force fast-forward integration of main from 64b5969 to 8c33486. Preserve both original commit identities.
+- D132-06 — Require actual post-integration push-triggered main CI, exact tested-commit authentication, genuine job logs and successful supported checks.
+- D132-07 — Preserve all 36 frozen production files, accepted licensing, release tag, both release assets and previously accepted lifecycle stages.
+- D132-08 — Authorize a genuine private Session 131 verification archive and assess resolution of 116-R02 and 128-F01 following successful integration.
+- D132-09 — Record 130-A01 as a bounded final administrative obligation. No additional public commits are authorized during Session 131.
+- D132-10 — Reserve formal Stage 08 closure, final administrative persistence, evidence clearance and competition submission for separate owner decisions.
+
+### D133 · Closure handoff
+
+The owner supplied the accepted Stage 08 closure handoff dated 28 December 2026 IST through the master conversation. The collective approval and ten decisions below come from that handoff. The original D133 proposal transcript was not independently recovered.
+
+> “I approve D133-01 through D133-10. Formally conclude Session 131 as PASS within its stated verification boundaries. Accept the exact integrated public main and independently verified hosted main CI results. Formally resolve 116-R02 and 128-F01, unconditionally close Stage 08 Automate from an engineering standpoint, and accept completion of all eight formal lifecycle stages. Retain 130-A01 as a bounded final administrative obligation managed by the master conversation. Prepare the final Stage 08 closure handoff. Additional repository writes, final competition evidence clearance and submission remain separately gated.”
+
+- D133-01 — Accept the independent Session 131 repository, integration, hosted CI and release preservation review. Formally conclude Session 131 as PASS within its stated evidence boundaries.
+- D133-02 — Accept the exact integrated public main and tree as the final engineering baseline.
+- D133-03 — Accept genuine hosted main run 52204256960, its independently verified 557 passing tests and exact tested commit.
+- D133-04 — Formally resolve 116-R02.
+- D133-05 — Formally resolve 128-F01.
+- D133-06 — Accept retained historical provenance limitations and distinguish Codex-verified private archive integrity from independently verified public engineering results.
+- D133-07 — Preserve all ten frozen MVP acceptances, layered AC10 limitations, licensing, original controlled comparison, 36 production files and accepted v0.1.0 release.
+- D133-08 — Formally and unconditionally close Stage 08 Automate from an engineering standpoint. Accept completion of all eight formal lifecycle stages.
+- D133-09 — Retain 130-A01 as a bounded post-lifecycle administrative obligation managed by the master conversation. No further product development or automation refinement.
+- D133-10 — Authorize the final Stage 08 closure handoff. Reserve additional repository writes, final evidence clearance and competition submission for separate master-conversation approval.
+
+## Final administrative authority
+
+The owner approved revised D134 in the Session 132 instruction.
+
+> “I approve the revised D134-01 through D134-10. Proceed with Session 132 final comprehensive documentation closeout and competition evidence preparation.”
+
+- D134-01 — Accept completion of all eight lifecycle stages and the final Stage 08 closure handoff.
+- D134-02 — Preserve the accepted engineering baseline, frozen production inventory and public v0.1.0 release.
+- D134-03 — Authorize supplementary Session 132 as the final comprehensive documentation and competition evidence work package.
+- D134-04 — Authorize a product-first README rewrite, reusable AGENTS.md cleanup and repository-wide public documentation audit.
+- D134-05 — Authorize correction of outdated status statements, broken links, redundant wording and final lifecycle records while preserving genuine historical progress, decisions and failures.
+- D134-06 — Authorize bounded reconciliation of 130-A01, D131–D133, genuine hosted CI results and final engineering completion.
+- D134-07 — Authorize preparation of a compact competition evidence candidate using authentic accessible records, with no fabricated metadata.
+- D134-08 — Require public disclosure screening, contextual privacy review and separate owner clearance of the final evidence artifact.
+- D134-09 — Prohibit changes to production files, tests, automation, dependencies, permissions, licenses, release assets and the v0.1.0 tag. Adopt the final administrative stopping rule.
+- D134-10 — Reserve staging, commits, publication, integration, final evidence acceptance and competition submission for separate explicit approval.
+
+130-A01 remains pending authorized public persistence and owner acceptance. Keep subsequent publication and submission-management facts in private records. They do not require another public documentation cycle. Earlier gates below are historical.
+
 ## Session 128 publication authority
 
 The retained Session 128 authorization records the following approval and decisions. Session 127 formally concluded within its verification boundaries.
@@ -56,7 +126,7 @@ Session 124 historical checkpoint. **27 December 2026 · Stage 07 Ship open unde
 
 **27 December 2026 · Stage 06 Document in progress.** Understand, Plan, Build, Test and Review closed unconditionally (5/8). The owner accepted 10/10 frozen MVP criteria with layered AC10 limits and accepted REL-001. The original Chrome MV3 product retains controlled comparison. No fallback was activated. No release is published. Stage 07 Ship (mandatory REL-002) and Stage 08 Automate require separate approval. Competition evidence remains a draft.
 
-The dated decisions below retain their original scope. [Session 119](#session-119-owner-decisions) governs this candidate alongside the [Session 118 direction](#session-118-owner-direction).
+The dated decisions below retain their original scope. [Session 119](#session-119-owner-decisions) governed the documentation candidate alongside the [Session 118 direction](#session-118-owner-direction).
 
 ## Session 086 engineering disposition
 

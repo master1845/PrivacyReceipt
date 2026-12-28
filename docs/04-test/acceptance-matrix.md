@@ -2,7 +2,9 @@
 
 ## Release acceptance
 
-**Stage 08 Automate is open under D130.** Stages 01–07 are unconditionally closed. The owner accepted all ten frozen MVP criteria, final REL-001, consolidated REL-002 and distribution licensing. Preserve layered AC10 limits and the original controlled comparison. [Session 128 passed](../PROGRESS.md#public-release-and-ship-closure). Session 129 local automation does not extend native coverage, selective-deletion evidence or visibility into browser internals, other execution contexts or pre-dispatch activity.
+**10/10 frozen MVP criteria accepted. All eight stages closed.** The owner accepted final REL-001, [consolidated REL-002](../PROGRESS.md#accepted-release-smoke) and distribution licensing for [v0.1.0](../PROGRESS.md#public-release-and-ship-closure). [Hosted CI](../PROGRESS.md#hosted-ci-and-automation-closure) covers automated regressions only.
+
+AC10 combines source review, synthetic tests, reached hooks, participant observations, local transfer and selective deletion checks, and bounded NetLog attribution. Earlier inconclusive evidence stays inconclusive. These checks cannot prove complete pre-dispatch visibility or coverage of every browser internal or execution context. Deletion covers the app-held record only. See [privacy and architecture](../06-document/guide.md#privacy-and-architecture). Earlier checkpoints follow.
 
 ## Historical Session 127 · Prepublication status
 

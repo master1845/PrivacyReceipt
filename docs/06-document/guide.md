@@ -65,4 +65,4 @@ node --test tests/unit/controller-current.test.mjs
 node --test tests/unit/receipt-conditions.test.mjs tests/unit/consent-fixture.test.mjs
 ```
 
-The first checks controller behavior. The second exercises receipt-pair conditions and synthetic fixture logic. Neither runs Chrome. The manual exercise above requires Chrome and the local service. Historical archive verifiers, private review bundles, profile diagnostics and byte-identical package reconstruction depend on excluded inputs. They are outside the public setup. The clean-profile packaged release check (REL-002) remains with Ship.
+The first checks controller behavior. The second exercises receipt-pair conditions and synthetic fixture logic. Neither runs Chrome. The manual exercise above requires Chrome and the local service. Historical archive verifiers, private review bundles, profile diagnostics and byte-identical package reconstruction depend on excluded inputs. They are outside the public setup. The owner accepted the [consolidated clean-profile release check (REL-002)](../PROGRESS.md#accepted-release-smoke) during Ship.

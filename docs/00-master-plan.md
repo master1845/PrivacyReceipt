@@ -1,10 +1,17 @@
 # PrivacyReceipt — Revised master plan
 
-## Stage 08 Automate
+## Final engineering status
 
-**Stage 08 Automate is open under D130.** Stages 01–07 are unconditionally closed. The owner accepted all ten frozen MVP criteria, final REL-001, consolidated REL-002 and distribution licensing. Preserve layered AC10 limits and the original controlled comparison.
+**8/8 stages closed.** The owner accepted the [frozen MVP](04-test/acceptance-matrix.md) at 10/10 with layered AC10 limits, final REL-001, consolidated REL-002 and distribution licensing. [PrivacyReceipt v0.1.0](https://github.com/master1845/PrivacyReceipt/releases/tag/v0.1.0) remains the frozen release.
 
-[Session 128 publication](PROGRESS.md#public-release-and-ship-closure) completed Ship. Review the [local CI proposal](PROGRESS.md#local-ci-preparation) and administrative reconciliation separately. Obtain owner approval before staging or publishing. Verify hosted runs independently before closing 116-R02. Keep 128-F01 open through authorized integration. Closure and submission remain separate decisions.
+| Stage | Status | Stage | Status |
+|---|---|---|---|
+| 01 Understand | Closed | 05 Review | Closed |
+| 02 Plan | Closed | 06 Document | Closed |
+| 03 Build | Closed | 07 Ship | Closed |
+| 04 Test | Closed | 08 Automate | Closed |
+
+[Hosted CI and integration](PROGRESS.md#hosted-ci-and-automation-closure) resolved 116-R02 and 128-F01. [Session 132](DECISIONS.md#final-administrative-authority) is supplementary administration. 130-A01 awaits authorized public persistence and owner acceptance. Evidence clearance and competition submission remain separate. Earlier plans and gates below describe their original checkpoints.
 
 ## Historical Session 127 · Prepublication status
 
@@ -46,7 +53,7 @@ This revised roadmap supersedes the dates and statuses in the historical `PROJEC
 
 ## Historical planning snapshots
 
-Everything below records earlier assumptions, gates and schedules. Use the sequence above for current work.
+Everything below records earlier assumptions, gates and schedules. The final engineering status above supersedes earlier execution instructions.
 
 ## Stage 00 recovery record
 
